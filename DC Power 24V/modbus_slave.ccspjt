@@ -1,0 +1,97 @@
+[PROJECT]
+Target=modbus_slave.hex
+Development_Mode=
+Processor=0x000E
+Processor_Text=DSPIC30F4013
+ToolSuite=CCS
+CCSVersion=5.015
+Compiler=PCD
+
+[Directories]
+Include=<default>\;C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=modbus_slave.c
+BuildTool=C-COMPILER
+OptionString=+FD
+AdditionalOptionString=
+BuildRequired=1
+
+[modbus_slave.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=modbus_slave.c
+
+[Windows]
+0=0000 %S 0 0 796 451 3 0
+
+[Opened Files]
+1=modbus_slave.c
+2=C:\Program Files (x86)\PICC\Devices\30F4013.h
+3=modbus.c
+4=modbus_slave.err
+5=modbus_slave.esym
+6=modbus_slave.hex
+7=
+8=modbus_slave.hex
+9=modbus_slave.sta
+10=
+t1=1
+Count=3
+t2=1
+t3=1
+t4=1
+
+[ProjectLog]
+Days=1
+D1=20-09-2019
+D1_L=10
+D1_L1=[41184]Project Opened.
+D1_L2=[41231]Started Editing.
+D1_L3=[41406]Stopped Editing.
+TotalEdit=4
+TotalDebug=0
+D1_E=4
+D1_D=0
+D1_L4=[41406]Project Closed.
+D1_L5=[41545]Project Opened.
+D1_L6=[41565]Project Closed.
+D1_L7=[41565]Project Opened.
+D1_L8=[41966]Started Editing.
+D1_L9=[41982]Stopped Editing.
+D1_L10=[41984]Project Closed.
+
+[ExtraIncludes]
+Count=1
+1=modbus_slave=d:\thiet ke dien tu\mach thiet ke\lap trinh\du an nam 2015\so do+phan mem bo tao loi\so do+phan mem bo tao loi\dc power 24v\dc power 24v\modbus_slave.c
+[defines]
+enabled=0
+chip=1
+D1=
+V1=
+[fileformats]
+forcecoff=1
+debug=4
+error=2
+object=0
+list=0
+scratch=0
+sta=1
+tre=1
+allerrors=1
+allwarnings=1
+stayupne=3
+stayupoe=0
+[CompilerVersion]
+Fixed=
+[Units]
+Count=1
+1=modbus_slave (main)

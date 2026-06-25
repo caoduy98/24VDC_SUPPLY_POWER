@@ -1,0 +1,149 @@
+ÀÄmodbus_slave
+   ÃÄMAIN  0/1154  Ram=13
+   ³  ÃÄ@cinit1  (Inline)  Ram=0
+   ³  ÃÄmodbus_init  0/26  Ram=0
+   ³  ³  ÀÄRCV_ON  0/20  Ram=0
+   ³  ³     ÀÄ@GETCH_BIU_1  0/14  Ram=0
+   ³  ÃÄ@READ_EEPROM16  0/30  Ram=0
+   ³  ÃÄ@WRITE_EEPROM16  0/58  Ram=0
+   ³  ³  ÃÄ@NVR_WR_W  0/44  Ram=0
+   ³  ³  ÀÄ@NVR_WR_W  0/44  Ram=0
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÃÄconvert  0/114  Ram=2
+   ³  ³  ÀÄconvert  0/114  Ram=2
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_kbhit  0/34  Ram=0
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ³  ÀÄmodbus_calc_crc  0/32  Ram=2
+   ³  ³  ³  ³     ÃÄ@const757  0/200  Ram=0
+   ³  ³  ³  ³     ÀÄ@const760  0/200  Ram=0
+   ³  ³  ³  ÀÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³     ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³     ³  ÀÄ*
+   ³  ³     ÀÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³        ÀÄ*
+   ³  ÃÄswap_bits  0/150  Ram=3
+   ³  ÃÄmodbus_read_coils_rsp  0/62  Ram=7
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_read_discrete_input_rsp  0/62  Ram=7
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_read_holding_registers_rsp  0/92  Ram=9
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄ@READ_EEPROM16  0/30  Ram=0
+   ³  ÃÄmodbus_read_holding_registers_rsp  0/92  Ram=9
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄadc_read  0/50  Ram=3
+   ³  ÃÄmodbus_read_input_registers_rsp  0/92  Ram=9
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄadc_read  0/50  Ram=3
+   ³  ÃÄmodbus_read_input_registers_rsp  0/92  Ram=9
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_write_single_register_rsp  0/78  Ram=7
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄ@WRITE_EEPROM16  0/58  Ram=0
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_write_single_register_rsp  0/78  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_exception_rsp  0/34  Ram=7
+   ³  ³  ÀÄ*
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÀÄ*
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÀÄ*
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄset_output  0/246  Ram=2
+   ³  ÃÄledWrNum  0/288  Ram=16
+   ³  ³  ÀÄ*
+   ³  ÃÄmodbus_write_multiple_coils_rsp  0/78  Ram=7
+   ³  ³  ÃÄmodbus_serial_send_start  0/30  Ram=2
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÃÄmodbus_serial_putc  0/34  Ram=1
+   ³  ³  ³  ÀÄ*
+   ³  ³  ÀÄmodbus_serial_send_stop  0/40  Ram=2
+   ³  ³     ÀÄ*
+   ³  ÃÄswap_bits  0/150  Ram=3
+   ³  ÀÄmodbus_exception_rsp  0/34  Ram=7
+   ³     ÀÄ*
+   ÃÄmodbus_timeout_now  0/72  Ram=0
+   ³  ÀÄmodbus_enable_timeout  0/14  Ram=1
+   ÀÄincomming_modbus_serial  0/128  Ram=4
+      ÃÄ@GETCH_BIU_1  0/14  Ram=0
+      ÃÄmodbus_calc_crc  0/32  Ram=2
+      ³  ÀÄ*
+      ÀÄmodbus_enable_timeout  0/14  Ram=1

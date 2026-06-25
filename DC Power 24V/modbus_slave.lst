@@ -1,0 +1,4073 @@
+CCS PCD C Compiler, Version 5.015, 5967               24-Sep-25 17:51
+
+               Filename:   D:\Code\So do+Phan mem Bo tao loi_test\DC POWER 24V\DC Power 24V\modbus_slave.lst
+
+               ROM used:   3732 bytes (11%)
+                           Largest free fragment is 29036
+               RAM used:   191 (9%) at main() level
+                           266 (13%) worst case
+               Stack size: 128
+
+*
+0000:  GOTO    A12
+*
+0020:  DATA    9E,02,00
+*
+0044:  DATA    14,03,00
+.................... /********************************************************************* 
+.................... * 
+.................... *      modbus_slave.c 
+.................... *      main file modbus processing 
+.................... *      writen by Dang Hieu Nhon 
+.................... * 
+.................... * 
+.................... **********************************************************************/ 
+.................... #include <30F4013.h> 
+.................... //////////// Standard Header file for the DSPIC30F4013 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device DSPIC30F4013 
+*
+0100:  CLR     32
+0102:  MOV     #AC,W3
+0104:  SUB     W0,W3,W3
+0106:  BRA     C,112
+0108:  MOV     #11C,W3
+010A:  ADD     W3,W0,W0
+010C:  TBLRDL.B[W0],W0L
+010E:  CLR.B   1
+0110:  RETURN  
+0112:  MOV     #11C,W0
+0114:  ADD     W3,W3,W3
+0116:  ADD     W3,W0,W3
+0118:  TBLRDH  [W3],W0
+011A:  RETURN  
+011C:  DATA    00,C1,00
+011E:  DATA    81,40,C1
+0120:  DATA    01,C0,81
+0122:  DATA    80,41,40
+0124:  DATA    01,C0,01
+0126:  DATA    80,41,C0
+0128:  DATA    00,C1,80
+012A:  DATA    81,40,41
+012C:  DATA    01,C0,00
+012E:  DATA    80,41,C1
+0130:  DATA    00,C1,81
+0132:  DATA    81,40,40
+0134:  DATA    00,C1,00
+0136:  DATA    81,40,C1
+0138:  DATA    01,C0,81
+013A:  DATA    80,41,40
+013C:  DATA    01,C0,01
+013E:  DATA    80,41,C0
+0140:  DATA    00,C1,80
+0142:  DATA    81,40,41
+0144:  DATA    00,C1,00
+0146:  DATA    81,40,C1
+0148:  DATA    01,C0,81
+014A:  DATA    80,41,40
+014C:  DATA    00,C1,01
+014E:  DATA    81,40,C0
+0150:  DATA    01,C0,80
+0152:  DATA    80,41,41
+0154:  DATA    01,C0,01
+0156:  DATA    80,41,C0
+0158:  DATA    00,C1,80
+015A:  DATA    81,40,41
+015C:  DATA    01,C0,00
+015E:  DATA    80,41,C1
+0160:  DATA    00,C1,81
+0162:  DATA    81,40,40
+0164:  DATA    00,C1,01
+0166:  DATA    81,40,C0
+0168:  DATA    01,C0,80
+016A:  DATA    80,41,41
+016C:  DATA    00,C1,00
+016E:  DATA    81,40,C1
+0170:  DATA    01,C0,81
+0172:  DATA    80,41,40
+0174:  DATA    01,C0,00
+0176:  DATA    80,41,C1
+0178:  DATA    00,C1,81
+017A:  DATA    81,40,40
+017C:  DATA    00,C1,01
+017E:  DATA    81,40,C0
+0180:  DATA    01,C0,80
+0182:  DATA    80,41,41
+0184:  DATA    01,C0,01
+0186:  DATA    80,41,C0
+0188:  DATA    00,C1,80
+018A:  DATA    81,40,41
+018C:  DATA    01,C0,00
+018E:  DATA    80,41,C1
+0190:  DATA    00,C1,81
+0192:  DATA    81,40,40
+0194:  DATA    00,C1,00
+0196:  DATA    81,40,C1
+0198:  DATA    01,C0,81
+019A:  DATA    80,41,40
+019C:  DATA    01,C0,01
+019E:  DATA    80,41,C0
+01A0:  DATA    00,C1,80
+01A2:  DATA    81,40,41
+01A4:  DATA    00,C1,00
+01A6:  DATA    81,40,C1
+01A8:  DATA    01,C0,81
+01AA:  DATA    80,41,40
+01AC:  DATA    00,C1,01
+01AE:  DATA    81,40,C0
+01B0:  DATA    01,C0,80
+01B2:  DATA    80,41,41
+01B4:  DATA    01,C0,01
+01B6:  DATA    80,41,C0
+01B8:  DATA    00,C1,80
+01BA:  DATA    81,40,41
+01BC:  DATA    00,C1,00
+01BE:  DATA    81,40,C1
+01C0:  DATA    01,C0,81
+01C2:  DATA    80,41,40
+01C4:  DATA    01,C0,00
+01C6:  DATA    80,41,00
+01C8:  CLR     32
+01CA:  MOV     #AC,W3
+01CC:  SUB     W0,W3,W3
+01CE:  BRA     C,1DA
+01D0:  MOV     #1E4,W3
+01D2:  ADD     W3,W0,W0
+01D4:  TBLRDL.B[W0],W0L
+01D6:  CLR.B   1
+01D8:  RETURN  
+01DA:  MOV     #1E4,W0
+01DC:  ADD     W3,W3,W3
+01DE:  ADD     W3,W0,W3
+01E0:  TBLRDH  [W3],W0
+01E2:  RETURN  
+01E4:  DATA    00,C0,7D
+01E6:  DATA    C1,01,BD
+01E8:  DATA    C3,03,BC
+01EA:  DATA    02,C2,7C
+01EC:  DATA    C6,06,B4
+01EE:  DATA    07,C7,74
+01F0:  DATA    05,C5,75
+01F2:  DATA    C4,04,B5
+01F4:  DATA    CC,0C,77
+01F6:  DATA    0D,CD,B7
+01F8:  DATA    0F,CF,B6
+01FA:  DATA    CE,0E,76
+01FC:  DATA    0A,CA,72
+01FE:  DATA    CB,0B,B2
+0200:  DATA    C9,09,B3
+0202:  DATA    08,C8,73
+0204:  DATA    D8,18,B1
+0206:  DATA    19,D9,71
+0208:  DATA    1B,DB,70
+020A:  DATA    DA,1A,B0
+020C:  DATA    1E,DE,50
+020E:  DATA    DF,1F,90
+0210:  DATA    DD,1D,91
+0212:  DATA    1C,DC,51
+0214:  DATA    14,D4,93
+0216:  DATA    D5,15,53
+0218:  DATA    D7,17,52
+021A:  DATA    16,D6,92
+021C:  DATA    D2,12,96
+021E:  DATA    13,D3,56
+0220:  DATA    11,D1,57
+0222:  DATA    D0,10,97
+0224:  DATA    F0,30,55
+0226:  DATA    31,F1,95
+0228:  DATA    33,F3,94
+022A:  DATA    F2,32,54
+022C:  DATA    36,F6,9C
+022E:  DATA    F7,37,5C
+0230:  DATA    F5,35,5D
+0232:  DATA    34,F4,9D
+0234:  DATA    3C,FC,5F
+0236:  DATA    FD,3D,9F
+0238:  DATA    FF,3F,9E
+023A:  DATA    3E,FE,5E
+023C:  DATA    FA,3A,5A
+023E:  DATA    3B,FB,9A
+0240:  DATA    39,F9,9B
+0242:  DATA    F8,38,5B
+0244:  DATA    28,E8,99
+0246:  DATA    E9,29,59
+0248:  DATA    EB,2B,58
+024A:  DATA    2A,EA,98
+024C:  DATA    EE,2E,88
+024E:  DATA    2F,EF,48
+0250:  DATA    2D,ED,49
+0252:  DATA    EC,2C,89
+0254:  DATA    E4,24,4B
+0256:  DATA    25,E5,8B
+0258:  DATA    27,E7,8A
+025A:  DATA    E6,26,4A
+025C:  DATA    22,E2,4E
+025E:  DATA    E3,23,8E
+0260:  DATA    E1,21,8F
+0262:  DATA    20,E0,4F
+0264:  DATA    A0,60,8D
+0266:  DATA    61,A1,4D
+0268:  DATA    63,A3,4C
+026A:  DATA    A2,62,8C
+026C:  DATA    66,A6,44
+026E:  DATA    A7,67,84
+0270:  DATA    A5,65,85
+0272:  DATA    64,A4,45
+0274:  DATA    6C,AC,87
+0276:  DATA    AD,6D,47
+0278:  DATA    AF,6F,46
+027A:  DATA    6E,AE,86
+027C:  DATA    AA,6A,82
+027E:  DATA    6B,AB,42
+0280:  DATA    69,A9,43
+0282:  DATA    A8,68,83
+0284:  DATA    78,B8,41
+0286:  DATA    B9,79,81
+0288:  DATA    BB,7B,80
+028A:  DATA    7A,BA,40
+028C:  DATA    BE,7E,00
+028E:  DATA    7F,BF,00
+*
+03C2:  MOV     W1,[W15++]
+03C4:  CLR     W0
+03C6:  MOV     #FC00,W1
+03C8:  ADD     W1,W3,W3
+03CA:  MOV     #7F,W1
+03CC:  ADDC    W0,W1,W0
+03CE:  MOV     W0,32
+03D0:  MOV     [--W15],W1
+03D2:  BCLR    W5.0
+03D4:  CP0     W5
+03D6:  BRA     Z,3DE
+03D8:  TBLRDL  [W3++],[W4++]
+03DA:  DEC2    W5,W5
+03DC:  BRA     NZ,3D6
+03DE:  RETURN  
+03E0:  PUSH    42
+03E2:  MOV     W0,[W15++]
+03E4:  BCLR.B  81.7
+03E6:  MOV     42,W4
+03E8:  IOR     #E0,W4
+03EA:  MOV     W4,42
+03EC:  BSET.B  81.7
+03EE:  MOV     W1,760
+03F0:  MOV     #55,W4
+03F2:  MOV     W4,766
+03F4:  MOV     #AA,W4
+03F6:  MOV     W4,766
+03F8:  BSET.B  761.7
+03FA:  NOP     
+03FC:  NOP     
+03FE:  BTSC.B  761.7
+0400:  BRA     3FE
+0402:  MOV     [--W15],W0
+0404:  BCLR.B  81.7
+0406:  POP     42
+0408:  BSET.B  81.7
+040A:  RETURN  
+040C:  MOV     W1,[W15++]
+040E:  MOV     #FC00,W1
+0410:  ADD     W1,W0,W0
+0412:  CLR     W1
+0414:  MOV     #7F,W1
+0416:  ADDC    W1,#0,W1
+0418:  MOV     W1,32
+041A:  MOV     [--W15],W1
+041C:  BCLR    W2.0
+041E:  CP0     W2
+0420:  BRA     Z,444
+0422:  TBLWTL  [W1],[W0]
+0424:  MOV     W1,[W15++]
+0426:  MOV     #4044,W1
+0428:  CALL    3E0
+042C:  MOV     [--W15],W1
+042E:  TBLWTL  [W1++],[W0]
+0430:  INC2    W0,W0
+0432:  BRA     NZ,436
+0434:  INC     0032
+0436:  MOV     W1,[W15++]
+0438:  MOV     #4004,W1
+043A:  CALL    3E0
+043E:  MOV     [--W15],W1
+0440:  DEC2    W2,W2
+0442:  BRA     NZ,422
+0444:  RETURN  
+....................  
+.................... #list 
+....................  
+....................  
+.................... #FUSES NOWDT                    //No Watch Dog Timer 
+.................... #FUSES CKSFSM                   //Clock Switching is enabled, fail Safe clock monitor is enabled 
+.................... #FUSES NOBROWNOUT               //No brownout reset 
+....................  
+.................... #device ICSP=1 
+.................... #use delay(crystal=7372800) 
+....................  
+....................  
+.................... #define MODBUS_TYPE MODBUS_TYPE_SLAVE 
+.................... #define MODBUS_SERIAL_RX_BUFFER_SIZE 32 
+.................... #define MODBUS_SERIAL_BAUD 9600 
+....................  
+.................... #define MODBUS_SERIAL_TIMEOUT      10000  
+....................  
+.................... #define USE_WITH_PC 1 
+....................  
+.................... #ifndef USE_WITH_PC 
+.................... #define MODBUS_SERIAL_INT_SOURCE MODBUS_INT_EXT 
+.................... #define MODBUS_SERIAL_TX_PIN PIN_F5   // Data transmit pin 
+.................... #define MODBUS_SERIAL_RX_PIN PIN_F4   // Data receive pin 
+....................  
+.................... //The following should be defined for RS485 communication 
+.................... #define MODBUS_SERIAL_ENABLE_PIN   0   // Controls DE pin for RS485 
+.................... #define MODBUS_SERIAL_RX_ENABLE    0   // Controls RE pin for RS485 
+.................... #else 
+.................... #define MODBUS_SERIAL_INT_SOURCE MODBUS_INT_RDA2 
+.................... #define MODBUS_SERIAL_ENABLE_PIN (PIN_F2) 
+.................... #define MODBUS_SERIAL_RX_ENABLE (PIN_F2) 
+.................... #endif 
+....................  
+.................... #define MODBUS_ADDRESS 0x11 
+....................  
+.................... #include "modbus.c" 
+.................... ////////////////////////////////////////////////////////////////////////////////////////// 
+.................... ////                                      modbus.c                                    //// 
+.................... ////                                                                                  //// 
+.................... ////                 MODBUS protocol driver for serial communications.                //// 
+.................... ////                                                                                  //// 
+.................... ////  Refer to documentation at http://www.modbus.org for more information on MODBUS. //// 
+.................... ////                                                                                  //// 
+.................... ////////////////////////////////////////////////////////////////////////////////////////// 
+.................... ////                                                                                  //// 
+.................... //// DEFINES:                                                                         //// 
+.................... ////                                                                                  //// 
+.................... ////  MODBUS_TYPE                   MODBUS_TYPE_MASTER or MODBUS_TYPE_SLAVE           //// 
+.................... ////  MODBUS_SERIAL_INT_SOURCE      Source of interrupts                              //// 
+.................... ////                                (MODBUS_INT_EXT,MODBUS_INT_RDA,MODBUS_INT_RDA2,   //// 
+.................... ////                                   MODBUS_INT_RDA3,MODBUS_INT_RDA4)               //// 
+.................... ////  MODBUS_SERIAL_TYPE            MODBUS_RTU or MODBUS_ASCII                        //// 
+.................... ////  MODBUS_SERIAL_BAUD            Valid baud rate for serial                        //// 
+.................... ////  MODBUS_SERIAL_RX_PIN          Valid pin for serial receive                      //// 
+.................... ////  MODBUS_SERIAL_TX_PIN          Valid pin for serial transmit                     //// 
+.................... ////  MODBUS_SERIAL_ENABLE_PIN      Valid pin for serial enable, rs485 only           //// 
+.................... ////  MODBUS_SERIAL_RX_ENABLE       Valid pin for serial rcv enable, rs485 only       //// 
+.................... ////  MODBUS_SERAIL_RX_BUFFER_SIZE  Size of the receive buffer                        //// 
+.................... ////                                                                                  //// 
+.................... ////                                                                                  //// 
+.................... //// SHARED API:                                                                      //// 
+.................... ////                                                                                  //// 
+.................... ////  modbus_init()                                                                   //// 
+.................... ////    - Initialize modbus serial communication system                               //// 
+.................... ////                                                                                  //// 
+.................... ////  modbus_serial_send_start(address,func)                                          //// 
+.................... ////    - Setup serial line to begin sending.  Once this is called, you can send data //// 
+.................... ////      using modbus_serial_putc().  Should only be used for custom commands.       //// 
+.................... ////                                                                                  //// 
+.................... ////  modbus_serial_send_stop()                                                       //// 
+.................... ////    - Must be called to finalize the send when modbus_serial_send_start is used.  //// 
+.................... ////                                                                                  //// 
+.................... ////  modbus_kbhit()                                                                  //// 
+.................... ////    - Used to check if a packet has been received.                                //// 
+.................... ////                                                                                  //// 
+.................... //// MASTER API:                                                                      //// 
+.................... ////  All master API functions return 0 on success.                                   //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_coils(address,start_address,quantity)                     //// 
+.................... ////    - Wrapper for function 0x01(read coils) in the MODBUS specification.          //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_discrete_input(address,start_address,quantity)            //// 
+.................... ////    - Wrapper for function 0x02(read discret input) in the MODBUS specification.  //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_holding_registers(address,start_address,quantity)         //// 
+.................... ////    - Wrapper for function 0x03(read holding regs) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_input_registers(address,start_address,quantity)           //// 
+.................... ////    - Wrapper for function 0x04(read input regs) in the MODBUS specification.     //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_write_single_coil(address,output_address,on)                   //// 
+.................... ////    - Wrapper for function 0x05(write single coil) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_write_single_register(address,reg_address,reg_value)           //// 
+.................... ////    - Wrapper for function 0x06(write single reg) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_exception_status(address)                                 //// 
+.................... ////    - Wrapper for function 0x07(read void status) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_diagnostics(address,sub_func,data)                             //// 
+.................... ////    - Wrapper for function 0x08(diagnostics) in the MODBUS specification.         //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_get_comm_event_counter(address)                                //// 
+.................... ////    - Wrapper for function 0x0B(get comm event count) in the MODBUS specification.//// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_get_comm_event_log(address)                                    //// 
+.................... ////    - Wrapper for function 0x0C(get comm event log) in the MODBUS specification.  //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_write_multiple_coils(address,start_address,quantity,*values)   //// 
+.................... ////    - Wrapper for function 0x0F(write multiple coils) in the MODBUS specification.//// 
+.................... ////    - Special Note: values is a pointer to an int8 array, each byte represents 8  //// 
+.................... ////                    coils.                                                        //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_write_multiple_registers(address,start_address,quantity,*values)/// 
+.................... ////    - Wrapper for function 0x10(write multiple regs) in the MODBUS specification. //// 
+.................... ////    - Special Note: values is a pointer to an int8 array                          //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_report_slave_id(address)                                       //// 
+.................... ////    - Wrapper for function 0x11(report slave id) in the MODBUS specification.     //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_file_record(address,byte_count,*request)                  //// 
+.................... ////    - Wrapper for function 0x14(read file record) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_write_file_record(address,byte_count,*request)                 //// 
+.................... ////    - Wrapper for function 0x15(write file record) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_mask_write_register(address,reference_address,AND_mask,OR_mask)//// 
+.................... ////    - Wrapper for function 0x16(read coils) in the MODBUS specification.          //// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_write_multiple_registers(address,read_start,read_quantity,//// 
+.................... ////                            write_start,write_quantity, *write_registers_value)   //// 
+.................... ////    - Wrapper for function 0x17(read write mult regs) in the MODBUS specification.//// 
+.................... ////                                                                                  //// 
+.................... ////  exception modbus_read_FIFO_queue(address,FIFO_address)                          //// 
+.................... ////    - Wrapper for function 0x18(read FIFO queue) in the MODBUS specification.     //// 
+.................... ////                                                                                  //// 
+.................... ////                                                                                  //// 
+.................... //// Slave API:                                                                       //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_coils_rsp(address,byte_count,*coil_data)                       //// 
+.................... ////    - Wrapper to respond to 0x01(read coils) in the MODBUS specification.         //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_discrete_input_rsp(address,byte_count,*input_data)             //// 
+.................... ////    - Wrapper to respond to 0x02(read discret input) in the MODBUS specification. //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_holding_registers_rsp(address,byte_count,*reg_data)            //// 
+.................... ////    - Wrapper to respond to 0x03(read holding regs) in the MODBUS specification.  //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_input_registers_rsp(address,byte_count,*input_data)            //// 
+.................... ////    - Wrapper to respond to 0x04(read input regs) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_write_single_coil_rsp(address,output_address,output_value)          //// 
+.................... ////    - Wrapper to respond to 0x05(write single coil) in the MODBUS specification.  //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_write_single_register_rsp(address,reg_address,reg_value)            //// 
+.................... ////    - Wrapper to respond to 0x06(write single reg) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_exception_status_rsp(address, data)                            //// 
+.................... ////    - Wrapper to respond to 0x07(read void status) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_diagnostics_rsp(address,sub_func,data)                              //// 
+.................... ////    - Wrapper to respond to 0x08(diagnostics) in the MODBUS specification.        //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_get_comm_event_counter_rsp(address,status,event_count)              //// 
+.................... ////    - Wrapper to respond to 0x0B(get comm event count) in the MODBUS specification//// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_get_comm_event_log_rsp(address,status,event_count,message_count,    //// 
+.................... ////                                   *events, events_len)                           //// 
+.................... ////    - Wrapper to respond to 0x0C(get comm event log) in the MODBUS specification. //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_write_multiple_coils_rsp(address,start_address,quantity)            //// 
+.................... ////    - Wrapper to respond to 0x0F(write multiple coils) in the MODBUS specification//// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_write_multiple_registers_rsp(address,start_address,quantity)        //// 
+.................... ////    - Wrapper to respond to 0x10(write multiple regs) in the MODBUS specification.//// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_report_slave_id_rsp(address,slave_id,run_status,*data,data_len)     //// 
+.................... ////    - Wrapper to respond to 0x11(report slave id) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_file_record_rsp(address,byte_count,*request)                   //// 
+.................... ////    - Wrapper to respond to 0x14(read file record) in the MODBUS specification.   //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_write_file_record_rsp(address,byte_count,*request)                  //// 
+.................... ////    - Wrapper to respond to 0x15(write file record) in the MODBUS specification.  //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_mask_write_register_rsp(address,reference_address,AND_mask,OR_mask) //// 
+.................... ////    - Wrapper to respond to 0x16(read coils) in the MODBUS specification.         //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_write_multiple_registers_rsp(address,*data,data_len)           //// 
+.................... ////    - Wrapper to respond to 0x17(read write mult regs) in the MODBUS specification//// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_read_FIFO_queue_rsp(address,FIFO_len,*data)                         //// 
+.................... ////    - Wrapper to respond to 0x18(read FIFO queue) in the MODBUS specification.    //// 
+.................... ////                                                                                  //// 
+.................... ////  void modbus_exception_rsp(int8 address, int16 func, exception error)            //// 
+.................... ////    - Wrapper to send an exception response.  See exception list below.           //// 
+.................... ////                                                                                  //// 
+.................... //// Exception List:                                                                  //// 
+.................... ////  ILLEGAL_FUNCTION, ILLEGAL_DATA_ADDRESS, ILLEGAL_DATA_VALUE,                     //// 
+.................... ////  SLAVE_DEVICE_FAILURE, ACKNOWLEDGE, SLAVE_DEVICE_BUSY, MEMORY_PARITY_ERROR,      //// 
+.................... ////  GATEWAY_PATH_UNAVAILABLE, GATEWAY_TARGET_NO_RESPONSE                            //// 
+.................... ////                                                                                  //// 
+.................... ////////////////////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... /*Some defines so we can use identifiers to set things up*/ 
+.................... #define MODBUS_TYPE_MASTER 99999 
+.................... #define MODBUS_TYPE_SLAVE  88888 
+.................... #define MODBUS_INT_RDA     77777 
+.................... #define MODBUS_INT_RDA2    66666 
+.................... #define MODBUS_INT_RDA3    44444 
+.................... #define MODBUS_INT_RDA4    33333 
+.................... #define MODBUS_INT_EXT     55555 
+.................... #define MODBUS_RTU         1 
+.................... #define MODBUS_ASCII       2 
+....................  
+.................... #ifndef MODBUS_TYPE 
+.................... #define MODBUS_TYPE MODBUS_TYPE_MASTER 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_TYPE 
+.................... #define MODBUS_SERIAL_TYPE MODBUS_RTU 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_INT_SOURCE 
+.................... #define MODBUS_SERIAL_INT_SOURCE MODBUS_INT_RDA    // Select between external interrupt 
+.................... #endif                                             // or asynchronous serial interrupt 
+....................  
+.................... #ifndef MODBUS_SERIAL_BAUD 
+.................... #define MODBUS_SERIAL_BAUD 9600 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_RX_PIN 
+.................... #define MODBUS_SERIAL_RX_PIN       PIN_F4   // Data receive pin 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_TX_PIN 
+.................... #define MODBUS_SERIAL_TX_PIN       PIN_F5   // Data transmit pin 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_ENABLE_PIN 
+.................... #define MODBUS_SERIAL_ENABLE_PIN   PIN_F2    // Controls DE pin.  RX low, TX high 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_RX_ENABLE 
+.................... #define MODBUS_SERIAL_RX_ENABLE    0   // Controls RE pin.  Should keep low. 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_TIMEOUT 
+....................    #if (MODBUS_SERIAL_TYPE == MODBUS_ASCII) 
+....................       #define MODBUS_SERIAL_TIMEOUT    1000000 
+....................    #else 
+....................       #define MODBUS_SERIAL_TIMEOUT      10000     //in us 
+....................    #endif 
+.................... #endif 
+....................  
+.................... //#use delay(clock=7372800) 
+....................  
+.................... #if( MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA ) 
+....................    #use rs232(baud=MODBUS_SERIAL_BAUD, UART1, bits=8, stop=1, parity=N, stream=MODBUS_SERIAL, errors) 
+....................    #define RCV_OFF() {disable_interrupts(INT_RDA);} 
+.................... #elif( MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA2 ) 
+....................    #use rs232(baud=MODBUS_SERIAL_BAUD, UART2, bits=8, stop=1, parity=N, stream=MODBUS_SERIAL, errors) 
+*
+02E6:  BTSS.B  218.0
+02E8:  BRA     2E6
+02EA:  PUSH    218
+02EC:  POP     800
+02EE:  MOV     21C,W0
+02F0:  BCLR.B  218.1
+02F2:  RETURN  
+....................    #define RCV_OFF() {disable_interrupts(INT_RDA2);} 
+.................... #elif( MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA3 ) 
+....................    #use rs232(baud=MODBUS_SERIAL_BAUD, UART3, bits=8, stop=1, parity=N, stream=MODBUS_SERIAL, errors) 
+....................    #define RCV_OFF() {disable_interrupts(INT_RDA3);} 
+.................... #elif( MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA4 ) 
+....................    #use rs232(baud=MODBUS_SERIAL_BAUD, UART4, bits=8, stop=1, parity=N, stream=MODBUS_SERIAL, errors) 
+....................    #define RCV_OFF() {disable_interrupts(INT_RDA4);} 
+.................... #elif( MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_EXT ) 
+....................    #use rs232(baud=MODBUS_SERIAL_BAUD, xmit=MODBUS_SERIAL_TX_PIN, rcv=MODBUS_SERIAL_RX_PIN, bits=8, stop=1, parity=N, stream=MODBUS_SERIAL, disable_ints) 
+....................    #if defined(__PCD__) 
+....................    #define RCV_OFF() {disable_interrupts(INT_EXT0);} 
+....................    #else 
+....................    #define RCV_OFF() {disable_interrupts(INT_EXT);} 
+....................    #endif 
+.................... #else 
+....................    #error Please define a correct interrupt source 
+.................... #endif 
+....................  
+.................... #ifndef MODBUS_SERIAL_RX_BUFFER_SIZE 
+.................... #define MODBUS_SERIAL_RX_BUFFER_SIZE  64      //size of send/rcv buffer 
+.................... #endif 
+....................  
+.................... #if (MODBUS_TYPE == MODBUS_TYPE_MASTER) 
+.................... int32 modbus_serial_wait=MODBUS_SERIAL_TIMEOUT; 
+.................... #define MODBUS_SERIAL_WAIT_FOR_RESPONSE()\ 
+.................... {\ 
+....................     if(address)\ 
+....................     {\ 
+....................         while(!modbus_kbhit() && --modbus_serial_wait)\ 
+....................             delay_us(1);\ 
+....................         if(!modbus_serial_wait)\ 
+....................             modbus_rx.error=TIMEOUT;\ 
+....................     }\ 
+....................     modbus_serial_wait = MODBUS_SERIAL_TIMEOUT;\ 
+.................... } 
+.................... #endif 
+....................  
+.................... #if (MODBUS_SERIAL_INT_SOURCE != MODBUS_INT_EXT) 
+....................    #if defined(__PCD__) 
+....................       #if (MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA) 
+....................          #word TXSTA=getenv("SFR:U1STA")  
+....................          #bit TRMT=TXSTA.8 
+....................       #elif (MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA2) 
+....................          #word TXSTA=getenv("SFR:U2STA") 
+....................          #bit TRMT=TXSTA.8 
+....................       #elif (MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA3) 
+....................          #word TXSTA=getenv("SFR:U3STA") 
+....................          #bit TRMT=TXSTA.8 
+....................       #elif (MODBUS_SERIAL_INT_SOURCE == MODBUS_INT_RDA4) 
+....................          #word TXSTA=getenv("SFR:U4STA") 
+....................          #bit TRMT=TXSTA.8 
+....................       #endif 
+....................    #else 
+....................       #byte TXSTA=getenv("sfr:TXSTA") 
+....................       #bit TRMT=TXSTA.1 
+....................    #endif 
+....................  
+.................... #define WAIT_FOR_HW_BUFFER()\ 
+.................... {\ 
+....................    while(!TRMT);\ 
+.................... }    
+.................... #endif 
+....................  
+.................... int1 modbus_serial_new=0; 
+....................  
+.................... /******************************************************************** 
+.................... These exceptions are defined in the MODBUS protocol.  These can be 
+.................... used by the slave to communicate problems with the transmission back 
+.................... to the master who can also use these to easily check the exceptions.   
+.................... The first exception is the only one that is not part of the protocol  
+.................... specification.  The TIMEOUT exception is returned when no slave  
+.................... responds to the master's request within the timeout period. 
+.................... ********************************************************************/ 
+.................... typedef enum _exception{ILLEGAL_FUNCTION=1,ILLEGAL_DATA_ADDRESS=2,  
+.................... ILLEGAL_DATA_VALUE=3,SLAVE_DEVICE_FAILURE=4,ACKNOWLEDGE=5,SLAVE_DEVICE_BUSY=6,  
+.................... MEMORY_PARITY_ERROR=8,GATEWAY_PATH_UNAVAILABLE=10,GATEWAY_TARGET_NO_RESPONSE=11, 
+.................... TIMEOUT=12} exception; 
+....................  
+.................... /******************************************************************** 
+.................... These functions are defined in the MODBUS protocol.  These can be 
+.................... used by the slave to check the incomming function.  See  
+.................... ex_modbus_slave.c for example usage. 
+.................... ********************************************************************/ 
+.................... typedef enum _function{FUNC_READ_COILS=0x01,FUNC_READ_DISCRETE_INPUT=0x02, 
+.................... FUNC_READ_HOLDING_REGISTERS=0x03,FUNC_READ_INPUT_REGISTERS=0x04, 
+.................... FUNC_WRITE_SINGLE_COIL=0x05,FUNC_WRITE_SINGLE_REGISTER=0x06, 
+.................... FUNC_READ_EXCEPTION_STATUS=0x07,FUNC_DIAGNOSTICS=0x08, 
+.................... FUNC_GET_COMM_EVENT_COUNTER=0x0B,FUNC_GET_COMM_EVENT_LOG=0x0C, 
+.................... FUNC_WRITE_MULTIPLE_COILS=0x0F,FUNC_WRITE_MULTIPLE_REGISTERS=0x10, 
+.................... FUNC_REPORT_SLAVE_ID=0x11,FUNC_READ_FILE_RECORD=0x14, 
+.................... FUNC_WRITE_FILE_RECORD=0x15,FUNC_MASK_WRITE_REGISTER=0x16, 
+.................... FUNC_READ_WRITE_MULTIPLE_REGISTERS=0x17,FUNC_READ_FIFO_QUEUE=0x18} function; 
+....................     
+.................... /*Stages of MODBUS reception.  Used to keep our ISR fast enough.*/ 
+.................... #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................    enum {MODBUS_START=0, MODBUS_GETADDY, MODBUS_GETFUNC, MODBUS_GETDATA, MODBUS_STOP} modbus_serial_state=0; 
+.................... #else 
+....................    enum {MODBUS_GETADDY=0, MODBUS_GETFUNC=1, MODBUS_GETDATA=2} modbus_serial_state = 0; 
+.................... #endif 
+....................  
+.................... /*Global value holding our current CRC value.*/ 
+.................... #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................    unsigned int8 modbus_serial_lrc; 
+.................... #else 
+....................    union 
+....................    { 
+....................       int8 b[2]; 
+....................       int16 d; 
+....................    } modbus_serial_crc; 
+.................... #endif 
+....................  
+.................... /******************************************************************** 
+.................... Our receive struct.  This is used when receiving data as a master or 
+.................... slave.  Once a message is sent to you with your address, you should 
+.................... begin processing that message.  Refer to ex_modbus_slave.c to see  
+.................... how to properly use this structure. 
+.................... ********************************************************************/ 
+....................  
+.................... struct 
+.................... { 
+....................    int8 address; 
+....................    int8 len;                                //number of bytes in the message received 
+....................    function func;                           //the function of the message received 
+....................    exception error;                         //error recieved, if any 
+....................    int8 data[MODBUS_SERIAL_RX_BUFFER_SIZE]; //data of the message received 
+.................... } modbus_rx; 
+....................  
+.................... /* Table of CRC values for high–order byte */ 
+.................... #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+.................... const unsigned char modbus_auchCRCHi[] = { 
+.................... 0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81, 
+.................... 0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01,0xC0, 
+.................... 0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01, 
+.................... 0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01,0xC0,0x80,0x41, 
+.................... 0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81, 
+.................... 0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01,0xC0, 
+.................... 0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01, 
+.................... 0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40, 
+.................... 0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81, 
+.................... 0x40,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0, 
+.................... 0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01, 
+.................... 0xC0,0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41, 
+.................... 0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81, 
+.................... 0x40,0x01,0xC0,0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x01,0xC0, 
+.................... 0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01, 
+.................... 0xC0,0x80,0x41,0x00,0xC1,0x81,0x40,0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41, 
+.................... 0x00,0xC1,0x81,0x40,0x01,0xC0,0x80,0x41,0x01,0xC0,0x80,0x41,0x00,0xC1,0x81, 
+.................... 0x40 
+.................... }; 
+....................  
+.................... /* Table of CRC values for low–order byte */ 
+.................... const char modbus_auchCRCLo[] = { 
+.................... 0x00,0xC0,0xC1,0x01,0xC3,0x03,0x02,0xC2,0xC6,0x06,0x07,0xC7,0x05,0xC5,0xC4, 
+.................... 0x04,0xCC,0x0C,0x0D,0xCD,0x0F,0xCF,0xCE,0x0E,0x0A,0xCA,0xCB,0x0B,0xC9,0x09, 
+.................... 0x08,0xC8,0xD8,0x18,0x19,0xD9,0x1B,0xDB,0xDA,0x1A,0x1E,0xDE,0xDF,0x1F,0xDD, 
+.................... 0x1D,0x1C,0xDC,0x14,0xD4,0xD5,0x15,0xD7,0x17,0x16,0xD6,0xD2,0x12,0x13,0xD3, 
+.................... 0x11,0xD1,0xD0,0x10,0xF0,0x30,0x31,0xF1,0x33,0xF3,0xF2,0x32,0x36,0xF6,0xF7, 
+.................... 0x37,0xF5,0x35,0x34,0xF4,0x3C,0xFC,0xFD,0x3D,0xFF,0x3F,0x3E,0xFE,0xFA,0x3A, 
+.................... 0x3B,0xFB,0x39,0xF9,0xF8,0x38,0x28,0xE8,0xE9,0x29,0xEB,0x2B,0x2A,0xEA,0xEE, 
+.................... 0x2E,0x2F,0xEF,0x2D,0xED,0xEC,0x2C,0xE4,0x24,0x25,0xE5,0x27,0xE7,0xE6,0x26, 
+.................... 0x22,0xE2,0xE3,0x23,0xE1,0x21,0x20,0xE0,0xA0,0x60,0x61,0xA1,0x63,0xA3,0xA2, 
+.................... 0x62,0x66,0xA6,0xA7,0x67,0xA5,0x65,0x64,0xA4,0x6C,0xAC,0xAD,0x6D,0xAF,0x6F, 
+.................... 0x6E,0xAE,0xAA,0x6A,0x6B,0xAB,0x69,0xA9,0xA8,0x68,0x78,0xB8,0xB9,0x79,0xBB, 
+.................... 0x7B,0x7A,0xBA,0xBE,0x7E,0x7F,0xBF,0x7D,0xBD,0xBC,0x7C,0xB4,0x74,0x75,0xB5, 
+.................... 0x77,0xB7,0xB6,0x76,0x72,0xB2,0xB3,0x73,0xB1,0x71,0x70,0xB0,0x50,0x90,0x91, 
+.................... 0x51,0x93,0x53,0x52,0x92,0x96,0x56,0x57,0x97,0x55,0x95,0x94,0x54,0x9C,0x5C, 
+.................... 0x5D,0x9D,0x5F,0x9F,0x9E,0x5E,0x5A,0x9A,0x9B,0x5B,0x99,0x59,0x58,0x98,0x88, 
+.................... 0x48,0x49,0x89,0x4B,0x8B,0x8A,0x4A,0x4E,0x8E,0x8F,0x4F,0x8D,0x4D,0x4C,0x8C, 
+.................... 0x44,0x84,0x85,0x45,0x87,0x47,0x46,0x86,0x82,0x42,0x43,0x83,0x41,0x81,0x80, 
+.................... 0x40 
+.................... }; 
+.................... #endif 
+....................  
+.................... // Purpose:    Enable data reception 
+.................... // Inputs:     None 
+.................... // Outputs:    None 
+.................... void RCV_ON(void) 
+.................... { 
+....................    #if (MODBUS_SERIAL_INT_SOURCE!=MODBUS_INT_EXT) 
+....................       while(kbhit(MODBUS_SERIAL)) {fgetc(MODBUS_SERIAL);}  //Clear RX buffer. Clear RDA interrupt flag. Clear overrun error flag. 
+*
+0394:  BTSS.B  218.0
+0396:  BRA     39E
+0398:  CALL    2E6
+....................       #if (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA) 
+....................         clear_interrupt(INT_RDA); 
+....................       #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA2) 
+039C:  BRA     394
+....................         clear_interrupt(INT_RDA2); 
+039E:  REPEAT  #3
+03A0:  MOV     21C,W0
+03A2:  BCLR.B  87.0
+....................       #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA3) 
+....................         clear_interrupt(INT_RDA3); 
+....................       #else 
+....................         clear_interrupt(INT_RDA4); 
+....................       #endif 
+....................  
+....................       #if (MODBUS_SERIAL_RX_ENABLE!=0)  
+....................          //output_low(MODBUS_SERIAL_RX_ENABLE); 
+....................       #endif 
+....................  
+....................       #if (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA) 
+....................         enable_interrupts(INT_RDA); 
+....................       #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA2) 
+....................         enable_interrupts(INT_RDA2); 
+03A4:  BSET.B  8F.0
+....................       #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA3) 
+....................         enable_interrupts(INT_RDA3); 
+....................       #else 
+....................         enable_interrupts(INT_RDA4); 
+....................       #endif 
+....................    #else 
+03A6:  RETURN  
+....................       #if defined(__PCD__) 
+....................          clear_interrupt(INT_EXT0); 
+....................       #else 
+....................          clear_interrupt(INT_EXT); 
+....................       #endif 
+....................        
+....................       ext_int_edge(H_TO_L); 
+....................       
+....................       #if (MODBUS_SERIAL_RX_ENABLE!=0)  
+....................          //output_low(MODBUS_SERIAL_RX_ENABLE); 
+....................       #endif 
+....................  
+....................       #if defined(__PCD__) 
+....................          enable_interrupts(INT_EXT0); 
+....................       #else 
+....................          enable_interrupts(INT_EXT); 
+....................       #endif 
+....................    #endif 
+.................... } 
+....................  
+.................... // Purpose:    Initialize RS485 communication. Call this before 
+.................... //             using any other RS485 functions. 
+.................... // Inputs:     None 
+.................... // Outputs:    None 
+.................... void modbus_init() 
+.................... { 
+....................    output_low(MODBUS_SERIAL_ENABLE_PIN); 
+03A8:  BCLR.B  2DE.2
+03AA:  BCLR.B  2E2.2
+....................  
+....................    RCV_ON(); 
+03AC:  CALL    394
+....................  
+....................    #if defined(__PCD__) 
+....................       #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+....................          setup_timer2(TMR_INTERNAL | TMR_DIV_BY_8,1842); //~4ms interrupts for 20Mhz clock 
+03B0:  CLR     110
+03B2:  MOV     #732,W4
+03B4:  MOV     W4,10C
+03B6:  MOV     #8010,W4
+03B8:  MOV     W4,110
+....................       #endif 
+....................       enable_interrupts(INTR_GLOBAL); 
+03BA:  BCLR.B  81.7
+03BC:  CLR     42
+03BE:  BSET.B  81.7
+....................    #else 
+03C0:  RETURN  
+....................       #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+....................          setup_timer_2(T2_DIV_BY_16,249,5);  //~4ms interrupts 
+....................       #endif 
+....................       enable_interrupts(GLOBAL); 
+....................    #endif 
+.................... } 
+....................  
+.................... // Purpose:    Start our timeout timer 
+.................... // Inputs:     Enable, used to turn timer on/off 
+.................... // Outputs:    None 
+.................... // Not used for ASCII mode 
+.................... #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+.................... void modbus_enable_timeout(int1 enable) 
+.................... { 
+....................    disable_interrupts(INT_TIMER2); 
+*
+0290:  BCLR.B  8C.6
+....................    if (enable) { 
+0292:  CP0.B   884
+0294:  BRA     Z,29C
+....................       set_timer2(0); 
+0296:  CLR     106
+....................       clear_interrupt(INT_TIMER2); 
+0298:  BCLR.B  84.6
+....................       enable_interrupts(INT_TIMER2); 
+029A:  BSET.B  8C.6
+....................    } 
+029C:  RETURN  
+.................... } 
+.................... #endif 
+....................  
+.................... // Purpose:    Check if we have timed out waiting for a response 
+.................... // Inputs:     None 
+.................... // Outputs:    None 
+.................... // Not used for ASCII mode 
+.................... #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+....................    #int_timer2 
+....................    void modbus_timeout_now(void) 
+029E:  PUSH    42
+02A0:  PUSH    36
+02A2:  PUSH    32
+02A4:  MOV     W0,[W15++]
+02A6:  MOV     #2,W0
+02A8:  REPEAT  #C
+02AA:  MOV     [W0++],[W15++]
+....................    { 
+....................       if((modbus_serial_state == MODBUS_GETDATA) && (modbus_serial_crc.d == 0x0000) && (!modbus_serial_new)) 
+02AC:  MOV     802,W4
+02AE:  LSR     W4,#8,W4
+02B0:  CP.B    W4L,#2
+02B2:  BRA     NZ,2C8
+02B4:  CP0     804
+02B6:  BRA     NZ,2C8
+02B8:  BTSC.B  802.0
+02BA:  BRA     2C8
+....................       { 
+....................          modbus_rx.len-=2; 
+02BC:  MOV.B   807,W0L
+02BE:  SE      W0,W0
+02C0:  SUB     W0,#2,W0
+02C2:  MOV.B   W0L,807
+....................          modbus_serial_new=TRUE; 
+02C4:  BSET.B  802.0
+....................       } 
+02C6:  BRA     2CA
+....................       else 
+....................          modbus_serial_new=FALSE; 
+02C8:  BCLR.B  802.0
+....................     
+....................       modbus_serial_crc.d=0xFFFF; 
+02CA:  SETM    804
+....................       modbus_serial_state=MODBUS_GETADDY; 
+02CC:  CLR.B   803
+....................       modbus_enable_timeout(FALSE); 
+02CE:  CLR.B   884
+02D0:  CALL    290
+....................    } 
+02D4:  BCLR.B  84.6
+02D6:  MOV     #1A,W0
+02D8:  REPEAT  #C
+02DA:  MOV     [--W15],[W0--]
+02DC:  MOV     [--W15],W0
+02DE:  POP     32
+02E0:  POP     36
+02E2:  POP     42
+02E4:  RETFIE  
+.................... #endif 
+....................  
+.................... // Purpose:    Calculate crc of data and updates global crc 
+.................... // Inputs:     Character 
+.................... // Outputs:    None 
+....................  
+.................... void modbus_calc_crc(char data) 
+.................... { 
+....................    #if (MODBUS_SERIAL_TYPE == MODBUS_ASCII) 
+....................       modbus_serial_lrc+=data; 
+....................    #else 
+....................       unsigned int8 uIndex ; // will index into CRC lookup table 
+....................  
+....................       uIndex = (modbus_serial_crc.b[1]) ^ data; // calculate the CRC 
+*
+02F4:  MOV.B   805,W0L
+02F6:  XOR.B   884,W0L
+02F8:  MOV.B   W0L,885
+....................       modbus_serial_crc.b[1] = (modbus_serial_crc.b[0]) ^ modbus_auchCRCHi[uIndex]; 
+02FA:  MOV.B   885,W0L
+02FC:  CLR.B   1
+02FE:  CALL    100
+0302:  MOV.B   W0L,805
+0304:  MOV.B   804,W0L
+0306:  XOR.B   805
+....................       modbus_serial_crc.b[0] = modbus_auchCRCLo[uIndex]; 
+0308:  MOV.B   885,W0L
+030A:  CLR.B   1
+030C:  CALL    1C8
+0310:  MOV.B   W0L,804
+....................    #endif 
+0312:  RETURN  
+.................... } 
+....................  
+.................... // Purpose:    Puts a character onto the serial line 
+.................... // Inputs:     Character 
+.................... // Outputs:    None 
+.................... void modbus_serial_putc(int8 c) 
+.................... { 
+....................    #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................       int8 asciih,asciil; 
+....................        
+....................       asciih=c>>4; 
+....................       if(asciih>9) 
+....................          asciih+=0x37; 
+....................       else 
+....................          asciih+=0x30; 
+....................       asciil=c&0xF; 
+....................       if(asciil>9) 
+....................          asciil+=0x37; 
+....................       else 
+....................          asciil+=0x30; 
+....................       fputc(asciih,MODBUS_SERIAL); 
+....................       fputc(asciil,MODBUS_SERIAL); 
+....................       modbus_calc_crc(c); 
+....................    #else 
+....................       fputc(c, MODBUS_SERIAL); 
+*
+06F0:  MOV.B   854,W0L
+06F2:  BTSC.B  219.1
+06F4:  BRA     6F2
+06F6:  MOV.B   W0L,21A
+06F8:  CLR.B   21B
+06FA:  PUSH    42
+06FC:  BCLR.B  81.7
+06FE:  SETM.B  42
+0700:  BSET.B  81.7
+....................       modbus_calc_crc(c); 
+0702:  MOV.B   854,W0L
+0704:  MOV.B   W0L,884
+0706:  CALL    2F4
+070A:  BCLR.B  81.7
+070C:  POP     42
+070E:  BSET.B  81.7
+....................       //delay_us(90000000/MODBUS_SERIAL_BAUD); //one stop bit.  not exact 
+....................    #endif 
+0710:  RETURN  
+.................... } 
+....................  
+.................... // Purpose:   Interrupt service routine for handling incoming serial data 
+.................... // Inputs:    None 
+.................... // Outputs:   None 
+.................... #if (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA) 
+.................... #int_rda 
+.................... #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA2) 
+.................... #int_rda2 
+.................... #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA3) 
+.................... #int_rda3 
+.................... #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_RDA4) 
+.................... #int_rda4 
+.................... #elif (MODBUS_SERIAL_INT_SOURCE==MODBUS_INT_EXT) 
+.................... #if defined(__PCD__) 
+.................... #int_ext0 
+.................... #else 
+.................... #int_ext 
+.................... #endif 
+.................... #else 
+.................... #error Please define a correct interrupt source 
+.................... #endif 
+.................... void incomming_modbus_serial() { 
+*
+0314:  PUSH    42
+0316:  PUSH    36
+0318:  PUSH    32
+031A:  MOV     W0,[W15++]
+031C:  MOV     #2,W0
+031E:  REPEAT  #C
+0320:  MOV     [W0++],[W15++]
+....................    char c; 
+....................    #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................       static int1 two_characters=0; 
+....................       static int8 datah,datal,data; 
+....................    #endif 
+....................  
+....................    c=fgetc(MODBUS_SERIAL); 
+0322:  CALL    2E6
+0326:  MOV.B   W0L,882
+....................     
+....................    if (!modbus_serial_new) 
+0328:  BTSC.B  802.0
+032A:  BRA     382
+....................    { 
+....................       #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................          if(modbus_serial_state == MODBUS_START) 
+....................          { 
+....................             if(c==':') 
+....................                modbus_serial_state++; 
+....................          } 
+....................          else if(modbus_serial_state == MODBUS_GETADDY) 
+....................          { 
+....................             if(!two_characters) 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datah=((c-0x37)<<4); 
+....................                else 
+....................                   datah=((c-0x30)<<4); 
+....................                modbus_serial_lrc=0; 
+....................             } 
+....................             else 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datal=c-0x37; 
+....................                else 
+....................                   datal=c-0x30; 
+....................                data=(datah | datal); 
+....................                modbus_rx.address=data; 
+....................                modbus_calc_crc(data); 
+....................                modbus_serial_state++; 
+....................             } 
+....................             two_characters++; 
+....................          } 
+....................          else if(modbus_serial_state == MODBUS_GETFUNC) 
+....................          { 
+....................             if(!two_characters) 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datah=((c-0x37)<<4); 
+....................                else 
+....................                   datah=((c-0x30)<<4); 
+....................             } 
+....................             else 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datal=c-0x37; 
+....................                else 
+....................                   datal=c-0x30; 
+....................                data=(datah | datal); 
+....................                modbus_rx.func=data; 
+....................                modbus_calc_crc(data); 
+....................                modbus_serial_state++; 
+....................                modbus_rx.len=0; 
+....................                modbus_rx.error=0; 
+....................             } 
+....................             two_characters++; 
+....................          } 
+....................          else if(modbus_serial_state == MODBUS_GETDATA) 
+....................          { 
+....................             if(c=='\r') 
+....................             { 
+....................                modbus_serial_state++; 
+....................                modbus_rx.len--; 
+....................                modbus_serial_lrc-=data; 
+....................             } 
+....................             else if(!two_characters) 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datah=((c-0x37)<<4); 
+....................                else 
+....................                   datah=((c-0x30)<<4); 
+....................                two_characters++; 
+....................             } 
+....................             else 
+....................             { 
+....................                if(c>=0x41) 
+....................                   datal=c-0x37; 
+....................                else 
+....................                   datal=c-0x30; 
+....................                data=(datah | datal); 
+....................                if (modbus_rx.len>=MODBUS_SERIAL_RX_BUFFER_SIZE) 
+....................                   modbus_rx.len=MODBUS_SERIAL_RX_BUFFER_SIZE-1; 
+....................                modbus_rx.data[modbus_rx.len]=data; 
+....................                modbus_rx.len++; 
+....................                modbus_calc_crc(data); 
+....................                two_characters++; 
+....................             } 
+....................          } 
+....................          else if(modbus_serial_state==MODBUS_STOP) 
+....................          { 
+....................             if(c=='\n') 
+....................             { 
+....................                modbus_serial_lrc=((0xFF-modbus_serial_lrc)+1); 
+....................                if(modbus_serial_lrc==data) 
+....................                   modbus_serial_new=TRUE; 
+....................             } 
+....................             modbus_serial_state=MODBUS_START; 
+....................             two_characters=0; 
+....................          } 
+....................       #else 
+....................              
+....................          if(modbus_serial_state == MODBUS_GETADDY) 
+032C:  CP0.B   803
+032E:  BRA     NZ,33E
+....................          { 
+....................             modbus_serial_crc.d = 0xFFFF; 
+0330:  SETM    804
+....................             modbus_rx.address = c; 
+0332:  MOV.B   882,W0L
+0334:  MOV.B   W0L,806
+....................             modbus_serial_state++; 
+0336:  INC.B   0803
+....................             modbus_rx.len = 0; 
+0338:  CLR.B   807
+....................             modbus_rx.error=0; 
+033A:  CLR.B   809
+....................          } 
+033C:  BRA     372
+....................          else if(modbus_serial_state == MODBUS_GETFUNC) 
+033E:  MOV     802,W4
+0340:  LSR     W4,#8,W4
+0342:  CP.B    W4L,#1
+0344:  BRA     NZ,34E
+....................          { 
+....................             modbus_rx.func = c; 
+0346:  MOV.B   882,W0L
+0348:  MOV.B   W0L,808
+....................             modbus_serial_state++; 
+034A:  INC.B   0803
+....................          } 
+034C:  BRA     372
+....................          else if(modbus_serial_state == MODBUS_GETDATA) 
+034E:  MOV     802,W4
+0350:  LSR     W4,#8,W4
+0352:  CP.B    W4L,#2
+0354:  BRA     NZ,372
+....................          { 
+....................             if (modbus_rx.len>=MODBUS_SERIAL_RX_BUFFER_SIZE) {modbus_rx.len=MODBUS_SERIAL_RX_BUFFER_SIZE-1;} 
+0356:  MOV.B   807,W0L
+0358:  SE      W0,W0
+035A:  MOV     #20,W4
+035C:  CP      W4,W0
+035E:  BRA     GT,364
+0360:  MOV.B   #1F,W0L
+0362:  MOV.B   W0L,807
+....................             modbus_rx.data[modbus_rx.len]=c; 
+0364:  MOV.B   807,W0L
+0366:  SE      W0,W0
+0368:  MOV     #80A,W4
+036A:  ADD     W0,W4,W5
+036C:  MOV     882,W0
+036E:  MOV.B   W0L,[W5+#0]
+....................             modbus_rx.len++; 
+0370:  INC.B   0807
+....................          } 
+....................     
+....................          modbus_calc_crc(c); 
+0372:  MOV.B   882,W0L
+0374:  MOV.B   W0L,884
+0376:  CALL    2F4
+....................          modbus_enable_timeout(TRUE); 
+037A:  MOV.B   #1,W0L
+037C:  MOV.B   W0L,884
+037E:  CALL    290
+....................       #endif 
+....................    } 
+....................    #if (MODBUS_TYPE == MODBUS_TYPE_MASTER) 
+....................       modbus_serial_wait=MODBUS_SERIAL_TIMEOUT; 
+....................    #endif 
+0382:  BCLR.B  87.0
+0384:  MOV     #1A,W0
+0386:  REPEAT  #C
+0388:  MOV     [--W15],[W0--]
+038A:  MOV     [--W15],W0
+038C:  POP     32
+038E:  POP     36
+0390:  POP     42
+0392:  RETFIE  
+.................... } 
+....................  
+.................... // Purpose:    Send a message over the RS485 bus 
+.................... // Inputs:     1) The destination address 
+.................... //             2) The number of bytes of data to send 
+.................... //             3) A pointer to the data to send 
+.................... //             4) The length of the data 
+.................... // Outputs:    TRUE if successful 
+.................... //             FALSE if failed 
+.................... // Note:       Format:  source | destination | data-length | data | checksum 
+....................  
+.................... void modbus_serial_send_start(int8 to, int8 func) 
+.................... { 
+....................    #if (MODBUS_SERIAL_TYPE==MODBUS_ASCII) 
+....................       modbus_serial_lrc=0; 
+....................    #else 
+....................       modbus_serial_crc.d=0xFFFF; 
+*
+0712:  SETM    804
+....................    #endif 
+....................    modbus_serial_new=FALSE; 
+0714:  BCLR.B  802.0
+....................  
+....................    //RCV_OFF(); 
+....................     
+.................... #if (MODBUS_SERIAL_ENABLE_PIN!=0)  
+....................    output_high(MODBUS_SERIAL_ENABLE_PIN); 
+0716:  BCLR.B  2DE.2
+0718:  BSET.B  2E2.2
+.................... #endif 
+....................  
+....................    #if (MODBUS_SERIAL_TYPE==MODBUS_RTU) 
+....................       delay_us(3500000/MODBUS_SERIAL_BAUD); //3.5 character delay 
+071A:  REPEAT  #29C
+071C:  NOP     
+....................    #else 
+....................       fputc(':',MODBUS_SERIAL); 
+....................    #endif 
+....................  
+....................    modbus_serial_putc(to); 
+071E:  MOV.B   850,W0L
+0720:  MOV.B   W0L,854
+0722:  CALL    6F0
+....................    modbus_serial_putc(func); 
+0726:  MOV.B   851,W0L
+0728:  MOV.B   W0L,854
+072A:  CALL    6F0
+072E:  RETURN  
+.................... } 
+....................  
+.................... void modbus_serial_send_stop() 
+.................... { 
+....................    #if (MODBUS_SERIAL_TYPE == MODBUS_ASCII) 
+....................       int8 i; 
+....................       
+....................       for(i=0;i<8;i++) 
+....................       { 
+....................          if(bit_test(modbus_serial_lrc,i)) 
+....................             bit_clear(modbus_serial_lrc,i); 
+....................          else 
+....................             bit_set(modbus_serial_lrc,i); 
+....................       } 
+....................       modbus_serial_lrc++; 
+....................        
+....................       modbus_serial_putc(modbus_serial_lrc); 
+....................       fputc('\r',MODBUS_SERIAL); 
+....................       fputc('\n',MODBUS_SERIAL); 
+....................    #else 
+....................       int8 crc_low, crc_high; 
+....................     
+....................       crc_high=modbus_serial_crc.b[1]; 
+0730:  MOV.B   805,W0L
+0732:  MOV.B   W0L,851
+....................       crc_low=modbus_serial_crc.b[0]; 
+0734:  MOV.B   804,W0L
+0736:  MOV.B   W0L,850
+....................     
+....................       modbus_serial_putc(crc_high); 
+0738:  MOV.B   851,W0L
+073A:  MOV.B   W0L,854
+073C:  CALL    6F0
+....................       modbus_serial_putc(crc_low); 
+0740:  MOV.B   850,W0L
+0742:  MOV.B   W0L,854
+0744:  CALL    6F0
+....................    #endif 
+....................     
+.................... #if (MODBUS_SERIAL_INT_SOURCE!=MODBUS_INT_EXT) 
+....................    WAIT_FOR_HW_BUFFER(); 
+0748:  BTSS.B  219.0
+074A:  BRA     748
+.................... #endif 
+....................     
+....................    #if (MODBUS_SERIAL_TYPE == MODBUS_RTU) 
+....................       delay_us(3500000/MODBUS_SERIAL_BAUD); //3.5 character delay 
+074C:  REPEAT  #29C
+074E:  NOP     
+....................    #endif 
+....................  
+....................   // RCV_ON(); 
+....................  
+.................... #if (MODBUS_SERIAL_ENABLE_PIN!=0)  
+....................    output_low(MODBUS_SERIAL_ENABLE_PIN); 
+0750:  BCLR.B  2DE.2
+0752:  BCLR.B  2E2.2
+.................... #endif 
+....................  
+....................    #if (MODBUS_SERIAL_TYPE == MODBUS_ASCII) 
+....................       modbus_serial_lrc=0; 
+....................    #else 
+....................       modbus_serial_crc.d=0xFFFF; 
+0754:  SETM    804
+....................    #endif 
+0756:  RETURN  
+.................... } 
+....................  
+.................... // Purpose:    Get a message from the RS485 bus and store it in a buffer 
+.................... // Inputs:     None 
+.................... // Outputs:    TRUE if a message was received 
+.................... //             FALSE if no message is available 
+.................... // Note:       Data will be filled in at the modbus_rx struct: 
+.................... int1 modbus_kbhit() 
+.................... { 
+....................    if(!modbus_serial_new) 
+*
+06CE:  BTSC.B  802.0
+06D0:  BRA     6D8
+....................       return FALSE; 
+06D2:  CLR.B   0
+06D4:  BRA     6EE
+06D6:  BRA     6E8
+....................    else if(modbus_rx.func & 0x80)           //did we receive an error? 
+06D8:  MOV.B   808,W0L
+06DA:  AND     #80,W0
+06DC:  CP0     W0
+06DE:  BRA     Z,6E8
+....................    { 
+....................       modbus_rx.error = modbus_rx.data[0];  //if so grab the error and return true 
+06E0:  MOV.B   80A,W0L
+06E2:  MOV.B   W0L,809
+....................       modbus_rx.len = 1; 
+06E4:  MOV.B   #1,W0L
+06E6:  MOV.B   W0L,807
+....................    } 
+....................    modbus_serial_new=FALSE; 
+06E8:  BCLR.B  802.0
+....................    return TRUE; 
+06EA:  MOV.B   #1,W0L
+06EC:  MOV.B   W0L,0
+06EE:  RETURN  
+.................... } 
+....................  
+.................... #if (MODBUS_TYPE==MODBUS_TYPE_MASTER) 
+.................... /*MODBUS Master Functions*/ 
+....................  
+.................... /******************************************************************** 
+.................... The following structs are used for read/write_sub_request.  These 
+.................... functions take in one of these structs. 
+.................... Please refer to the MODBUS protocol specification if you do not 
+.................... understand the members of the structure. 
+.................... ********************************************************************/ 
+.................... typedef struct _modbus_read_sub_request 
+.................... { 
+....................    int8 reference_type; 
+....................    int16 file_number; 
+....................    int16 record_number; 
+....................    int16 record_length; 
+.................... } modbus_read_sub_request; 
+....................  
+.................... typedef struct _modbus_write_sub_request 
+.................... { 
+....................    int8 reference_type; 
+....................    int16 file_number; 
+....................    int16 record_number; 
+....................    int16 record_length; 
+....................    int16 data[MODBUS_SERIAL_RX_BUFFER_SIZE-8]; 
+.................... } modbus_write_sub_request; 
+....................  
+....................  
+.................... /******************************************************************** 
+.................... The following functions are defined in the MODBUS protocol.  Please 
+.................... refer to http://www.modbus.org for the purpose of each of these. 
+.................... All functions take the slaves address as their first parameter. 
+.................... Each function returns the exception code received from the response. 
+.................... The function will return 0 if there were no errors in transmission. 
+.................... ********************************************************************/ 
+....................  
+.................... /* 
+.................... read_coils 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start reading from 
+....................            int16      quantity           Amount of addresses to read 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_coils(int8 address, int16 start_address, int16 quantity) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_COILS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................     
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_discrete_input 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start reading from 
+....................            int16      quantity           Amount of addresses to read 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_discrete_input(int8 address, int16 start_address, int16 quantity) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_DISCRETE_INPUT); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................        
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_holding_registers 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start reading from 
+....................            int16      quantity           Amount of addresses to read 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_holding_registers(int8 address, int16 start_address, int16 quantity) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_HOLDING_REGISTERS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................     
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_input_registers 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start reading from 
+....................            int16      quantity           Amount of addresses to read 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_input_registers(int8 address, int16 start_address, int16 quantity) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_INPUT_REGISTERS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................     
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... write_single_coil 
+.................... Input:     int8       address            Slave Address 
+....................            int16      output_address     Address to write into 
+....................            int1       on                 true for on, false for off 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_write_single_coil(int8 address, int16 output_address, int1 on) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_SINGLE_COIL); 
+....................  
+....................    modbus_serial_putc(make8(output_address,1)); 
+....................    modbus_serial_putc(make8(output_address,0)); 
+....................  
+....................    if(on) 
+....................        modbus_serial_putc(0xFF); 
+....................    else 
+....................        modbus_serial_putc(0x00); 
+....................     
+....................    modbus_serial_putc(0x00); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... write_single_register 
+.................... Input:     int8       address            Slave Address 
+....................            int16      reg_address        Address to write into 
+....................            int16      reg_value          Value to write 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_write_single_register(int8 address, int16 reg_address, int16 reg_value) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_SINGLE_REGISTER); 
+....................  
+....................    modbus_serial_putc(make8(reg_address,1)); 
+....................    modbus_serial_putc(make8(reg_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(reg_value,1)); 
+....................    modbus_serial_putc(make8(reg_value,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................     
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_exception_status 
+.................... Input:     int8       address            Slave Address 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_exception_status(int8 address) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_EXCEPTION_STATUS); 
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... diagnostics 
+.................... Input:     int8       address            Slave Address 
+....................            int16      sub_func           Subfunction to send 
+....................            int16      data               Data to send, changes based on subfunction 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_diagnostics(int8 address, int16 sub_func, int16 data) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_DIAGNOSTICS); 
+....................  
+....................    modbus_serial_putc(make8(sub_func,1)); 
+....................    modbus_serial_putc(make8(sub_func,0)); 
+....................  
+....................    modbus_serial_putc(make8(data,1)); 
+....................    modbus_serial_putc(make8(data,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... get_comm_event_couter 
+.................... Input:     int8       address            Slave Address 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_get_comm_event_counter(int8 address) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_GET_COMM_EVENT_COUNTER); 
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... get_comm_event_log 
+.................... Input:     int8       address            Slave Address 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_get_comm_event_log(int8 address) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_GET_COMM_EVENT_LOG); 
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... write_multiple_coils 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start at 
+....................            int16      quantity           Amount of coils to write to 
+....................            int1*      values             A pointer to an array holding the values to write 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_write_multiple_coils(int8 address, int16 start_address, int16 quantity, 
+....................                            int8 *values) 
+.................... { 
+....................    int8 i,count; 
+....................     
+....................    count = (int8)((quantity/8)); 
+....................     
+....................    if(quantity%8) 
+....................       count++;       
+....................  
+....................    modbus_serial_send_start(address, FUNC_WRITE_MULTIPLE_COILS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_putc(count); 
+....................  
+....................    for(i=0; i < count; ++i)  
+....................       modbus_serial_putc(values[i]); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... write_multiple_registers 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Address to start at 
+....................            int16      quantity           Amount of coils to write to 
+....................            int16*     values             A pointer to an array holding the data to write 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_write_multiple_registers(int8 address, int16 start_address, int16 quantity, 
+....................                            int16 *values) 
+.................... { 
+....................    int8 i,count; 
+....................     
+....................    count = quantity*2; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_WRITE_MULTIPLE_REGISTERS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................     
+....................    modbus_serial_putc(count); 
+....................  
+....................    for(i=0; i < quantity; ++i) 
+....................    { 
+....................       modbus_serial_putc(make8(values[i],1)); 
+....................       modbus_serial_putc(make8(values[i],0)); 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... report_slave_id 
+.................... Input:     int8       address            Slave Address 
+.................... Output:    exception                     0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_report_slave_id(int8 address) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_REPORT_SLAVE_ID); 
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_file_record 
+.................... Input:     int8                address            Slave Address 
+....................            int8                byte_count         Number of bytes to read 
+....................            read_sub_request*   request            Structure holding record information 
+.................... Output:    exception                              0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_file_record(int8 address, int8 byte_count,  
+....................                             modbus_read_sub_request *request) 
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_FILE_RECORD); 
+....................  
+....................    modbus_serial_putc(byte_count); 
+....................  
+....................    for(i=0; i < (byte_count/7); i+=7) 
+....................    { 
+....................       modbus_serial_putc(request->reference_type); 
+....................       modbus_serial_putc(make8(request->file_number, 1)); 
+....................       modbus_serial_putc(make8(request->file_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_number, 1)); 
+....................       modbus_serial_putc(make8(request->record_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_length, 1)); 
+....................       modbus_serial_putc(make8(request->record_length, 0)); 
+....................       request++; 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... write_file_record 
+.................... Input:     int8                address            Slave Address 
+....................            int8                byte_count         Number of bytes to read 
+....................            read_sub_request*   request            Structure holding record/data information 
+.................... Output:    exception                              0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_write_file_record(int8 address, int8 byte_count,  
+....................                             modbus_write_sub_request *request) 
+.................... { 
+....................    int8 i, j=0; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_WRITE_FILE_RECORD); 
+....................  
+....................    modbus_serial_putc(byte_count); 
+....................  
+....................    for(i=0; i < byte_count; i+=(7+(j*2))) 
+....................    { 
+....................       modbus_serial_putc(request->reference_type); 
+....................       modbus_serial_putc(make8(request->file_number, 1)); 
+....................       modbus_serial_putc(make8(request->file_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_number, 1)); 
+....................       modbus_serial_putc(make8(request->record_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_length, 1)); 
+....................       modbus_serial_putc(make8(request->record_length, 0)); 
+....................  
+....................       for(j=0; (j < request->record_length) &&  
+....................             (j < MODBUS_SERIAL_RX_BUFFER_SIZE-8); j+=2) 
+....................       { 
+....................          modbus_serial_putc(make8(request->data[j], 1)); 
+....................          modbus_serial_putc(make8(request->data[j], 0)); 
+....................       } 
+....................       request++; 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... mask_write_register 
+.................... Input:     int8       address            Slave Address 
+....................            int16      reference_address  Address to mask 
+....................            int16      AND_mask           A mask to AND with the data at reference_address 
+....................            int16      OR_mask            A mask to OR with the data at reference_address 
+.................... Output:    exception                              0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_mask_write_register(int8 address, int16 reference_address, 
+....................                            int16 AND_mask, int16 OR_mask) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_MASK_WRITE_REGISTER); 
+....................  
+....................    modbus_serial_putc(make8(reference_address,1)); 
+....................    modbus_serial_putc(make8(reference_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(AND_mask,1)); 
+....................    modbus_serial_putc(make8(AND_mask,0)); 
+....................  
+....................    modbus_serial_putc(make8(OR_mask, 1)); 
+....................    modbus_serial_putc(make8(OR_mask, 0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_write_multiple_registers 
+.................... Input:     int8       address                Slave Address 
+....................            int16      read_start             Address to start reading 
+....................            int16      read_quantity          Amount of registers to read 
+....................            int16      write_start            Address to start writing 
+....................            int16      write_quantity         Amount of registers to write 
+....................            int16*     write_registers_value  Pointer to an aray us to write 
+.................... Output:    exception                         0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_write_multiple_registers(int8 address, int16 read_start, 
+....................                                     int16 read_quantity, int16 write_start, 
+....................                                     int16 write_quantity, 
+....................                                     int16 *write_registers_value) 
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_WRITE_MULTIPLE_REGISTERS); 
+....................  
+....................    modbus_serial_putc(make8(read_start,1)); 
+....................    modbus_serial_putc(make8(read_start,0)); 
+....................  
+....................    modbus_serial_putc(make8(read_quantity,1)); 
+....................    modbus_serial_putc(make8(read_quantity,0)); 
+....................  
+....................    modbus_serial_putc(make8(write_start, 1)); 
+....................    modbus_serial_putc(make8(write_start, 0)); 
+....................  
+....................    modbus_serial_putc(make8(write_quantity, 1)); 
+....................    modbus_serial_putc(make8(write_quantity, 0)); 
+....................  
+....................    modbus_serial_putc((int8)(2*write_quantity)); 
+....................  
+....................    for(i=0; i < write_quantity ; i+=2) 
+....................    { 
+....................       modbus_serial_putc(make8(write_registers_value[i], 1)); 
+....................       modbus_serial_putc(make8(write_registers_value[i+1], 0)); 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... /* 
+.................... read_FIFO_queue 
+.................... Input:     int8       address           Slave Address 
+....................            int16      FIFO_address      FIFO address 
+.................... Output:    exception                    0 if no error, else the exception 
+.................... */ 
+.................... exception modbus_read_FIFO_queue(int8 address, int16 FIFO_address) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_FIFO_QUEUE); 
+....................  
+....................    modbus_serial_putc(make8(FIFO_address, 1)); 
+....................    modbus_serial_putc(make8(FIFO_address, 0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+....................  
+....................    MODBUS_SERIAL_WAIT_FOR_RESPONSE(); 
+....................  
+....................    return modbus_rx.error; 
+.................... } 
+....................  
+.................... #else 
+.................... /*MODBUS Slave Functions*/ 
+....................  
+.................... /******************************************************************** 
+.................... The following structs are used for read/write_sub_request_rsp.  These 
+.................... functions take in one of these structs.  Please refer to the MODBUS 
+.................... protocol specification if you do not understand the members of the 
+.................... structure. 
+.................... ********************************************************************/ 
+.................... typedef struct _modbus_read_sub_request_rsp 
+.................... { 
+....................    int8 record_length; 
+....................    int8 reference_type; 
+....................    int16 data[((MODBUS_SERIAL_RX_BUFFER_SIZE)/2)-3]; 
+.................... } modbus_read_sub_request_rsp; 
+....................  
+.................... typedef struct _modbus_write_sub_request_rsp 
+.................... { 
+....................    int8 reference_type; 
+....................    int16 file_number; 
+....................    int16 record_number; 
+....................    int16 record_length; 
+....................    int16 data[((MODBUS_SERIAL_RX_BUFFER_SIZE)/2)-8]; 
+.................... } modbus_write_sub_request_rsp; 
+....................  
+....................  
+.................... /******************************************************************** 
+.................... The following slave functions are defined in the MODBUS protocol. 
+.................... Please refer to http://www.modbus.org for the purpose of each of 
+.................... these.  All functions take the slaves address as their first 
+.................... parameter. 
+.................... ********************************************************************/ 
+....................  
+.................... /* 
+.................... read_coils_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int8       byte_count         Number of bytes being sent 
+....................            int8*      coil_data          Pointer to an array of data to send 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_coils_rsp(int8 address, int8 byte_count, int8* coil_data) 
+*
+0810:  MOV     W5,[W15++]
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_COILS); 
+0812:  MOV.B   840,W0L
+0814:  MOV.B   W0L,850
+0816:  MOV.B   #1,W0L
+0818:  MOV.B   W0L,851
+081A:  CALL    712
+....................  
+....................    modbus_serial_putc(byte_count); 
+081E:  MOV.B   841,W0L
+0820:  MOV.B   W0L,854
+0822:  CALL    6F0
+....................  
+....................    for(i=0; i < byte_count; ++i) 
+0826:  CLR.B   844
+0828:  MOV.B   844,W0L
+082A:  MOV     840,W4
+082C:  LSR     W4,#8,W4
+082E:  CP.B    W4L,W0L
+0830:  BRA     LE,846
+....................    { 
+....................       modbus_serial_putc(*coil_data); 
+0832:  MOV     842,W0
+0834:  MOV.B   [W0],W5L
+0836:  PUSH    854
+0838:  MOV.B   W5L,[W15-#2]
+083A:  POP     854
+083C:  CALL    6F0
+....................       coil_data++; 
+0840:  INC     0842
+0842:  INC.B   0844
+0844:  BRA     828
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+0846:  CALL    730
+084A:  MOV     [--W15],W5
+084C:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... read_discrete_input_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int8       byte_count         Number of bytes being sent 
+....................            int8*      input_data         Pointer to an array of data to send 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_discrete_input_rsp(int8 address, int8 byte_count,  
+....................                                     int8 *input_data) 
+084E:  MOV     W5,[W15++]
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_DISCRETE_INPUT); 
+0850:  MOV.B   840,W0L
+0852:  MOV.B   W0L,850
+0854:  MOV.B   #2,W0L
+0856:  MOV.B   W0L,851
+0858:  CALL    712
+....................  
+....................    modbus_serial_putc(byte_count); 
+085C:  MOV.B   841,W0L
+085E:  MOV.B   W0L,854
+0860:  CALL    6F0
+....................  
+....................    for(i=0; i < byte_count; ++i) 
+0864:  CLR.B   844
+0866:  MOV.B   844,W0L
+0868:  MOV     840,W4
+086A:  LSR     W4,#8,W4
+086C:  CP.B    W4L,W0L
+086E:  BRA     LE,884
+....................    { 
+....................       modbus_serial_putc(*input_data); 
+0870:  MOV     842,W0
+0872:  MOV.B   [W0],W5L
+0874:  PUSH    854
+0876:  MOV.B   W5L,[W15-#2]
+0878:  POP     854
+087A:  CALL    6F0
+....................       input_data++; 
+087E:  INC     0842
+0880:  INC.B   0844
+0882:  BRA     866
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+0884:  CALL    730
+0888:  MOV     [--W15],W5
+088A:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... read_holding_registers_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int8       byte_count         Number of bytes being sent 
+....................            int8*      reg_data           Pointer to an array of data to send 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_holding_registers_rsp(int8 address, int8 byte_count,  
+....................                                         int16 *reg_data) 
+088C:  MOV     W5,[W15++]
+088E:  MOV     W6,[W15++]
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_HOLDING_REGISTERS); 
+0890:  MOV.B   840,W0L
+0892:  MOV.B   W0L,850
+0894:  MOV.B   #3,W0L
+0896:  MOV.B   W0L,851
+0898:  CALL    712
+....................  
+....................    modbus_serial_putc(byte_count); 
+089C:  MOV.B   841,W0L
+089E:  MOV.B   W0L,854
+08A0:  CALL    6F0
+....................  
+....................    for(i=0; i < byte_count; i+=2) 
+08A4:  CLR.B   844
+08A6:  MOV.B   844,W0L
+08A8:  MOV     840,W4
+08AA:  LSR     W4,#8,W4
+08AC:  CP.B    W4L,W0L
+08AE:  BRA     LE,8DE
+....................    { 
+....................       modbus_serial_putc(make8(*reg_data,1)); 
+08B0:  MOV     842,W0
+08B2:  MOV     [W0],W5
+08B4:  MOV.B   B,W0L
+08B6:  MOV.B   W0L,W6L
+08B8:  PUSH    854
+08BA:  MOV.B   W6L,[W15-#2]
+08BC:  POP     854
+08BE:  CALL    6F0
+....................       modbus_serial_putc(make8(*reg_data,0)); 
+08C2:  MOV     842,W0
+08C4:  MOV     [W0],W5
+08C6:  MOV.B   W5L,W6L
+08C8:  PUSH    854
+08CA:  MOV.B   W6L,[W15-#2]
+08CC:  POP     854
+08CE:  CALL    6F0
+....................       reg_data++; 
+08D2:  INC2    0842
+08D4:  MOV.B   844,W0L
+08D6:  SE      W0,W0
+08D8:  ADD     W0,#2,W0
+08DA:  MOV.B   W0L,844
+08DC:  BRA     8A6
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+08DE:  CALL    730
+08E2:  MOV     [--W15],W6
+08E4:  MOV     [--W15],W5
+08E6:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... read_input_registers_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int8       byte_count         Number of bytes being sent 
+....................            int8*      input_data         Pointer to an array of data to send 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_input_registers_rsp(int8 address, int8 byte_count,  
+....................                                         int16 *input_data) 
+*
+091A:  MOV     W5,[W15++]
+091C:  MOV     W6,[W15++]
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_INPUT_REGISTERS); 
+091E:  MOV.B   840,W0L
+0920:  MOV.B   W0L,850
+0922:  MOV.B   #4,W0L
+0924:  MOV.B   W0L,851
+0926:  CALL    712
+....................  
+....................    modbus_serial_putc(byte_count); 
+092A:  MOV.B   841,W0L
+092C:  MOV.B   W0L,854
+092E:  CALL    6F0
+....................  
+....................    for(i=0; i < byte_count; i+=2) 
+0932:  CLR.B   844
+0934:  MOV.B   844,W0L
+0936:  MOV     840,W4
+0938:  LSR     W4,#8,W4
+093A:  CP.B    W4L,W0L
+093C:  BRA     LE,96C
+....................    { 
+....................       modbus_serial_putc(make8(*input_data,1)); 
+093E:  MOV     842,W0
+0940:  MOV     [W0],W5
+0942:  MOV.B   B,W0L
+0944:  MOV.B   W0L,W6L
+0946:  PUSH    854
+0948:  MOV.B   W6L,[W15-#2]
+094A:  POP     854
+094C:  CALL    6F0
+....................       modbus_serial_putc(make8(*input_data,0)); 
+0950:  MOV     842,W0
+0952:  MOV     [W0],W5
+0954:  MOV.B   W5L,W6L
+0956:  PUSH    854
+0958:  MOV.B   W6L,[W15-#2]
+095A:  POP     854
+095C:  CALL    6F0
+....................       input_data++; 
+0960:  INC2    0842
+0962:  MOV.B   844,W0L
+0964:  SE      W0,W0
+0966:  ADD     W0,#2,W0
+0968:  MOV.B   W0L,844
+096A:  BRA     934
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+096C:  CALL    730
+0970:  MOV     [--W15],W6
+0972:  MOV     [--W15],W5
+0974:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... write_single_coil_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      output_address     Echo of output address received 
+....................            int16      output_value       Echo of output value received 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_write_single_coil_rsp(int8 address, int16 output_address,  
+....................                                     int16 output_value) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_SINGLE_COIL); 
+....................  
+....................    modbus_serial_putc(make8(output_address,1)); 
+....................    modbus_serial_putc(make8(output_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(output_value,1)); 
+....................    modbus_serial_putc(make8(output_value,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... write_single_register_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      reg_address        Echo of register address received 
+....................            int16      reg_value          Echo of register value received 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_write_single_register_rsp(int8 address, int16 reg_address,  
+....................                                         int16 reg_value) 
+0976:  MOV     W5,[W15++]
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_SINGLE_REGISTER); 
+0978:  MOV.B   846,W0L
+097A:  MOV.B   W0L,850
+097C:  MOV.B   #6,W0L
+097E:  MOV.B   W0L,851
+0980:  CALL    712
+....................  
+....................    modbus_serial_putc(make8(reg_address,1)); 
+0984:  MOV.B   849,W0L
+0986:  MOV.B   W0L,W5L
+0988:  PUSH    854
+098A:  MOV.B   W5L,[W15-#2]
+098C:  POP     854
+098E:  CALL    6F0
+....................    modbus_serial_putc(make8(reg_address,0)); 
+0992:  MOV.B   848,W0L
+0994:  MOV.B   W0L,A
+0996:  PUSH    854
+0998:  MOV.B   W5L,[W15-#2]
+099A:  POP     854
+099C:  CALL    6F0
+....................  
+....................    modbus_serial_putc(make8(reg_value,1)); 
+09A0:  MOV.B   84B,W0L
+09A2:  MOV.B   W0L,W5L
+09A4:  PUSH    854
+09A6:  MOV.B   W5L,[W15-#2]
+09A8:  POP     854
+09AA:  CALL    6F0
+....................    modbus_serial_putc(make8(reg_value,0)); 
+09AE:  MOV.B   84A,W0L
+09B0:  MOV.B   W0L,A
+09B2:  PUSH    854
+09B4:  MOV.B   W5L,[W15-#2]
+09B6:  POP     854
+09B8:  CALL    6F0
+....................  
+....................    modbus_serial_send_stop(); 
+09BC:  CALL    730
+09C0:  MOV     [--W15],W5
+09C2:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... read_exception_status_rsp 
+.................... Input:     int8       address            Slave Address 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_exception_status_rsp(int8 address, int8 data) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_READ_EXCEPTION_STATUS); 
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... diagnostics_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      sub_func           Echo of sub function received 
+....................            int16      data               Echo of data received 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_diagnostics_rsp(int8 address, int16 sub_func, int16 data) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_DIAGNOSTICS); 
+....................  
+....................    modbus_serial_putc(make8(sub_func,1)); 
+....................    modbus_serial_putc(make8(sub_func,0)); 
+....................  
+....................    modbus_serial_putc(make8(data,1)); 
+....................    modbus_serial_putc(make8(data,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... get_comm_event_counter_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      status             Status, refer to MODBUS documentation 
+....................            int16      event_count        Count of events 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_get_comm_event_counter_rsp(int8 address, int16 status,  
+....................                                         int16 event_count) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_GET_COMM_EVENT_COUNTER); 
+....................  
+....................    modbus_serial_putc(make8(status, 1)); 
+....................    modbus_serial_putc(make8(status, 0)); 
+....................  
+....................    modbus_serial_putc(make8(event_count, 1)); 
+....................    modbus_serial_putc(make8(event_count, 0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... get_comm_event_counter_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      status             Status, refer to MODBUS documentation 
+....................            int16      event_count        Count of events 
+....................            int16      message_count      Count of messages 
+....................            int8*      events             Pointer to event data 
+....................            int8       events_len         Length of event data in bytes 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_get_comm_event_log_rsp(int8 address, int16 status, 
+....................                                     int16 event_count, int16 message_count,  
+....................                                     int8 *events, int8 events_len) 
+.................... { 
+....................    int8 i; 
+....................      
+....................    modbus_serial_send_start(address, FUNC_GET_COMM_EVENT_LOG); 
+....................  
+....................    modbus_serial_putc(events_len+6); 
+....................  
+....................    modbus_serial_putc(make8(status, 1)); 
+....................    modbus_serial_putc(make8(status, 0)); 
+....................  
+....................    modbus_serial_putc(make8(event_count, 1)); 
+....................    modbus_serial_putc(make8(event_count, 0)); 
+....................  
+....................    modbus_serial_putc(make8(message_count, 1)); 
+....................    modbus_serial_putc(make8(message_count, 0)); 
+....................  
+....................    for(i=0; i < events_len; ++i) 
+....................    { 
+....................       modbus_serial_putc(*events); 
+....................       events++; 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... write_multiple_coils_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Echo of address to start at 
+....................            int16      quantity           Echo of amount of coils written to 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_write_multiple_coils_rsp(int8 address, int16 start_address,  
+....................                                         int16 quantity) 
+09C4:  MOV     W5,[W15++]
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_MULTIPLE_COILS); 
+09C6:  MOV.B   846,W0L
+09C8:  MOV.B   W0L,850
+09CA:  MOV.B   #F,W0L
+09CC:  MOV.B   W0L,851
+09CE:  CALL    712
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+09D2:  MOV.B   849,W0L
+09D4:  MOV.B   W0L,W5L
+09D6:  PUSH    854
+09D8:  MOV.B   W5L,[W15-#2]
+09DA:  POP     854
+09DC:  CALL    6F0
+....................    modbus_serial_putc(make8(start_address,0)); 
+09E0:  MOV.B   848,W0L
+09E2:  MOV.B   W0L,A
+09E4:  PUSH    854
+09E6:  MOV.B   W5L,[W15-#2]
+09E8:  POP     854
+09EA:  CALL    6F0
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+09EE:  MOV.B   84B,W0L
+09F0:  MOV.B   W0L,W5L
+09F2:  PUSH    854
+09F4:  MOV.B   W5L,[W15-#2]
+09F6:  POP     854
+09F8:  CALL    6F0
+....................    modbus_serial_putc(make8(quantity,0)); 
+09FC:  MOV.B   84A,W0L
+09FE:  MOV.B   W0L,A
+0A00:  PUSH    854
+0A02:  MOV.B   W5L,[W15-#2]
+0A04:  POP     854
+0A06:  CALL    6F0
+....................  
+....................    modbus_serial_send_stop(); 
+0A0A:  CALL    730
+0A0E:  MOV     [--W15],W5
+0A10:  RETURN  
+.................... } 
+....................  
+.................... /* 
+.................... write_multiple_registers_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int16      start_address      Echo of address to start at 
+....................            int16      quantity           Echo of amount of registers written to 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_write_multiple_registers_rsp(int8 address, int16 start_address,  
+....................                                             int16 quantity) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_WRITE_MULTIPLE_REGISTERS); 
+....................  
+....................    modbus_serial_putc(make8(start_address,1)); 
+....................    modbus_serial_putc(make8(start_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(quantity,1)); 
+....................    modbus_serial_putc(make8(quantity,0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... report_slave_id_rsp 
+.................... Input:     int8       address            Slave Address 
+....................            int8       slave_id           Slave Address 
+....................            int8       run_status         Are we running? 
+....................            int8*      data               Pointer to an array holding the data 
+....................            int8       data_len           Length of data in bytes 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_report_slave_id_rsp(int8 address, int8 slave_id, int1 run_status, 
+....................                               int8 *data, int8 data_len) 
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_REPORT_SLAVE_ID); 
+....................  
+....................    modbus_serial_putc(data_len+2); 
+....................    modbus_serial_putc(slave_id); 
+....................  
+....................    if(run_status) 
+....................     modbus_serial_putc(0xFF); 
+....................    else 
+....................     modbus_serial_putc(0x00); 
+....................  
+....................    for(i=0; i < data_len; ++i) 
+....................    { 
+....................       modbus_serial_putc(*data); 
+....................       data++; 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... read_file_record_rsp 
+.................... Input:     int8                     address            Slave Address 
+....................            int8                     byte_count         Number of bytes to send 
+....................            read_sub_request_rsp*    request            Structure holding record/data information 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_file_record_rsp(int8 address, int8 byte_count,  
+....................                                     modbus_read_sub_request_rsp *request) 
+.................... { 
+....................    int8 i=0,j; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_FILE_RECORD); 
+....................  
+....................    modbus_serial_putc(byte_count); 
+....................  
+....................    while(i < byte_count); 
+....................    { 
+....................       modbus_serial_putc(request->record_length); 
+....................       modbus_serial_putc(request->reference_type); 
+....................  
+....................       for(j=0; (j < request->record_length); j+=2) 
+....................       { 
+....................          modbus_serial_putc(make8(request->data[j], 1)); 
+....................          modbus_serial_putc(make8(request->data[j], 0)); 
+....................       } 
+....................  
+....................       i += (request->record_length)+1; 
+....................       request++; 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... write_file_record_rsp 
+.................... Input:     int8                     address            Slave Address 
+....................            int8                     byte_count         Echo of number of bytes sent 
+....................            write_sub_request_rsp*   request            Echo of Structure holding record information 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_write_file_record_rsp(int8 address, int8 byte_count,  
+....................                                     modbus_write_sub_request_rsp *request) 
+.................... { 
+....................    int8 i, j=0; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_WRITE_FILE_RECORD); 
+....................  
+....................    modbus_serial_putc(byte_count); 
+....................  
+....................    for(i=0; i < byte_count; i+=(7+(j*2))) 
+....................    { 
+....................       modbus_serial_putc(request->reference_type); 
+....................       modbus_serial_putc(make8(request->file_number, 1)); 
+....................       modbus_serial_putc(make8(request->file_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_number, 1)); 
+....................       modbus_serial_putc(make8(request->record_number, 0)); 
+....................       modbus_serial_putc(make8(request->record_length, 1)); 
+....................       modbus_serial_putc(make8(request->record_length, 0)); 
+....................  
+....................       for(j=0; (j < request->record_length); j+=2) 
+....................       { 
+....................          modbus_serial_putc(make8(request->data[j], 1)); 
+....................          modbus_serial_putc(make8(request->data[j], 0)); 
+....................       } 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... mask_write_register_rsp 
+.................... Input:     int8        address            Slave Address 
+....................            int16       reference_address  Echo of reference address 
+....................            int16       AND_mask           Echo of AND mask 
+....................            int16       OR_mask            Echo or OR mask 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_mask_write_register_rsp(int8 address, int16 reference_address, 
+....................                            int16 AND_mask, int16 OR_mask) 
+.................... { 
+....................    modbus_serial_send_start(address, FUNC_MASK_WRITE_REGISTER); 
+....................  
+....................    modbus_serial_putc(make8(reference_address,1)); 
+....................    modbus_serial_putc(make8(reference_address,0)); 
+....................  
+....................    modbus_serial_putc(make8(AND_mask,1)); 
+....................    modbus_serial_putc(make8(AND_mask,0)); 
+....................  
+....................    modbus_serial_putc(make8(OR_mask, 1)); 
+....................    modbus_serial_putc(make8(OR_mask, 0)); 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... read_write_multiple_registers_rsp 
+.................... Input:     int8        address            Slave Address 
+....................            int16*      data               Pointer to an array of data 
+....................            int8        data_len           Length of data in bytes 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_write_multiple_registers_rsp(int8 address, int8 data_len,  
+....................                                                 int16 *data) 
+.................... { 
+....................    int8 i; 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_WRITE_MULTIPLE_REGISTERS); 
+....................  
+....................    modbus_serial_putc(data_len*2); 
+....................  
+....................    for(i=0; i < data_len*2; i+=2) 
+....................    { 
+....................       modbus_serial_putc(make8(data[i], 1)); 
+....................       modbus_serial_putc(make8(data[i], 0)); 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... /* 
+.................... read_FIFO_queue_rsp 
+.................... Input:     int8        address            Slave Address 
+....................            int16       FIFO_len           Length of FIFO in bytes 
+....................            int16*      data               Pointer to an array of data 
+.................... Output:    void 
+.................... */ 
+.................... void modbus_read_FIFO_queue_rsp(int8 address, int16 FIFO_len, int16 *data) 
+.................... { 
+....................    int8 i; 
+....................    int16 byte_count; 
+....................  
+....................    byte_count = ((FIFO_len*2)+2); 
+....................  
+....................    modbus_serial_send_start(address, FUNC_READ_FIFO_QUEUE); 
+....................  
+....................    modbus_serial_putc(make8(byte_count, 1)); 
+....................    modbus_serial_putc(make8(byte_count, 0)); 
+....................  
+....................    modbus_serial_putc(make8(FIFO_len, 1)); 
+....................    modbus_serial_putc(make8(FIFO_len, 0)); 
+....................  
+....................    for(i=0; i < FIFO_len; i+=2) 
+....................    { 
+....................       modbus_serial_putc(make8(data[i], 1)); 
+....................       modbus_serial_putc(make8(data[i], 0)); 
+....................    } 
+....................  
+....................    modbus_serial_send_stop(); 
+.................... } 
+....................  
+.................... void modbus_exception_rsp(int8 address, int16 func, exception error) 
+*
+0758:  MOV     W5,[W15++]
+.................... { 
+....................    modbus_serial_send_start(address, func|0x80); 
+075A:  MOV     842,W5
+075C:  IOR     #80,W5
+075E:  MOV.B   840,W0L
+0760:  MOV.B   W0L,850
+0762:  MOV.B   W5L,W0L
+0764:  MOV.B   W0L,851
+0766:  CALL    712
+....................    modbus_serial_putc(error); 
+076A:  MOV.B   841,W0L
+076C:  MOV.B   W0L,854
+076E:  CALL    6F0
+....................    modbus_serial_send_stop(); 
+0772:  CALL    730
+0776:  MOV     [--W15],W5
+0778:  RETURN  
+.................... } 
+....................  
+.................... #endif 
+....................  
+....................  
+.................... #define INPUT0 (pin_D2) 
+.................... #define INPUT1 (pin_D8) 
+.................... #define INPUT2 (pin_F6) 
+.................... #define INPUT3 (pin_F3) 
+....................  
+.................... //digital output 
+.................... #define OUTPUT0 (pin_B9) 
+.................... #define OUTPUT1 (pin_B10) 
+.................... #define OUTPUT2 (pin_B11) 
+.................... #define OUTPUT3 (pin_B12) 
+.................... #define OUTPUT4 (pin_D0) 
+.................... #define OUTPUT5 (pin_D1) 
+.................... #define OUTPUT6 (pin_F0) 
+.................... #define OUTPUT7 (pin_F1)  
+.................... /* 
+.................... //dac pins 
+.................... #define DAC_SELECT PIN_B2 
+.................... #define DAC_DI     PIN_F2 
+.................... #define DAC_DO     PIN_F3 
+.................... #define DAC_CLK    PIN_F6 
+.................... */ 
+.................... //Segment Led Driver 
+.................... #define STB     pin_C13 
+.................... #define CLK     pin_C14 
+.................... #define OE      pin_D9 
+.................... #define DAT     pin_A11 
+....................  
+.................... #define TIMER1_VALUE (65536-359) 
+....................  
+.................... int16 analog1; 
+.................... int16 analog_out,data_out_old; 
+.................... int8 digi_out; 
+.................... unsigned int8 modbus_addr; 
+.................... int1 t_bit=0; 
+....................  
+.................... unsigned char convert(unsigned char val) 
+.................... { 
+....................    unsigned char buffer; 
+....................    switch(val) 
+*
+053C:  MOV.B   854,W0L
+053E:  CLR.B   1
+0540:  XOR     #0,W0
+0542:  BRA     Z,56A
+0544:  XOR     #1,W0
+0546:  BRA     Z,570
+0548:  XOR     #3,W0
+054A:  BRA     Z,576
+054C:  XOR     #1,W0
+054E:  BRA     Z,57C
+0550:  XOR     #7,W0
+0552:  BRA     Z,582
+0554:  XOR     #1,W0
+0556:  BRA     Z,588
+0558:  XOR     #3,W0
+055A:  BRA     Z,58E
+055C:  XOR     #1,W0
+055E:  BRA     Z,594
+0560:  XOR     #F,W0
+0562:  BRA     Z,59A
+0564:  XOR     #1,W0
+0566:  BRA     Z,5A0
+0568:  BRA     5A6
+....................    {       
+....................       case 0: buffer = 0b01001000; break; 
+056A:  MOV.B   #48,W0L
+056C:  MOV.B   W0L,855
+056E:  BRA     5AA
+....................       case 1: buffer = 0b11101101; break; 
+0570:  MOV.B   #ED,W0L
+0572:  MOV.B   W0L,855
+0574:  BRA     5AA
+....................       case 2: buffer = 0b10011000; break; 
+0576:  MOV.B   #98,W0L
+0578:  MOV.B   W0L,855
+057A:  BRA     5AA
+....................       case 3: buffer = 0b10001001; break; 
+057C:  MOV.B   #89,W0L
+057E:  MOV.B   W0L,855
+0580:  BRA     5AA
+....................       case 4: buffer = 0b00101101; break; 
+0582:  MOV.B   #2D,W0L
+0584:  MOV.B   W0L,855
+0586:  BRA     5AA
+....................       case 5: buffer = 0b00001011; break; 
+0588:  MOV.B   #B,W0L
+058A:  MOV.B   W0L,855
+058C:  BRA     5AA
+....................       case 6: buffer = 0b00001010; break; 
+058E:  MOV.B   #A,W0L
+0590:  MOV.B   W0L,855
+0592:  BRA     5AA
+....................       case 7: buffer = 0b11101001; break; 
+0594:  MOV.B   #E9,W0L
+0596:  MOV.B   W0L,855
+0598:  BRA     5AA
+....................       case 8: buffer = 0b00001000; break; 
+059A:  MOV.B   #8,W0L
+059C:  MOV.B   W0L,855
+059E:  BRA     5AA
+....................       case 9: buffer = 0b00001001; break; 
+05A0:  MOV.B   #9,W0L
+05A2:  MOV.B   W0L,855
+05A4:  BRA     5AA
+....................       default: buffer = 0b10111111; 
+05A6:  MOV.B   #BF,W0L
+05A8:  MOV.B   W0L,855
+....................    } 
+....................    return buffer; 
+05AA:  MOV.B   855,W0L
+05AC:  RETURN  
+.................... } 
+....................  
+.................... void ledWrNum(unsigned int val) 
+05AE:  MOV     W5,[W15++]
+05B0:  MOV     W6,[W15++]
+.................... { 
+....................    unsigned char i, j, buffer, st[3],t[3]; 
+....................  
+....................    if(val>999) 
+05B2:  MOV     840,W4
+05B4:  MOV     #3E7,W3
+05B6:  CP      W3,W4
+05B8:  BRA     C,5D4
+....................    { 
+....................       for(i = 0; i < 3; i++) 
+05BA:  CLR.B   842
+05BC:  MOV     842,W4
+05BE:  CP.B    W4L,#3
+05C0:  BRA     C,5D2
+....................          st[i] = 0b11111101; 
+05C2:  MOV     842,W4
+05C4:  CLR.B   9
+05C6:  MOV     #846,W3
+05C8:  ADD     W4,W3,W5
+05CA:  MOV.B   #FD,W0L
+05CC:  MOV.B   W0L,[W5]
+05CE:  INC.B   0842
+05D0:  BRA     5BC
+....................    } 
+05D2:  BRA     65C
+....................    else 
+....................    { 
+....................       if(val == 0) 
+05D4:  CP0     840
+05D6:  BRA     NZ,5FA
+....................       { 
+....................          st[0] = convert(0); 
+05D8:  CLR.B   854
+05DA:  CALL    53C
+05DE:  MOV.B   W0L,846
+....................          for(i = 1; i < 3; i++) 
+05E0:  MOV.B   #1,W0L
+05E2:  MOV.B   W0L,842
+05E4:  MOV     842,W4
+05E6:  CP.B    W4L,#3
+05E8:  BRA     C,5F8
+....................             st[i] = 0xFF; 
+05EA:  MOV     842,W4
+05EC:  CLR.B   9
+05EE:  MOV     #846,W3
+05F0:  ADD     W4,W3,W5
+05F2:  SETM.B  [W5]
+05F4:  INC.B   0842
+05F6:  BRA     5E4
+....................       } 
+05F8:  BRA     65C
+....................       else 
+....................       { 
+....................          i = 0; 
+05FA:  CLR.B   842
+....................          while(val != 0) 
+05FC:  CP0     840
+05FE:  BRA     Z,640
+....................          { 
+....................             st[i] = val%10; 
+0600:  MOV     842,W4
+0602:  CLR.B   9
+0604:  MOV     #846,W3
+0606:  ADD     W4,W3,W5
+0608:  MOV     840,W4
+060A:  MOV     #A,W3
+060C:  REPEAT  #11
+060E:  DIV.U   W4,W3
+0610:  MOV     W1,W0
+0612:  MOV.B   W0L,[W5]
+....................             st[i] = convert(st[i]); 
+0614:  MOV     842,W4
+0616:  CLR.B   9
+0618:  MOV     #846,W3
+061A:  ADD     W4,W3,W5
+061C:  MOV     842,W4
+061E:  CLR.B   9
+0620:  MOV     #846,W3
+0622:  ADD     W4,W3,W0
+0624:  MOV.B   [W0],W6L
+0626:  PUSH    854
+0628:  MOV.B   W6L,[W15-#2]
+062A:  POP     854
+062C:  CALL    53C
+0630:  MOV.B   W0L,[W5]
+....................             val = val/10; 
+0632:  MOV     840,W4
+0634:  MOV     #A,W3
+0636:  REPEAT  #11
+0638:  DIV.U   W4,W3
+063A:  MOV     W0,840
+....................             i++; 
+063C:  INC.B   0842
+063E:  BRA     5FC
+....................          }          
+....................          for(j = i; j < 3; j++) 
+0640:  MOV.B   842,W0L
+0642:  MOV.B   W0L,843
+0644:  MOV     842,W4
+0646:  LSR     W4,#8,W4
+0648:  CP.B    W4L,#3
+064A:  BRA     C,65C
+....................             st[j] = 0xBF;                
+064C:  MOV     842,W4
+064E:  LSR     W4,#8,W4
+0650:  MOV     #846,W3
+0652:  ADD     W4,W3,W5
+0654:  MOV.B   #BF,W0L
+0656:  MOV.B   W0L,[W5]
+0658:  INC.B   0843
+065A:  BRA     644
+....................       } 
+....................    } 
+....................  
+....................    for(i=0;i<3;i++) t[i] = st[2-i]; 
+065C:  CLR.B   842
+065E:  MOV     842,W4
+0660:  CP.B    W4L,#3
+0662:  BRA     C,67E
+0664:  MOV     842,W4
+0666:  CLR.B   9
+0668:  MOV     #84A,W3
+066A:  ADD     W4,W3,W5
+066C:  MOV     842,W4
+066E:  CLR.B   9
+0670:  MOV     #2,W3
+0672:  SUB     W3,W4,W6
+0674:  MOV     #846,W4
+0676:  ADD     W6,W4,W0
+0678:  MOV.B   [W0],[W5]
+067A:  INC.B   0842
+067C:  BRA     65E
+....................   // for(i=0;i<3;i++) {st[i] = t[i];t[i] = 0;} 
+....................    output_low(STB);       
+067E:  BCLR.B  2CD.5
+0680:  BCLR.B  2D1.5
+....................    for(i = 0; i < 3; i++) 
+0682:  CLR.B   842
+0684:  MOV     842,W4
+0686:  CP.B    W4L,#3
+0688:  BRA     C,6C4
+....................    { 
+....................       buffer = 0x01; 
+068A:  MOV.B   #1,W0L
+068C:  MOV.B   W0L,844
+....................       for(j = 0; j < 8; j++) 
+068E:  CLR.B   843
+0690:  MOV     842,W4
+0692:  LSR     W4,#8,W4
+0694:  CP.B    W4L,#8
+0696:  BRA     C,6C0
+....................       { 
+....................          output_low(CLK); 
+0698:  BCLR.B  2CD.6
+069A:  BCLR.B  2D1.6
+....................          if(st[i] & buffer)   output_high(DAT); 
+069C:  MOV     842,W4
+069E:  CLR.B   9
+06A0:  MOV     #846,W3
+06A2:  ADD     W4,W3,W0
+06A4:  MOV.B   [W0],W0L
+06A6:  AND.B   844,W0L
+06A8:  CP0.B   W0L
+06AA:  BRA     Z,6B2
+06AC:  BCLR.B  2C1.3
+06AE:  BSET.B  2C5.3
+06B0:  BRA     6B6
+....................          else         output_low(DAT); 
+06B2:  BCLR.B  2C1.3
+06B4:  BCLR.B  2C5.3
+....................          output_high(CLK); 
+06B6:  BCLR.B  2CD.6
+06B8:  BSET.B  2D1.6
+....................          buffer <<= 1; 
+06BA:  SL.B    844
+06BC:  INC.B   0843
+06BE:  BRA     690
+....................       } 
+06C0:  INC.B   0842
+06C2:  BRA     684
+....................    } 
+....................    output_high(STB); 
+06C4:  BCLR.B  2CD.5
+06C6:  BSET.B  2D1.5
+06C8:  MOV     [--W15],W6
+06CA:  MOV     [--W15],W5
+06CC:  RETURN  
+.................... }                            
+....................  
+....................              
+....................  
+.................... /******************************************************** 
+.................... * Purpose:       Initializes dac device 
+.................... *                 
+.................... ********************************************************/ 
+.................... /* 
+.................... void write_dac(int16 value) 
+.................... { 
+....................    int8 low,high; 
+....................    high=(value>>8)&0xff; 
+....................    low=value&0xff; 
+....................  
+....................    //output_low(DAC_DI); 
+....................    //output_high(DAC_SELECT); 
+....................    //delay_us(100); 
+....................    output_low(DAC_SELECT); 
+....................    spi_write(low); 
+....................    spi_write(high); 
+....................    output_high(DAC_SELECT); 
+....................    delay_ms(10); 
+....................    //output_low(DAC_SELECT); 
+.................... } 
+.................... */ 
+.................... int16 adc_read(int1 port) 
+.................... { 
+....................    int16 value; 
+....................    if(port==0) 
+*
+08E8:  CP0.B   840
+08EA:  BRA     NZ,900
+....................    { 
+....................       set_adc_channel(0); 
+08EC:  CLR     2A6
+....................       delay_us(10); 
+08EE:  REPEAT  #10
+08F0:  NOP     
+....................       value = read_adc(); 
+08F2:  BCLR.B  2A0.0
+08F4:  BSET.B  2A0.1
+08F6:  BTSS.B  2A0.0
+08F8:  BRA     8F6
+08FA:  PUSH    280
+08FC:  POP     842
+....................    } 
+08FE:  BRA     914
+....................    else 
+....................    { 
+....................       set_adc_channel(1); 
+0900:  MOV     #1,W4
+0902:  MOV     W4,2A6
+....................       delay_us(10); 
+0904:  REPEAT  #10
+0906:  NOP     
+....................       value = read_adc(); 
+0908:  BCLR.B  2A0.0
+090A:  BSET.B  2A0.1
+090C:  BTSS.B  2A0.0
+090E:  BRA     90C
+0910:  PUSH    280
+0912:  POP     842
+....................    } 
+....................    return value; 
+0914:  PUSH    842
+0916:  POP     0
+0918:  RETURN  
+.................... } 
+....................  
+.................... /*This function may come in handy for you since MODBUS uses MSB first.*/ 
+.................... int8 swap_bits(int8 c) 
+*
+077A:  MOV     W5,[W15++]
+.................... { 
+....................    return ((c&1)?128:0)|((c&2)?64:0)|((c&4)?32:0)|((c&8)?16:0)|((c&16)?8:0) 
+....................           |((c&32)?4:0)|((c&64)?2:0)|((c&128)?1:0); 
+077C:  MOV.B   840,W0L
+077E:  SE      W0,W0
+0780:  AND     W0,#1,W0
+0782:  CP0     W0
+0784:  BRA     Z,78A
+0786:  MOV.B   #80,W0L
+0788:  BRA     78C
+078A:  CLR.B   W0
+078C:  MOV.B   W0L,W5L
+078E:  MOV.B   840,W0L
+0790:  SE      W0,W0
+0792:  AND     W0,#2,W0
+0794:  CP0     W0
+0796:  BRA     Z,79C
+0798:  MOV.B   #40,W0L
+079A:  BRA     79E
+079C:  CLR.B   W0
+079E:  IOR.B    W5L,  W0L,W5L
+07A0:  MOV.B   840,W0L
+07A2:  SE      W0,W0
+07A4:  AND     W0,#4,W0
+07A6:  CP0     W0
+07A8:  BRA     Z,7AE
+07AA:  MOV.B   #20,W0L
+07AC:  BRA     7B0
+07AE:  CLR.B   W0
+07B0:  IOR.B    W5L,  W0L,W5L
+07B2:  MOV.B   840,W0L
+07B4:  SE      W0,W0
+07B6:  AND     W0,#8,W0
+07B8:  CP0     W0
+07BA:  BRA     Z,7C0
+07BC:  MOV.B   #10,W0L
+07BE:  BRA     7C2
+07C0:  CLR.B   W0
+07C2:  IOR.B    W5L,  W0L,W5L
+07C4:  MOV.B   840,W0L
+07C6:  SE      W0,W0
+07C8:  AND     W0,#10,W0
+07CA:  CP0     W0
+07CC:  BRA     Z,7D2
+07CE:  MOV.B   #8,W0L
+07D0:  BRA     7D4
+07D2:  CLR.B   W0
+07D4:  IOR.B    W5L,  W0L,W5L
+07D6:  MOV.B   840,W0L
+07D8:  SE      W0,W0
+07DA:  AND     #20,W0
+07DC:  CP0     W0
+07DE:  BRA     Z,7E4
+07E0:  MOV.B   #4,W0L
+07E2:  BRA     7E6
+07E4:  CLR.B   W0
+07E6:  IOR.B    W5L,  W0L,W5L
+07E8:  MOV.B   840,W0L
+07EA:  SE      W0,W0
+07EC:  AND     #40,W0
+07EE:  CP0     W0
+07F0:  BRA     Z,7F6
+07F2:  MOV.B   #2,W0L
+07F4:  BRA     7F8
+07F6:  CLR.B   W0
+07F8:  IOR.B    W5L,  W0L,W5L
+07FA:  MOV.B   840,W0L
+07FC:  SE      W0,W0
+07FE:  AND     #80,W0
+0800:  CP0     W0
+0802:  BRA     Z,808
+0804:  MOV.B   #1,W0L
+0806:  BRA     80A
+0808:  CLR.B   W0
+080A:  IOR.B    W5L,  W0L,W0L
+080C:  MOV     [--W15],W5
+080E:  RETURN  
+.................... } 
+....................  
+.................... //CLK and STB 
+.................... void set_output(int8 port,int1 b) 
+.................... { 
+....................       switch(port) 
+*
+0446:  MOV.B   840,W0L
+0448:  CLR.B   1
+044A:  XOR     #0,W0
+044C:  BRA     Z,46C
+044E:  XOR     #1,W0
+0450:  BRA     Z,486
+0452:  XOR     #3,W0
+0454:  BRA     Z,4A0
+0456:  XOR     #1,W0
+0458:  BRA     Z,4BA
+045A:  XOR     #7,W0
+045C:  BRA     Z,4D4
+045E:  XOR     #1,W0
+0460:  BRA     Z,4EE
+0462:  XOR     #3,W0
+0464:  BRA     Z,508
+0466:  XOR     #1,W0
+0468:  BRA     Z,522
+046A:  BRA     53A
+....................       { 
+....................          case 0: 
+....................             { 
+....................                output_bit(CLK, 0); 
+046C:  BCLR.B  2D1.6
+046E:  BCLR.B  2CD.6
+....................                delay_us(5); 
+0470:  REPEAT  #7
+0472:  NOP     
+....................                output_bit(CLK, 1); 
+0474:  BSET.B  2D1.6
+0476:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT0,b); 
+0478:  CP0.B   841
+047A:  BRA     NZ,480
+047C:  BCLR.B  2CB.1
+047E:  BRA     482
+0480:  BSET.B  2CB.1
+0482:  BCLR.B  2C7.1
+....................              } 
+....................          break; 
+0484:  BRA     53A
+....................          case 1: 
+....................             { 
+....................                output_bit(CLK, 0); 
+0486:  BCLR.B  2D1.6
+0488:  BCLR.B  2CD.6
+....................                delay_us(5); 
+048A:  REPEAT  #7
+048C:  NOP     
+....................                output_bit(CLK, 1); 
+048E:  BSET.B  2D1.6
+0490:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT1,b); 
+0492:  CP0.B   841
+0494:  BRA     NZ,49A
+0496:  BCLR.B  2CB.2
+0498:  BRA     49C
+049A:  BSET.B  2CB.2
+049C:  BCLR.B  2C7.2
+....................              } 
+....................          break; 
+049E:  BRA     53A
+....................          case 2: 
+....................             { 
+....................                output_bit(CLK, 0); 
+04A0:  BCLR.B  2D1.6
+04A2:  BCLR.B  2CD.6
+....................                delay_us(5); 
+04A4:  REPEAT  #7
+04A6:  NOP     
+....................                output_bit(CLK, 1); 
+04A8:  BSET.B  2D1.6
+04AA:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT2,b); 
+04AC:  CP0.B   841
+04AE:  BRA     NZ,4B4
+04B0:  BCLR.B  2CB.3
+04B2:  BRA     4B6
+04B4:  BSET.B  2CB.3
+04B6:  BCLR.B  2C7.3
+....................              } 
+....................          break; 
+04B8:  BRA     53A
+....................          case 3: 
+....................             { 
+....................                output_bit(CLK, 0); 
+04BA:  BCLR.B  2D1.6
+04BC:  BCLR.B  2CD.6
+....................                delay_us(5); 
+04BE:  REPEAT  #7
+04C0:  NOP     
+....................                output_bit(CLK, 1); 
+04C2:  BSET.B  2D1.6
+04C4:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT3,b); 
+04C6:  CP0.B   841
+04C8:  BRA     NZ,4CE
+04CA:  BCLR.B  2CB.4
+04CC:  BRA     4D0
+04CE:  BSET.B  2CB.4
+04D0:  BCLR.B  2C7.4
+....................              } 
+....................          break; 
+04D2:  BRA     53A
+....................          case 4: 
+....................             { 
+....................                output_bit(CLK, 0); 
+04D4:  BCLR.B  2D1.6
+04D6:  BCLR.B  2CD.6
+....................                delay_us(5); 
+04D8:  REPEAT  #7
+04DA:  NOP     
+....................                output_bit(CLK, 1); 
+04DC:  BSET.B  2D1.6
+04DE:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT4,b); 
+04E0:  CP0.B   841
+04E2:  BRA     NZ,4E8
+04E4:  BCLR.B  2D6.0
+04E6:  BRA     4EA
+04E8:  BSET.B  2D6.0
+04EA:  BCLR.B  2D2.0
+....................              } 
+....................          break; 
+04EC:  BRA     53A
+....................          case 5: 
+....................             { 
+....................                output_bit(CLK, 0); 
+04EE:  BCLR.B  2D1.6
+04F0:  BCLR.B  2CD.6
+....................                delay_us(5); 
+04F2:  REPEAT  #7
+04F4:  NOP     
+....................                output_bit(CLK, 1); 
+04F6:  BSET.B  2D1.6
+04F8:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT5,b); 
+04FA:  CP0.B   841
+04FC:  BRA     NZ,502
+04FE:  BCLR.B  2D6.1
+0500:  BRA     504
+0502:  BSET.B  2D6.1
+0504:  BCLR.B  2D2.1
+....................              } 
+....................          break; 
+0506:  BRA     53A
+....................          case 6: 
+....................             { 
+....................                output_bit(CLK, 0); 
+0508:  BCLR.B  2D1.6
+050A:  BCLR.B  2CD.6
+....................                delay_us(5); 
+050C:  REPEAT  #7
+050E:  NOP     
+....................                output_bit(CLK, 1); 
+0510:  BSET.B  2D1.6
+0512:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT6,b); 
+0514:  CP0.B   841
+0516:  BRA     NZ,51C
+0518:  BCLR.B  2E2.0
+051A:  BRA     51E
+051C:  BSET.B  2E2.0
+051E:  BCLR.B  2DE.0
+....................              } 
+....................          break; 
+0520:  BRA     53A
+....................          case 7: 
+....................             { 
+....................                output_bit(CLK, 0); 
+0522:  BCLR.B  2D1.6
+0524:  BCLR.B  2CD.6
+....................                delay_us(5); 
+0526:  REPEAT  #7
+0528:  NOP     
+....................                output_bit(CLK, 1); 
+052A:  BSET.B  2D1.6
+052C:  BCLR.B  2CD.6
+....................                output_bit(OUTPUT7,b); 
+052E:  CP0.B   841
+0530:  BRA     NZ,536
+0532:  BCLR.B  2E2.1
+0534:  BRA     538
+0536:  BSET.B  2E2.1
+0538:  BCLR.B  2DE.1
+....................              } 
+....................         // output_bit(CLK, 0); 
+....................       } 
+053A:  RETURN  
+.................... } 
+....................  
+.................... /***************************************************** 
+.................... * 0.139ms cycle 
+.................... * 50ms pulse 
+.................... ******************************************************/ 
+.................... /* 
+.................... #INT_TIMER1  
+.................... void isr_timer1() 
+.................... { 
+....................    set_timer1(TIMER1_VALUE); 
+....................   // output_bit(OE,t_bit); 
+....................    t_bit=~t_bit;    
+.................... } 
+.................... */ 
+....................  
+.................... void main() 
+*
+0A12:  MOV     #F80,W15
+0A14:  MOV     #FFF,W0
+0A16:  MOV     W0,20
+0A18:  NOP     
+0A1A:  BSET.B  81.7
+0A1C:  CLR     800
+0A1E:  MOV     #8000,W4
+0A20:  MOV     W4,216
+0A22:  MOV     #400,W4
+0A24:  MOV     W4,218
+0A26:  MOV     #B,W4
+0A28:  MOV     W4,21E
+0A2A:  BCLR.B  802.0
+0A2C:  CLR.B   803
+0A2E:  BCLR.B  802.1
+0A30:  SETM    2A8
+0A32:  CLR     832
+0A34:  CLR.B   834
+0A36:  CLR     836
+.................... { 
+....................    int16 i = 0; 
+....................    int8 coils = 0;    
+....................    int1 b0,b1,b2,b3,b4,b5,b6,b7; 
+....................    int16 event_count = 0; 
+....................    int16 reg_addr;    
+....................    output_bit(OE,0); 
+0A38:  BCLR.B  2D7.1
+0A3A:  BCLR.B  2D3.1
+....................    setup_oscillator(False); 
+....................     
+....................    setup_adc_ports(sAN0|sAN1); 
+0A3C:  MOV     #FFFC,W4
+0A3E:  MOV     W4,2A8
+0A40:  CLR     2A2
+....................    setup_adc(ADC_CLOCK_INTERNAL); 
+0A42:  MOV     #1F80,W4
+0A44:  MOV     W4,2A4
+0A46:  MOV     #82E0,W4
+0A48:  MOV     W4,2A0
+.................... //setup spi 
+.................... //   setup_spi(SPI_MASTER | SPI_L_TO_H | SPI_CLK_DIV_16); 
+....................    setup_timer1(TMR_INTERNAL|TMR_DIV_BY_256); 
+0A4A:  CLR     104
+0A4C:  SETM    102
+0A4E:  MOV     #8030,W4
+0A50:  MOV     W4,104
+....................    set_timer1(TIMER1_VALUE); 
+0A52:  MOV     #FE99,W4
+0A54:  MOV     W4,100
+....................    t_bit=0; 
+0A56:  BCLR.B  802.1
+....................  
+.................... //set up input pins 
+....................  
+....................    modbus_init(); 
+0A58:  CALL    3A8
+.................... //read modbus address from eeprom 
+....................  
+.................... modbus_addr=read_eeprom(0x10); 
+0A5C:  MOV     #10,W3
+0A5E:  MOV     #0,W4
+0A60:  MOV     #2,W5
+0A62:  CALL    3C2
+0A66:  MOV.B   W0L,831
+.................... if(modbus_addr==0xff) 
+0A68:  MOV     830,W4
+0A6A:  LSR     W4,#8,W4
+0A6C:  XOR.B   #FF,W4L
+0A6E:  BRA     NZ,A80
+.................... { 
+....................    modbus_addr=0x11; 
+0A70:  MOV.B   #11,W0L
+0A72:  MOV.B   W0L,831
+....................    write_eeprom(0x10,0x11); 
+0A74:  MOV     #11,W5
+0A76:  MOV     #10,W0
+0A78:  MOV     #A,W1
+0A7A:  MOV     #2,W2
+0A7C:  CALL    40C
+.................... }   
+....................    set_output(0,0); 
+0A80:  CLR.B   840
+0A82:  CLR.B   841
+0A84:  CALL    446
+....................    set_output(1,0); 
+0A88:  MOV.B   #1,W0L
+0A8A:  MOV.B   W0L,840
+0A8C:  CLR.B   841
+0A8E:  CALL    446
+....................    set_output(2,0); 
+0A92:  MOV.B   #2,W0L
+0A94:  MOV.B   W0L,840
+0A96:  CLR.B   841
+0A98:  CALL    446
+....................    set_output(3,0); 
+0A9C:  MOV.B   #3,W0L
+0A9E:  MOV.B   W0L,840
+0AA0:  CLR.B   841
+0AA2:  CALL    446
+....................    set_output(4,0); 
+0AA6:  MOV.B   #4,W0L
+0AA8:  MOV.B   W0L,840
+0AAA:  CLR.B   841
+0AAC:  CALL    446
+....................    set_output(5,0); 
+0AB0:  MOV.B   #5,W0L
+0AB2:  MOV.B   W0L,840
+0AB4:  CLR.B   841
+0AB6:  CALL    446
+....................    set_output(6,0); 
+0ABA:  MOV.B   #6,W0L
+0ABC:  MOV.B   W0L,840
+0ABE:  CLR.B   841
+0AC0:  CALL    446
+....................    set_output(7,0); 
+0AC4:  MOV.B   #7,W0L
+0AC6:  MOV.B   W0L,840
+0AC8:  CLR.B   841
+0ACA:  CALL    446
+....................     
+....................    analog_out=0; 
+0ACE:  CLR     82C
+....................  //  write_dac(0); 
+....................    digi_out=0;    
+0AD0:  CLR.B   830
+....................    ledWrNum(modbus_addr); 
+0AD2:  MOV.B   831,W0L
+0AD4:  MOV.B   W0L,840
+0AD6:  CLR.B   841
+0AD8:  CALL    5AE
+....................    i = 0; 
+0ADC:  CLR     832
+.................... while(TRUE) 
+....................    { 
+....................       ledWrNum(modbus_addr); 
+0ADE:  MOV.B   831,W0L
+0AE0:  MOV.B   W0L,840
+0AE2:  CLR.B   841
+0AE4:  CALL    5AE
+....................       while(!modbus_kbhit()); 
+0AE8:  CALL    6CE
+0AEC:  CP0.B   W0L
+0AEE:  BRA     Z,AE8
+....................       
+....................       //check address against our address, 0 is broadcast 
+....................       if((modbus_rx.address == modbus_addr) || modbus_rx.address == 0) 
+0AF0:  MOV.B   806,W0L
+0AF2:  CP.B    831
+0AF4:  BRA     Z,AFE
+0AF6:  MOV.B   806,W0L
+0AF8:  SE      W0,W0
+0AFA:  CP0     W0
+0AFC:  BRA     NZ,E90
+....................       { 
+....................          switch(modbus_rx.func) 
+0AFE:  MOV.B   808,W0L
+0B00:  CLR.B   1
+0B02:  XOR     #1,W0
+0B04:  BRA     Z,B20
+0B06:  XOR     #3,W0
+0B08:  BRA     Z,B8E
+0B0A:  XOR     #1,W0
+0B0C:  BRA     Z,C3A
+0B0E:  XOR     #7,W0
+0B10:  BRA     Z,C9C
+0B12:  XOR     #1,W0
+0B14:  BRA     Z,CFE
+0B16:  XOR     #3,W0
+0B18:  BRA     Z,D00
+0B1A:  XOR     #9,W0
+0B1C:  BRA     Z,D94
+0B1E:  BRA     E7E
+....................          { 
+....................             case FUNC_READ_COILS:    //read coils 
+....................                if(modbus_rx.data[0] || modbus_rx.data[2] || 
+....................                   modbus_rx.data[1] > 16 || modbus_rx.data[3]+modbus_rx.data[1] > 16) 
+0B20:  CP0.B   80A
+0B22:  BRA     NZ,B38
+0B24:  CP0.B   80C
+0B26:  BRA     NZ,B38
+0B28:  MOV.B   80B,W0L
+0B2A:  SE      W0,W0
+0B2C:  CP      W0,#10
+0B2E:  BRA     GT,B38
+0B30:  MOV.B   80D,W0L
+0B32:  ADD.B   80B,W0L
+0B34:  CP.B    W0L,#10
+0B36:  BRA     LE,B4C
+....................                   modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0B38:  MOV.B   831,W0L
+0B3A:  MOV.B   W0L,840
+0B3C:  MOV.B   808,W0L
+0B3E:  MOV.B   W0L,842
+0B40:  CLR.B   843
+0B42:  MOV.B   #2,W0L
+0B44:  MOV.B   W0L,841
+0B46:  CALL    758
+0B4A:  BRA     B8C
+....................                else 
+....................                { 
+....................                   int8 data; 
+....................                  
+....................                   data= swap_bits(digi_out); 
+0B4C:  MOV.B   830,W0L
+0B4E:  MOV.B   W0L,840
+0B50:  CALL    77A
+0B54:  MOV.B   W0L,83A
+....................                   data = data>>(modbus_rx.data[1]);      //move to the starting coil 
+0B56:  MOV     80A,W4
+0B58:  LSR     W4,#8,W4
+0B5A:  CLR.B   9
+0B5C:  MOV.B   83A,W0L
+0B5E:  CLR.B   1
+0B60:  CLR.B   1
+0B62:  LSR     W0,W4,W0
+0B64:  MOV.B   W0L,83A
+....................                   data = data & (0xFF>>(8-modbus_rx.data[3]));  //0 out values after quantity 
+0B66:  MOV.B   80D,W0L
+0B68:  SE      W0,W0
+0B6A:  MOV     #8,W4
+0B6C:  SUB     W4,W0,W0
+0B6E:  MOV     #FF,W5
+0B70:  LSR     W5,W0,W5
+0B72:  MOV.B   83A,W0L
+0B74:  SE      W0,W0
+0B76:  AND     W0,W5,W0
+0B78:  MOV.B   W0L,83A
+....................                   modbus_read_coils_rsp(modbus_addr, 0x01, &data);                      
+0B7A:  MOV.B   831,W0L
+0B7C:  MOV.B   W0L,840
+0B7E:  MOV.B   #1,W0L
+0B80:  MOV.B   W0L,841
+0B82:  MOV     #83A,W4
+0B84:  MOV     W4,842
+0B86:  CALL    810
+....................                   event_count++; 
+0B8A:  INC     0836
+....................                } 
+....................                break; 
+0B8C:  BRA     E90
+....................             //Doc cac dau vao 
+....................             case FUNC_READ_DISCRETE_INPUT:    //read inputs 
+....................                if(modbus_rx.data[0] || modbus_rx.data[2] || 
+....................                   modbus_rx.data[1] > 16 || modbus_rx.data[3]+modbus_rx.data[1] > 16) 
+0B8E:  CP0.B   80A
+0B90:  BRA     NZ,BA6
+0B92:  CP0.B   80C
+0B94:  BRA     NZ,BA6
+0B96:  MOV.B   80B,W0L
+0B98:  SE      W0,W0
+0B9A:  CP      W0,#10
+0B9C:  BRA     GT,BA6
+0B9E:  MOV.B   80D,W0L
+0BA0:  ADD.B   80B,W0L
+0BA2:  CP.B    W0L,#10
+0BA4:  BRA     LE,BBA
+....................                   modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0BA6:  MOV.B   831,W0L
+0BA8:  MOV.B   W0L,840
+0BAA:  MOV.B   808,W0L
+0BAC:  MOV.B   W0L,842
+0BAE:  CLR.B   843
+0BB0:  MOV.B   #2,W0L
+0BB2:  MOV.B   W0L,841
+0BB4:  CALL    758
+0BB8:  BRA     C38
+....................                else 
+....................                { 
+....................                   int8 data; 
+....................                 //output_low(OUTPUT7); 
+....................                   b0=input(INPUT0); 
+0BBA:  BSET.B  2D2.2
+0BBC:  BCLR.B  835.0
+0BBE:  BTSC.B  2D4.2
+0BC0:  BSET.B  835.0
+....................                   if (b0) 
+0BC2:  BTSS.B  835.0
+0BC4:  BRA     BCA
+....................                   bit_set(coils,0); 
+0BC6:  BSET.B  834.0
+0BC8:  BRA     BCC
+....................                   else 
+....................                   bit_clear(coils,0); 
+0BCA:  BCLR.B  834.0
+....................                   b1=input(INPUT1); 
+0BCC:  BSET.B  2D3.0
+0BCE:  BCLR.B  835.1
+0BD0:  BTSC.B  2D5.0
+0BD2:  BSET.B  835.1
+....................                   if (b1) 
+0BD4:  BTSS.B  835.1
+0BD6:  BRA     BDC
+....................                   bit_set(coils,1); 
+0BD8:  BSET.B  834.1
+0BDA:  BRA     BDE
+....................                   else 
+....................                   bit_clear(coils,1); 
+0BDC:  BCLR.B  834.1
+....................                   b2=input(INPUT2); 
+0BDE:  BSET.B  2DE.6
+0BE0:  BCLR.B  835.2
+0BE2:  BTSC.B  2E0.6
+0BE4:  BSET.B  835.2
+....................                   if (b2) 
+0BE6:  BTSS.B  835.2
+0BE8:  BRA     BEE
+....................                   bit_set(coils,2); 
+0BEA:  BSET.B  834.2
+0BEC:  BRA     BF0
+....................                   else 
+....................                   bit_clear(coils,2); 
+0BEE:  BCLR.B  834.2
+....................                   b3=input(INPUT3); 
+0BF0:  BSET.B  2DE.3
+0BF2:  BCLR.B  835.3
+0BF4:  BTSC.B  2E0.3
+0BF6:  BSET.B  835.3
+....................                   if (b3) 
+0BF8:  BTSS.B  835.3
+0BFA:  BRA     C00
+....................                   bit_set(coils,3); 
+0BFC:  BSET.B  834.3
+0BFE:  BRA     C02
+....................                   else 
+....................                   bit_clear(coils,3); 
+0C00:  BCLR.B  834.3
+....................                   /*b4=input(INPUT4); 
+....................                   if (b4) 
+....................                   bit_set(coils,4); 
+....................                   else 
+....................                   bit_clear(coils,4); 
+....................                   b5=input(INPUT5); 
+....................                   if (b5) 
+....................                   bit_set(coils,5); 
+....................                   else 
+....................                   bit_clear(coils,5); 
+....................                   b6=input(INPUT6); 
+....................                   if (b6) 
+....................                   bit_set(coils,6); 
+....................                   else 
+....................                   bit_clear(coils,6); 
+....................                   b7=input(INPUT7); 
+....................                   if (b7) 
+....................                   bit_set(coils,7); 
+....................                   else 
+....................                   bit_clear(coils,7);*/ 
+....................                
+....................                   data = coils>>(modbus_rx.data[1]);      //move to the starting coil 
+0C02:  MOV     80A,W4
+0C04:  LSR     W4,#8,W4
+0C06:  CLR.B   9
+0C08:  MOV.B   834,W0L
+0C0A:  CLR.B   1
+0C0C:  CLR.B   1
+0C0E:  LSR     W0,W4,W0
+0C10:  MOV.B   W0L,83B
+....................                   data = data & (0xFF>>(8-modbus_rx.data[3]));  //0 out values after quantity 
+0C12:  MOV.B   80D,W0L
+0C14:  SE      W0,W0
+0C16:  MOV     #8,W4
+0C18:  SUB     W4,W0,W0
+0C1A:  MOV     #FF,W5
+0C1C:  LSR     W5,W0,W5
+0C1E:  MOV.B   83B,W0L
+0C20:  SE      W0,W0
+0C22:  AND     W0,W5,W0
+0C24:  MOV.B   W0L,83B
+....................  
+....................                   modbus_read_discrete_input_rsp(modbus_addr, 0x01, &data); 
+0C26:  MOV.B   831,W0L
+0C28:  MOV.B   W0L,840
+0C2A:  MOV.B   #1,W0L
+0C2C:  MOV.B   W0L,841
+0C2E:  MOV     #83B,W4
+0C30:  MOV     W4,842
+0C32:  CALL    84E
+....................                       
+....................                   event_count++; 
+0C36:  INC     0836
+....................                } 
+....................                break; 
+0C38:  BRA     E90
+....................             //Doc cac thanh ghi luu 
+....................             case FUNC_READ_HOLDING_REGISTERS: 
+....................  
+....................             reg_addr=make16(modbus_rx.data[0],modbus_rx.data[1]); 
+0C3A:  MOV.B   80B,W0L
+0C3C:  MOV.B   W0L,838
+0C3E:  MOV.B   80A,W0L
+0C40:  MOV.B   W0L,839
+....................  
+....................             if(reg_addr > 9990) 
+0C42:  MOV     838,W4
+0C44:  MOV     #2706,W3
+0C46:  CP      W3,W4
+0C48:  BRA     GE,C5E
+....................                modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0C4A:  MOV.B   831,W0L
+0C4C:  MOV.B   W0L,840
+0C4E:  MOV.B   808,W0L
+0C50:  MOV.B   W0L,842
+0C52:  CLR.B   843
+0C54:  MOV.B   #2,W0L
+0C56:  MOV.B   W0L,841
+0C58:  CALL    758
+0C5C:  BRA     C9A
+....................                else 
+....................                { 
+....................                   if(reg_addr==0) 
+0C5E:  CP0     838
+0C60:  BRA     NZ,C74
+....................                   { 
+....................                      modbus_read_holding_registers_rsp(modbus_addr,2,&analog_out); 
+0C62:  MOV.B   831,W0L
+0C64:  MOV.B   W0L,840
+0C66:  MOV.B   #2,W0L
+0C68:  MOV.B   W0L,841
+0C6A:  MOV     #82C,W4
+0C6C:  MOV     W4,842
+0C6E:  CALL    88C
+....................                   } 
+0C72:  BRA     C98
+....................                   else if(reg_addr==9989) 
+0C74:  MOV     838,W4
+0C76:  MOV     #2705,W3
+0C78:  CP      W3,W4
+0C7A:  BRA     NZ,C98
+....................                   { 
+....................                      int8 data; 
+....................                      data=read_eeprom(0x10); 
+0C7C:  MOV     #10,W3
+0C7E:  MOV     #0,W4
+0C80:  MOV     #2,W5
+0C82:  CALL    3C2
+0C86:  MOV.B   W0L,83C
+....................                      modbus_read_holding_registers_rsp(modbus_addr,1,&data); 
+0C88:  MOV.B   831,W0L
+0C8A:  MOV.B   W0L,840
+0C8C:  MOV.B   #1,W0L
+0C8E:  MOV.B   W0L,841
+0C90:  MOV     #83C,W4
+0C92:  MOV     W4,842
+0C94:  CALL    88C
+....................                   }                                   
+....................                   event_count++; 
+0C98:  INC     0836
+....................                } 
+....................                break; 
+0C9A:  BRA     E90
+....................             //Doc thanh ghi 
+....................            case FUNC_READ_INPUT_REGISTERS: 
+....................             reg_addr=make16(modbus_rx.data[0],modbus_rx.data[1]); 
+0C9C:  MOV.B   80B,W0L
+0C9E:  MOV.B   W0L,838
+0CA0:  MOV.B   80A,W0L
+0CA2:  MOV.B   W0L,839
+....................                  if(reg_addr > 2) 
+0CA4:  MOV     838,W4
+0CA6:  CP      W4,#2
+0CA8:  BRA     LE,CBC
+....................                   modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0CAA:  MOV.B   831,W0L
+0CAC:  MOV.B   W0L,840
+0CAE:  MOV.B   808,W0L
+0CB0:  MOV.B   W0L,842
+0CB2:  CLR.B   843
+0CB4:  MOV.B   #2,W0L
+0CB6:  MOV.B   W0L,841
+0CB8:  CALL    758
+....................                   if(reg_addr==0) 
+0CBC:  CP0     838
+0CBE:  BRA     NZ,CDA
+....................                   { 
+....................                      //read analog input 0 
+....................                      analog1=adc_read(0); 
+0CC0:  CLR.B   840
+0CC2:  CALL    8E8
+0CC6:  MOV     W0,82A
+....................                      modbus_read_input_registers_rsp(modbus_addr,2,&analog1); 
+0CC8:  MOV.B   831,W0L
+0CCA:  MOV.B   W0L,840
+0CCC:  MOV.B   #2,W0L
+0CCE:  MOV.B   W0L,841
+0CD0:  MOV     #82A,W4
+0CD2:  MOV     W4,842
+0CD4:  CALL    91A
+....................                   } 
+0CD8:  BRA     CFA
+....................                   else if(reg_addr==1) 
+0CDA:  MOV     838,W4
+0CDC:  CP      W4,#1
+0CDE:  BRA     NZ,CFA
+....................                   { 
+....................                      analog1=adc_read(1); 
+0CE0:  MOV.B   #1,W0L
+0CE2:  MOV.B   W0L,840
+0CE4:  CALL    8E8
+0CE8:  MOV     W0,82A
+....................                      modbus_read_input_registers_rsp(modbus_addr,2,&analog1); 
+0CEA:  MOV.B   831,W0L
+0CEC:  MOV.B   W0L,840
+0CEE:  MOV.B   #2,W0L
+0CF0:  MOV.B   W0L,841
+0CF2:  MOV     #82A,W4
+0CF4:  MOV     W4,842
+0CF6:  CALL    91A
+....................                   } 
+....................             event_count++; 
+0CFA:  INC     0836
+....................           break; 
+0CFC:  BRA     E90
+....................           //Ghi ra cac dau ra so + ghi dia chi vao day 
+....................             case FUNC_WRITE_SINGLE_COIL:      //write coil 
+....................   
+....................                break; 
+0CFE:  BRA     E90
+....................           //Ghi thanh ghi dia chi + thanh ghi gia tri DAC 
+....................             case FUNC_WRITE_SINGLE_REGISTER: 
+....................             reg_addr=make16(modbus_rx.data[0],modbus_rx.data[1]); 
+0D00:  MOV.B   80B,W0L
+0D02:  MOV.B   W0L,838
+0D04:  MOV.B   80A,W0L
+0D06:  MOV.B   W0L,839
+....................                if(reg_addr>9990) 
+0D08:  MOV     838,W4
+0D0A:  MOV     #2706,W3
+0D0C:  CP      W3,W4
+0D0E:  BRA     GE,D24
+....................                   modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0D10:  MOV.B   831,W0L
+0D12:  MOV.B   W0L,840
+0D14:  MOV.B   808,W0L
+0D16:  MOV.B   W0L,842
+0D18:  CLR.B   843
+0D1A:  MOV.B   #2,W0L
+0D1C:  MOV.B   W0L,841
+0D1E:  CALL    758
+0D22:  BRA     D92
+....................                else 
+....................                { 
+....................                if(reg_addr==0) 
+0D24:  CP0     838
+0D26:  BRA     NZ,D4E
+....................                { 
+....................                   //output_low(OUTPUT4); 
+....................                   //the registers are stored in little endian format 
+....................                   analog_out = make16(modbus_rx.data[3],modbus_rx.data[2]); 
+0D28:  MOV.B   80C,W0L
+0D2A:  MOV.B   W0L,82C
+0D2C:  MOV.B   80D,W0L
+0D2E:  MOV.B   W0L,82D
+....................                      //write to dac 
+....................               //    write_dac(analog_out); 
+....................                   modbus_write_single_register_rsp(modbus_addr, 
+....................                                make16(modbus_rx.data[0],modbus_rx.data[1]), 
+....................                                make16(modbus_rx.data[2],modbus_rx.data[3])); 
+0D30:  MOV.B   80B,W0L
+0D32:  MOV.B   W0L,W5L
+0D34:  MOV.B   80A,W0L
+0D36:  MOV.B   W0L,B
+0D38:  MOV.B   80D,W0L
+0D3A:  MOV.B   W0L,W6L
+0D3C:  MOV.B   80C,W0L
+0D3E:  MOV.B   W0L,D
+0D40:  MOV.B   831,W0L
+0D42:  MOV.B   W0L,846
+0D44:  MOV     W5,848
+0D46:  MOV     W6,84A
+0D48:  CALL    976
+....................                 //  write_dac(analog_out); 
+....................                } 
+0D4C:  BRA     D90
+....................                else if(reg_addr==9989) 
+0D4E:  MOV     838,W4
+0D50:  MOV     #2705,W3
+0D52:  CP      W3,W4
+0D54:  BRA     NZ,D90
+....................                { 
+....................                      modbus_addr=modbus_rx.data[3]; 
+0D56:  MOV.B   80D,W0L
+0D58:  MOV.B   W0L,831
+....................                      write_eeprom(0x10,modbus_addr); 
+0D5A:  MOV.B   831,W0L
+0D5C:  MOV.B   W0L,W5L
+0D5E:  CLR.B   B
+0D60:  MOV     #10,W0
+0D62:  MOV     #A,W1
+0D64:  MOV     #2,W2
+0D66:  CALL    40C
+....................                      modbus_write_single_register_rsp(modbus_addr, 
+....................                      make16(modbus_rx.data[0],modbus_rx.data[1]), 
+....................                      make16(modbus_rx.data[2],modbus_rx.data[3])); 
+0D6A:  MOV.B   80B,W0L
+0D6C:  MOV.B   W0L,W5L
+0D6E:  MOV.B   80A,W0L
+0D70:  MOV.B   W0L,B
+0D72:  MOV.B   80D,W0L
+0D74:  MOV.B   W0L,W6L
+0D76:  MOV.B   80C,W0L
+0D78:  MOV.B   W0L,D
+0D7A:  MOV.B   831,W0L
+0D7C:  MOV.B   W0L,846
+0D7E:  MOV     W5,848
+0D80:  MOV     W6,84A
+0D82:  CALL    976
+....................                //modbus_addr=read_eeprom(0x10); 
+....................                      ledWrNum(modbus_addr); 
+0D86:  MOV.B   831,W0L
+0D88:  MOV.B   W0L,840
+0D8A:  CLR.B   841
+0D8C:  CALL    5AE
+....................                } 
+....................                event_count++; 
+0D90:  INC     0836
+....................                }                
+....................                break; 
+0D92:  BRA     E90
+....................             //Ghi du lieu ra cac dau ra so 
+....................             case FUNC_WRITE_MULTIPLE_COILS:  
+....................                if(modbus_rx.data[0] || modbus_rx.data[2] || 
+....................                   modbus_rx.data[1] >= 8 || modbus_rx.data[3]+modbus_rx.data[1] > 8) 
+0D94:  CP0.B   80A
+0D96:  BRA     NZ,DAE
+0D98:  CP0.B   80C
+0D9A:  BRA     NZ,DAE
+0D9C:  MOV.B   80B,W0L
+0D9E:  SE      W0,W0
+0DA0:  CP      W0,#8
+0DA2:  BRA     LT,DA6
+0DA4:  BRA     DAE
+0DA6:  MOV.B   80D,W0L
+0DA8:  ADD.B   80B,W0L
+0DAA:  CP.B    W0L,#8
+0DAC:  BRA     LE,DC2
+....................                   modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_DATA_ADDRESS); 
+0DAE:  MOV.B   831,W0L
+0DB0:  MOV.B   W0L,840
+0DB2:  MOV.B   808,W0L
+0DB4:  MOV.B   W0L,842
+0DB6:  CLR.B   843
+0DB8:  MOV.B   #2,W0L
+0DBA:  MOV.B   W0L,841
+0DBC:  CALL    758
+0DC0:  BRA     E72
+....................                    
+....................                else 
+....................                {      
+....................                   if((modbus_rx.data[5]== 0x01)||(modbus_rx.data[5] == 0)) // neu nhan tin hieu binh thuong khi trang thai la bt hoac khong con loi gi  
+0DC2:  MOV.B   80F,W0L
+0DC4:  SE      W0,W0
+0DC6:  CP      W0,#1
+0DC8:  BRA     Z,DD2
+0DCA:  MOV.B   80F,W0L
+0DCC:  SE      W0,W0
+0DCE:  CP0     W0
+0DD0:  BRA     NZ,DEA
+....................                   { 
+....................                      data_out_old = 0x01;                    
+0DD2:  MOV     #1,W4
+0DD4:  MOV     W4,82E
+....................                      set_output(0,0); 
+0DD6:  CLR.B   840
+0DD8:  CLR.B   841
+0DDA:  CALL    446
+....................                      ledWrNum(modbus_addr); 
+0DDE:  MOV.B   831,W0L
+0DE0:  MOV.B   W0L,840
+0DE2:  CLR.B   841
+0DE4:  CALL    5AE
+....................                   } 
+0DE8:  BRA     E4A
+....................                   else 
+....................                   { 
+....................                      if(((modbus_rx.data[5]&0x01) == 0x01) && (data_out_old !=0x01))// nhan duoc tin hieu chuyen ve trang thai binh thuong khi trang thai truoc bi co loi 
+0DEA:  MOV.B   80F,W0L
+0DEC:  SE      W0,W0
+0DEE:  AND     W0,#1,W5
+0DF0:  CP      W5,#1
+0DF2:  BRA     NZ,E12
+0DF4:  MOV     82E,W4
+0DF6:  CP      W4,#1
+0DF8:  BRA     Z,E12
+....................                      { 
+....................                         data_out_old = 0x01; 
+0DFA:  MOV     #1,W4
+0DFC:  MOV     W4,82E
+....................                         set_output(0,0); 
+0DFE:  CLR.B   840
+0E00:  CLR.B   841
+0E02:  CALL    446
+....................                         ledWrNum(modbus_addr); 
+0E06:  MOV.B   831,W0L
+0E08:  MOV.B   W0L,840
+0E0A:  CLR.B   841
+0E0C:  CALL    5AE
+....................                      }       
+0E10:  BRA     E4A
+....................                      else 
+....................                      { 
+....................                         if((modbus_rx.data[5] != 0x01) && (data_out_old == 0x01))// nhan duoc tin hieu chuyen ve trang thai loi khi trang thai truoc la binh thuong 
+0E12:  MOV.B   80F,W0L
+0E14:  SE      W0,W0
+0E16:  CP      W0,#1
+0E18:  BRA     Z,E28
+0E1A:  MOV     82E,W4
+0E1C:  CP      W4,#1
+0E1E:  BRA     NZ,E28
+....................                         { 
+....................                            modbus_rx.data[5] = modbus_rx.data[5]&0xFE;   
+0E20:  MOV.B   80F,W0L
+0E22:  SE      W0,W0
+0E24:  AND     #FE,W0
+0E26:  MOV.B   W0L,80F
+....................                         } 
+....................                          
+....................                         data_out_old = modbus_rx.data[5]; 
+0E28:  MOV.B   80F,W0L
+0E2A:  SE      W0,W0
+0E2C:  MOV     W0,82E
+....................                          
+....................                         if((data_out_old&0x02)==0x02)  set_output(0,1); // Loi thap ap                       
+0E2E:  MOV     82E,W0
+0E30:  AND     W0,#2,W5
+0E32:  CP      W5,#2
+0E34:  BRA     NZ,E42
+0E36:  CLR.B   840
+0E38:  MOV.B   #1,W0L
+0E3A:  MOV.B   W0L,841
+0E3C:  CALL    446
+0E40:  BRA     E4A
+....................                         else  set_output(0,0);                       
+0E42:  CLR.B   840
+0E44:  CLR.B   841
+0E46:  CALL    446
+....................                      }                     
+....................                   } 
+....................                   ledWrNum(modbus_addr);                 
+0E4A:  MOV.B   831,W0L
+0E4C:  MOV.B   W0L,840
+0E4E:  CLR.B   841
+0E50:  CALL    5AE
+....................                   modbus_write_multiple_coils_rsp(modbus_addr, 
+....................                   make16(modbus_rx.data[0],modbus_rx.data[1]), 
+....................                   make16(modbus_rx.data[2],modbus_rx.data[3])); 
+0E54:  MOV.B   80B,W0L
+0E56:  MOV.B   W0L,W5L
+0E58:  MOV.B   80A,W0L
+0E5A:  MOV.B   W0L,B
+0E5C:  MOV.B   80D,W0L
+0E5E:  MOV.B   W0L,W6L
+0E60:  MOV.B   80C,W0L
+0E62:  MOV.B   W0L,D
+0E64:  MOV.B   831,W0L
+0E66:  MOV.B   W0L,846
+0E68:  MOV     W5,848
+0E6A:  MOV     W6,84A
+0E6C:  CALL    9C4
+....................                   event_count++;   
+0E70:  INC     0836
+....................                }  
+....................                digi_out = swap_bits(data_out_old); 
+0E72:  MOV.B   82E,W0L
+0E74:  MOV.B   W0L,840
+0E76:  CALL    77A
+0E7A:  MOV.B   W0L,830
+....................                break; 
+0E7C:  BRA     E90
+....................  
+....................                default:    //We don't support the function, so return exception 
+....................                modbus_exception_rsp(modbus_addr,modbus_rx.func,ILLEGAL_FUNCTION); 
+0E7E:  MOV.B   831,W0L
+0E80:  MOV.B   W0L,840
+0E82:  MOV.B   808,W0L
+0E84:  MOV.B   W0L,842
+0E86:  CLR.B   843
+0E88:  MOV.B   #1,W0L
+0E8A:  MOV.B   W0L,841
+0E8C:  CALL    758
+....................          } 
+....................       } 
+0E90:  BRA     ADE
+....................   } 
+.................... } 
+0E92:  PWRSAV  #0
+
+Configuration Fuses:
+   Word  1L: 0304   XT CKSFSM
+          H: FF00  
+   Word  2L: 003F   WPSB16 WPSA512 NOWDT
+          H: FF00  
+   Word  3L: 8033   PUT64 BORRES NOBROWNOUT MCLR
+          H: FF00  
+   Word  4L: 310F  
+          H: FF00  
+   Word  5L: 330F  
+          H: FF00  
+   Word  6L: 0007   NOWRT NOPROTECT
+          H: FF00  
+   Word  7L: C003   ICSP1 NODEBUG
+          H: FF00  

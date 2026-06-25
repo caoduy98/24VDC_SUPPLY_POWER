@@ -1,0 +1,73 @@
+
+ROM used:   3732/32768 (11%)
+            3732/32768 (11%) including unused fragments
+
+            1.2 Average locations per line
+            7.8 Average locations per statement
+
+RAM used:   191/2048 (9%) at main() level
+            266/2048 (13%) worst case
+
+Stack size: 128
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  537   254  53  modbus_slave.c
+  877     0   0  C:\Program Files (x86)\PICC\Devices\30F4013.h
+ 1829   227  47  modbus.c
+----- -----
+ 3243   481 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     14   0    0             @GETCH_BIU_1
+0    200   3    0             @const757
+0    200   3    0             @const760
+0     20   0    0   223  2.7  RCV_ON
+0     26   0    0   138  2.6  modbus_init
+0     14   0    1   121  2.2  modbus_enable_timeout
+0     72   1    0   254  5.0  modbus_timeout_now
+0     32   0    2   256  3.7  modbus_calc_crc
+0     34   0    1   112  2.2  modbus_serial_putc
+0    128   2    4   749  6.3  incomming_modbus_serial
+0     30   0    2   249  4.3  modbus_serial_send_start
+0     40   1    2   424  5.7  modbus_serial_send_stop
+0     34   0    0   225  5.4  modbus_kbhit
+0     62   1    7   236  4.7  modbus_read_coils_rsp
+0     62   1    7   236  4.7  modbus_read_discrete_input_rsp
+0     92   1    9   328  5.0  modbus_read_holding_registers_rsp
+0     92   1    9   328  5.0  modbus_read_input_registers_rsp
+0     78   1    7   253  1.9  modbus_write_single_register_rsp
+0     78   1    7   253  1.9  modbus_write_multiple_coils_rsp
+0     34   0    7   130  1.0  modbus_exception_rsp
+0    114   2    2   632  5.0  convert
+0    288   4   16  1550  9.9  ledWrNum
+0     50   1    3   214  3.6  adc_read
+0    150   2    3   464  3.8  swap_bits
+0    246   3    2  1637  3.9  set_output
+0   1154  15   13  9321 14.1  MAIN
+0     30   0    0             @READ_EEPROM16
+0     44   1    0             @NVR_WR_W
+0     58   1    0             @WRITE_EEPROM16
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               23
+    Statements              481
+    Comments                644
+    Volume (V)              27465
+    Difficulty (D)          105.5
+    Effort to implement (E) 2898902
+    Time to implement (T)   44 hours, 44 minutes
+    Est Delivered Bugs (B)  7
+    Cyclomatic Complexity   72
+    Maintainability (MI)    131
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-000FE   252  0  
+00100-07FFE  3476  29036  
+
+
+

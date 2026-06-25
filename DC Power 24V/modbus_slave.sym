@@ -1,0 +1,167 @@
+W0      @SCRATCH
+W0L     _RETURN_
+W0 -W1  @READ_ROM_MEMORY.P1
+W0 -W1  @DIV3232B.P2
+W0      @delay_us1.P3
+W0      @WRITE_EEPROM16.P4
+W0      @delay_ms1.P5
+W1      @SCRATCH
+W1      @WRITE_PACKED_MEMORY.P1
+W1      @WRITE_EEPROM16.P2
+W1      @NVR_WR_W.P3
+W1      @READ_PACKED_MEMORY.P4
+W2      @READ_PACKED_MEMORY.P1
+W2      @READ_ROM_MEMORY.P2
+W2 -W3  @DIV3232B.P3
+W2      @WRITE_EEPROM16.P4
+W2      @WRITE_PACKED_MEMORY.P5
+W3      @READ_EEPROM16.P1
+W3      @WRITE_PACKED_MEMORY.P2
+W3      @READ_PACKED_MEMORY.P3
+W3      @READ_ROM_MEMORY.P4
+W4      @READ_EEPROM16.P1
+W5      @READ_EEPROM16.P1
+218     TXSTA
+219.0   TRMT
+800-801 rs232_errors
+802.0   modbus_serial_new
+802.1   t_bit
+803     modbus_serial_state
+804-805 modbus_serial_crc
+806-829 modbus_rx
+82A-82B analog1
+82C-82D analog_out
+82E-82F data_out_old
+830     digi_out
+831     modbus_addr
+832-833 MAIN.i
+834     MAIN.coils
+835.0   MAIN.b0
+835.1   MAIN.b1
+835.2   MAIN.b2
+835.3   MAIN.b3
+835.4   MAIN.b4
+835.5   MAIN.b5
+835.6   MAIN.b6
+835.7   MAIN.b7
+836-837 MAIN.event_count
+838-839 MAIN.reg_addr
+83A     MAIN.data
+83B     MAIN.data
+83C     MAIN.data
+840     set_output.port
+840-841 ledWrNum.val
+840     modbus_read_coils_rsp.address
+840     adc_read.port
+840     swap_bits.c
+840     modbus_read_discrete_input_rsp.address
+840     modbus_read_holding_registers_rsp.address
+840     modbus_read_input_registers_rsp.address
+840     modbus_exception_rsp.address
+841     modbus_read_discrete_input_rsp.byte_count
+841     modbus_read_input_registers_rsp.byte_count
+841     modbus_read_coils_rsp.byte_count
+841     set_output.b
+841     modbus_exception_rsp.error
+841     modbus_read_holding_registers_rsp.byte_count
+842-843 modbus_read_holding_registers_rsp.reg_data
+842-843 modbus_read_discrete_input_rsp.input_data
+842     ledWrNum.i
+842-843 adc_read.value
+842-843 modbus_read_coils_rsp.coil_data
+842-843 modbus_exception_rsp.func
+842-843 modbus_read_input_registers_rsp.input_data
+843     ledWrNum.j
+844     ledWrNum.buffer
+844     modbus_read_holding_registers_rsp.i
+844     modbus_read_discrete_input_rsp.i
+844     modbus_read_input_registers_rsp.i
+844     modbus_read_coils_rsp.i
+846     modbus_write_multiple_coils_rsp.address
+846-848 ledWrNum.st
+846     modbus_write_single_register_rsp.address
+848-849 modbus_write_single_register_rsp.reg_address
+848-849 modbus_write_multiple_coils_rsp.start_address
+84A-84C ledWrNum.t
+84A-84B modbus_write_single_register_rsp.reg_value
+84A-84B modbus_write_multiple_coils_rsp.quantity
+850     modbus_serial_send_start.to
+850     modbus_serial_send_stop.crc_low
+851     modbus_serial_send_stop.crc_high
+851     modbus_serial_send_start.func
+854     convert.val
+854     modbus_serial_putc.c
+855     convert.buffer
+882     incomming_modbus_serial.c
+884     modbus_calc_crc.data
+884     modbus_enable_timeout.enable
+885     modbus_calc_crc.uIndex
+F80-FFF Stack
+
+ROM Allocation:
+000100  modbus_auchCRCHi.call
+00011C  modbus_auchCRCHi.data
+0001C8  modbus_auchCRCLo.call
+0001E4  modbus_auchCRCLo.data
+000290  modbus_enable_timeout
+00029E  modbus_timeout_now
+0002E6  @GETCH_BIU_1
+0002F4  modbus_calc_crc
+000314  incomming_modbus_serial
+000394  RCV_ON
+0003A8  modbus_init
+0003C2  @READ_EEPROM16
+0003E0  @NVR_WR_W
+00040C  @WRITE_EEPROM16
+000446  set_output
+00053C  convert
+0005AE  ledWrNum
+0006CE  modbus_kbhit
+0006F0  modbus_serial_putc
+000712  modbus_serial_send_start
+000730  modbus_serial_send_stop
+000758  modbus_exception_rsp
+00077A  swap_bits
+000810  modbus_read_coils_rsp
+00084E  modbus_read_discrete_input_rsp
+00088C  modbus_read_holding_registers_rsp
+0008E8  adc_read
+00091A  modbus_read_input_registers_rsp
+000976  modbus_write_single_register_rsp
+0009C4  modbus_write_multiple_coils_rsp
+000A12  MAIN
+000A12  @cinit1
+000A32  @cinit2
+
+Project Directory:
+    D:\Code\So do+Phan mem Bo tao loi_test\DC POWER 24V\DC Power 24V\
+
+Project Files:
+    modbus_slave.c                                          [24-Sep-25 17:50  CRC=EE818F7E]
+    C:\Program Files (x86)\PICC\Devices\30F4013.h           [12-Nov-13 14:36  CRC=4CF96081]
+    modbus.c                                                [18-Sep-14 19:37  CRC=0CA1EFB3]
+
+Source signature=54BECF65
+
+Units:
+    modbus_slave (main)
+
+Compiler Settings:
+    Processor:      DSPIC30F4013
+    Pointer Size:   16
+    ADC Range:      0-65535
+    Opt Level:      9
+    Short,Int,Long: SIGNED: 8,16,32
+    Float,Double:   32,64
+
+Output Files:
+    XREF file:   modbus_slave.xsym
+    Errors:      modbus_slave.err
+    Ext Symbols: modbus_slave.esym
+    INHX8:       modbus_slave.hex
+    Symbols:     modbus_slave.sym
+    List:        modbus_slave.lst
+    Debug/COFF:  modbus_slave.cof
+    Project:     modbus_slave.ccspjt
+    Call Tree:   modbus_slave.tre
+    Statistics:  modbus_slave.STA

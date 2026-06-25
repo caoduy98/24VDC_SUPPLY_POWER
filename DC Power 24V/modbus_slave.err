@@ -1,0 +1,8 @@
+>>> Warning 216 "modbus_slave.c" Line 536(1,2): Interrupts disabled during call to prevent re-entrancy:  (modbus_calc_crc)
+>>> Warning 202 "modbus_slave.c" Line 289(21,23): Variable never used:   b4
+>>> Warning 202 "modbus_slave.c" Line 289(24,26): Variable never used:   b5
+>>> Warning 202 "modbus_slave.c" Line 289(27,29): Variable never used:   b6
+>>> Warning 202 "modbus_slave.c" Line 289(30,32): Variable never used:   b7
+      Memory usage:   ROM=11%      RAM=9% - 13%
+      0 Errors,  5 Warnings.
+Build Successful.

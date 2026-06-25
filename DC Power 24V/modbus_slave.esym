@@ -1,0 +1,1497 @@
+D G "__PCD__" 1 271 ""5.015""
+D G "__DEVICE__" 1 271 ""
+D G "__DATE__" 1 271 ""24-Sep-25""
+D G "__TIME__" 1 271 ""17:51:11"" "*      modbus_slave.c"
+C G "" 0 1 1 "*"
+C G "" 0 1 1 "*"
+c L "set_tris_b" 1 1 6 "FUNCTION"
+v L "value" 1 46 "int16" `53 
+f B "set_tris_b" 1 46 "void(int16 value)" `52 
+v L "value" 1 47 "int16" `55 
+f B "set_tris_d" 1 47 "void(int16 value)" `54 
+v L "value" 1 48 "int16" `57 
+f B "set_tris_f" 1 48 "void(int16 value)" `56 
+f B "get_tris_b" 1 49 "int16()" `58 
+f B "get_tris_d" 1 50 "int16()" `59 
+f B "get_tris_f" 1 51 "int16()" `60 
+v L "value" 1 52 "int16" `62 
+f B "output_b" 1 52 "void(int16 value)" `61 
+v L "value" 1 53 "int16" `64 
+f B "output_d" 1 53 "void(int16 value)" `63 
+v L "value" 1 54 "int16" `66 
+f B "output_f" 1 54 "void(int16 value)" `65 
+f B "input_b" 1 55 "int16()" `67 
+f B "input_d" 1 56 "int16()" `68 
+f B "input_f" 1 57 "int16()" `69 
+f B "input_change_b" 1 58 "int8()" `70 
+f B "input_change_d" 1 59 "int8()" `71 
+f B "input_change_f" 1 60 "int8()" `72 
+v L "state" 1 61 "int8" `74 
+f B "set_pullup" 1 61 "void(int8 state)" `73 
+v L "state" 1 62 "int8" `76 
+v L "pin" 1 62 "int16" `77 
+f G "set_pullup" 1 62 "void(int8 state,int16 pin)" `75 
+v L "state" 1 63 "int8" `79 
+f B "set_pulldown" 1 63 "void(int8 state)" `78 
+v L "state" 1 64 "int8" `81 
+v L "pin" 1 64 "int16" `82 
+f G "set_pulldown" 1 64 "void(int8 state,int16 pin)" `80 
+v L "pin" 1 65 "int16" `84 
+f B "input" 1 65 "int8(int16 pin)" `83 
+v L "pin" 1 66 "int16" `86 
+f B "input_state" 1 66 "int8(int16 pin)" `85 
+v L "pin" 1 67 "int16" `88 
+f B "output_low" 1 67 "void(int16 pin)" `87 
+v L "pin" 1 68 "int16" `90 
+f B "output_high" 1 68 "void(int16 pin)" `89 
+v L "pin" 1 69 "int16" `92 
+f B "output_toggle" 1 69 "void(int16 pin)" `91 
+v L "pin" 1 70 "int16" `94 
+v L "level" 1 70 "int8" `95 
+f B "output_bit" 1 70 "void(int16 pin,int8 level)" `93 
+v L "pin" 1 71 "int16" `97 
+f B "output_float" 1 71 "void(int16 pin)" `96 
+v L "pin" 1 72 "int16" `99 
+f B "output_drive" 1 72 "void(int16 pin)" `98  "Constants used to identify pins in the above are:"
+d G "PIN_A11" 1 75 "5659"
+d G "PIN_B0" 1 77 "5696"
+d G "PIN_B1" 1 78 "5697"
+d G "PIN_B2" 1 79 "5698"
+d G "PIN_B3" 1 80 "5699"
+d G "PIN_B4" 1 81 "5700"
+d G "PIN_B5" 1 82 "5701"
+d G "PIN_B6" 1 83 "5702"
+d G "PIN_B7" 1 84 "5703"
+d G "PIN_B8" 1 85 "5704"
+d G "PIN_B9" 1 86 "5705"
+d G "PIN_B10" 1 87 "5706"
+d G "PIN_B11" 1 88 "5707"
+d G "PIN_B12" 1 89 "5708"
+d G "PIN_C13" 1 91 "5757"
+d G "PIN_C14" 1 92 "5758"
+d G "PIN_C15" 1 93 "5759"
+d G "PIN_D0" 1 95 "5792"
+d G "PIN_D1" 1 96 "5793"
+d G "PIN_D2" 1 97 "5794"
+d G "PIN_D3" 1 98 "5795"
+d G "PIN_D8" 1 99 "5800"
+d G "PIN_D9" 1 100 "5801"
+d G "PIN_F0" 1 102 "5888"
+d G "PIN_F1" 1 103 "5889"
+d G "PIN_F2" 1 104 "5890"
+d G "PIN_F3" 1 105 "5891"
+d G "PIN_F4" 1 106 "5892"
+d G "PIN_F5" 1 107 "5893"
+d G "PIN_F6" 1 108 "5894"
+d G "FALSE" 1 111 "0"
+d G "TRUE" 1 112 "1"
+d G "BYTE" 1 114 "unsigned int8"
+d G "BOOLEAN" 1 115 "int1"
+d G "getc" 1 117 "getch"
+d G "fgetc" 1 118 "getch"
+d G "getchar" 1 119 "getch"
+d G "putc" 1 120 "putchar"
+d G "fputc" 1 121 "putchar"
+d G "fgets" 1 122 "gets"
+d G "fputs" 1 123 "puts"
+c L "output_drive" 1 1 2 "FUNCTION"
+v L "baud" 1 127 "int32" `101 
+f B "setup_uart" 1 127 "void(int32 baud)" `100 
+v L "baud" 1 128 "int32" `103 
+v L "stream" 1 128 "int8" `104 
+f G "setup_uart" 1 128 "void(int32 baud,int8 stream)" `102 
+v L "baud" 1 129 "int32" `106 
+v L "stream" 1 129 "int8" `107 
+v L "clock" 1 129 "int32" `108 
+f G "setup_uart" 1 129 "void(int32 baud,int8 stream,int32 clock)" `105 
+v L "baud" 1 130 "int32" `110 
+f B "set_uart_speed" 1 130 "void(int32 baud)" `109 
+v L "baud" 1 131 "int32" `112 
+v L "stream" 1 131 "int8" `113 
+f G "set_uart_speed" 1 131 "void(int32 baud,int8 stream)" `111 
+v L "baud" 1 132 "int32" `115 
+v L "stream" 1 132 "int8" `116 
+v L "clock" 1 132 "int32" `117 
+f G "set_uart_speed" 1 132 "void(int32 baud,int8 stream,int32 clock)" `114  "Constants used in setup_uart() are:"
+d G "UART_ADDRESS" 1 136 "2"
+d G "UART_DATA" 1 137 "4"
+d G "UART_AUTODETECT" 1 138 "8"
+d G "UART_AUTODETECT_NOWAIT" 1 139 "9"
+d G "UART_WAKEUP_ON_RDA" 1 140 "10"
+d G "UART_SEND_BREAK" 1 141 "13"
+c L "set_uart_speed" 1 1 3 "FUNCTION"
+v L "mode" 1 146 "int8" `119 
+f B "setup_wdt" 1 146 "void(int8 mode)" `118 
+f B "restart_wdt" 1 147 "void()" `120  "Constants used for SETUP_WDT() are:"
+d G "WDT_ON" 1 149 "1"
+d G "WDT_OFF" 1 150 "0"
+d G "WDT_2MS" 1 152 "0x021"
+d G "WDT_4MS" 1 153 "0x022"
+d G "WDT_8MS" 1 154 "0x023"
+d G "WDT_16MS" 1 155 "0x024"
+d G "WDT_32MS" 1 156 "0x025"
+d G "WDT_64MS" 1 157 "0x026"
+d G "WDT_128MS" 1 158 "0x027"
+d G "WDT_256MS" 1 159 "0x028"
+d G "WDT_512MS" 1 160 "0x029"
+d G "WDT_1S" 1 161 "0x02A"
+d G "WDT_2S" 1 162 "0x02B"
+d G "WDT_4S" 1 163 "0x02C"
+d G "WDT_8S" 1 164 "0x02D"
+d G "WDT_16S" 1 165 "0x02E"
+d G "WDT_33S" 1 166 "0x02F"
+d G "WDT_65S" 1 167 "0x030"
+d G "WDT_131S" 1 168 "0x04E"
+d G "WDT_262S" 1 169 "0x04F"
+d G "WDT_524S" 1 170 "0x050"
+d G "WDT_1048S" 1 171 "0x06E"
+d G "WDT_2097S" 1 172 "0x06F"
+d G "WDT_4194S" 1 173 "0x070"
+d G "WDT_8388S" 1 174 "0x08E"
+d G "WDT_16777S" 1 175 "0x08F"
+d G "WDT_33554S" 1 176 "0x090"
+c L "restart_wdt" 1 1 3 "FUNCTION"
+f B "restart_cause" 1 181 "int8()" `121 
+f B "reset_cpu" 1 182 "void()" `122 
+f B "sleep" 1 183 "void()" `123 
+v L "mode" 1 184 "int8" `125 
+f G "sleep" 1 184 "void(int8 mode)" `124  "Constants passed into RESTART_CAUSE() are:"
+d G "RESTART_POWER_UP" 1 186 "0"
+d G "RESTART_BROWNOUT" 1 187 "1"
+d G "RESTART_WATCHDOG" 1 188 "4"
+d G "RESTART_SOFTWARE" 1 189 "6"
+d G "RESTART_MCLR" 1 190 "7"
+d G "RESTART_ILLEGAL_OP" 1 191 "14"
+d G "RESTART_TRAP_CONFLICT" 1 192 "15"
+d G "SLEEP_FULL" 1 195 "0" "Default"
+d G "SLEEP_IDLE" 1 196 "1" "Clock and peripherals don't stop"
+c L "sleep" 1 1 2 "FUNCTION"
+v L "type" 1 200 "int8" `127 
+v L "target" 1 200 "int32" `128 
+f B "setup_oscillator" 1 200 "void(int8 type,int32 target)" `126 
+v L "type" 1 201 "int8" `130 
+v L "target" 1 201 "int32" `131 
+v L "source" 1 201 "int32" `132 
+f G "setup_oscillator" 1 201 "void(int8 type,int32 target,int32 source)" `129  "Constants used in setup_oscillator() are:"
+d G "OSC_INTERNAL" 1 203 "32"
+d G "OSC_CRYSTAL" 1 204 "1"
+d G "OSC_CLOCK" 1 205 "2"
+d G "OSC_RC" 1 206 "3"
+d G "OSC_SECONDARY" 1 207 "16"
+c L "setup_oscillator" 1 1 4 "FUNCTION"
+v L "mode" 1 213 "int16" `134 
+f B "setup_timer1" 1 213 "void(int16 mode)" `133 
+v L "mode" 1 214 "int16" `136 
+v L "period" 1 214 "int16" `137 
+f G "setup_timer1" 1 214 "void(int16 mode,int16 period)" `135 
+f B "get_timer1" 1 215 "int16()" `138 
+v L "value" 1 216 "int16" `140 
+f B "set_timer1" 1 216 "void(int16 value)" `139 
+v L "mode" 1 217 "int16" `142 
+f B "setup_timer2" 1 217 "void(int16 mode)" `141 
+v L "mode" 1 218 "int16" `144 
+v L "period" 1 218 "int16" `145 
+f G "setup_timer2" 1 218 "void(int16 mode,int16 period)" `143 
+f B "get_timer2" 1 219 "int16()" `146 
+v L "value" 1 220 "int16" `148 
+f B "set_timer2" 1 220 "void(int16 value)" `147 
+v L "mode" 1 221 "int16" `150 
+f B "setup_timer3" 1 221 "void(int16 mode)" `149 
+v L "mode" 1 222 "int16" `152 
+v L "period" 1 222 "int16" `153 
+f G "setup_timer3" 1 222 "void(int16 mode,int16 period)" `151 
+f B "get_timer3" 1 223 "int16()" `154 
+v L "value" 1 224 "int16" `156 
+f B "set_timer3" 1 224 "void(int16 value)" `155 
+f B "get_timer23" 1 225 "int32()" `157 
+v L "value" 1 226 "int32" `159 
+f B "set_timer23" 1 226 "void(int32 value)" `158 
+v L "mode" 1 227 "int16" `161 
+f B "setup_timer4" 1 227 "void(int16 mode)" `160 
+v L "mode" 1 228 "int16" `163 
+v L "period" 1 228 "int16" `164 
+f G "setup_timer4" 1 228 "void(int16 mode,int16 period)" `162 
+f B "get_timer4" 1 229 "int16()" `165 
+v L "value" 1 230 "int16" `167 
+f B "set_timer4" 1 230 "void(int16 value)" `166 
+v L "mode" 1 231 "int16" `169 
+f B "setup_timer5" 1 231 "void(int16 mode)" `168 
+v L "mode" 1 232 "int16" `171 
+v L "period" 1 232 "int16" `172 
+f G "setup_timer5" 1 232 "void(int16 mode,int16 period)" `170 
+f B "get_timer5" 1 233 "int16()" `173 
+v L "value" 1 234 "int16" `175 
+f B "set_timer5" 1 234 "void(int16 value)" `174 
+f B "get_timer45" 1 235 "int32()" `176 
+v L "value" 1 236 "int32" `178 
+f B "set_timer45" 1 236 "void(int32 value)" `177  "Constants used for SETUP_TIMERx() are:"
+d G "TMR_DISABLED" 1 239 "0x0000"
+d G "TMR_INTERNAL" 1 240 "0x8000"
+d G "TMR_EXTERNAL" 1 241 "0x8002"
+d G "TMR_GATE" 1 242 "0x0040"
+d G "TMR_DIV_BY_1" 1 244 "0x0000"
+d G "TMR_DIV_BY_8" 1 245 "0x0010"
+d G "TMR_DIV_BY_64" 1 246 "0x0020"
+d G "TMR_DIV_BY_256" 1 247 "0x0030"
+d G "TMR_32_BIT" 1 248 "0x0008" "Only for even numbered timers"
+d G "TMR_HALT_IDLE" 1 250 "0x2000"
+d G "TMR_CONTINUE_IDLE" 1 251 "0x0000"
+d G "T1_EXTERNAL_SYNC" 1 253 "0x8006" "This only applies to Timer1"
+d G "T1_EXTERNAL_RTC" 1 254 "0xC002" "This only applies to Timer1"
+c L "set_timer45" 1 1 3 "FUNCTION"
+v L "module" 1 258 "int8" `180 
+v L "mode" 1 258 "int16" `181 
+f B "setup_capture" 1 258 "void(int8 module,int16 mode)" `179 
+v L "module" 1 259 "int8" `183 
+f B "get_capture" 1 259 "int16(int8 module)" `182 
+v L "module" 1 260 "int8" `185 
+v L "wait" 1 260 "int8" `186 
+f G "get_capture" 1 260 "int16(int8 module,int8 wait)" `184  "Constants used for SETUP_CAPTURE() are:"
+d G "CAPTURE_OFF" 1 262 "0x0000" "Capture OFF"
+d G "CAPTURE_EE" 1 263 "0x0001" "Capture Every Edge"
+d G "CAPTURE_FE" 1 264 "0x0002" "Capture Falling Edge"
+d G "CAPTURE_RE" 1 265 "0x0003" "Capture Rising Edge"
+d G "CAPTURE_DIV_4" 1 266 "0x0004" "Capture Every 4th Rising Edge"
+d G "CAPTURE_DIV_16" 1 267 "0x0005" "Capture Every 16th Rising Edge"
+d G "CAPTURE_INTERRUPT_ONLY" 1 268 "0x0007" "Interrupt on Rising Edge when in Sleep or Idle"
+d G "INTERRUPT_EVERY_CAPTURE" 1 271 "0x0000" "Interrupt on every capture event"
+d G "INTERRUPT_SECOND_CAPTURE" 1 272 "0x0020" "Interrupt on every second capture event"
+d G "INTERRUPT_THIRD_CAPTURE" 1 273 "0x0040" "Interrupt on every third capture event"
+d G "INTERRUPT_FOURTH_CAPTURE" 1 274 "0x0060" "Interrupt on every fourth capture event"
+d G "CAPTURE_TIMER2" 1 277 "0x0080" "On capture event Timer 2 is captured"
+d G "CAPTURE_TIMER3" 1 278 "0x0000" "On capture event Timer 3 is captured"
+d G "CAPTURE_HALT_IDLE" 1 281 "0x2000" "Capture module halts during idle mode"
+d G "CAPTURE_CONTINUE_IDLE" 1 282 "0x0000" "Capture module continues during idle mode"
+c L "get_capture" 1 1 3 "FUNCTION"
+v L "module" 1 287 "int8" `188 
+v L "mode" 1 287 "int16" `189 
+f B "setup_compare" 1 287 "void(int8 module,int16 mode)" `187 
+v L "module" 1 288 "int8" `191 
+v L "duty" 1 288 "int16" `192 
+f B "set_pwm_duty" 1 288 "void(int8 module,int16 duty)" `190 
+v L "module" 1 289 "int8" `194 
+v L "ocr" 1 289 "int16" `195 
+f B "set_compare_time" 1 289 "void(int8 module,int16 ocr)" `193 
+v L "module" 1 290 "int8" `197 
+v L "ocr" 1 290 "int16" `198 
+v L "ocrs" 1 290 "int16" `199 
+f G "set_compare_time" 1 290 "void(int8 module,int16 ocr,int16 ocrs)" `196  "Constants used for SETUP_COMPARE() are:"
+d G "COMPARE_OFF" 1 292 "0x0000" "Compare OFF"
+d G "COMPARE_SET_ON_MATCH" 1 293 "0x0001" "Pin from low to high on match"
+d G "COMPARE_CLR_ON_MATCH" 1 294 "0x0002" "Pin from high to low on match"
+d G "COMPARE_TOGGEL" 1 295 "0x0003" "Pin will toggle on every match occurrence"
+d G "COMPARE_SINGLE_PULSE" 1 296 "0x0004" "Pin will generate single pulse on first match"
+d G "COMPARE_CONT_PULSE" 1 297 "0x0005" "Pin will pulse for every match"
+d G "COMPARE_PWM" 1 298 "0x0006" "Compare operates as PWM with fault pin disabled"
+d G "COMPARE_PWM_FAULT" 1 299 "0x0007" "Compare operates as PWM with fault pin enabled"
+d G "COMPARE_TIMER2" 1 302 "0x0000" "Timer 2 is the base timer"
+d G "COMPARE_TIMER3" 1 303 "0x0008" "Timer 3 is the base timer"
+d G "COMPARE_HALT_IDLE" 1 306 "0x2000" "Compare module halts during idle mode"
+d G "COMPARE_CONTINUE_IDLE" 1 307 "0x0000" "Compare module continues during idle mode"
+c L "set_compare_time" 1 1 3 "FUNCTION"
+v L "mode" 1 312 "int16" `201 
+f B "setup_spi" 1 312 "void(int16 mode)" `200 
+v L "data" 1 313 "int8" `203 
+f B "spi_write" 1 313 "void(int8 data)" `202 
+f B "spi_read" 1 314 "int8()" `204 
+v L "data" 1 315 "int8" `206 
+f G "spi_read" 1 315 "int8(int8 data)" `205 
+f B "spi_data_in" 1 316 "int8()" `207  "Constants used in SETUP_SPI() are:"
+d G "SPI_MASTER" 1 319 "0x0020"
+d G "SPI_SLAVE" 1 320 "0x0000"
+d G "SPI_SCK_IDLE_HIGH" 1 322 "0x0040"
+d G "SPI_SCK_IDLE_LOW" 1 323 "0x0000"
+d G "SPI_XMIT_L_TO_H" 1 325 "0x0100"
+d G "SPI_XMIT_H_TO_L" 1 326 "0x0000"
+d G "SPI_MODE_16B" 1 328 "0x0400"
+d G "SPI_MODE_8B" 1 329 "0x0000"
+d G "SPI_SAMPLE_AT_END" 1 331 "0x0200"
+d G "SPI_SAMPLE_AT_MIDDLE" 1 332 "0x0000"
+d G "SPI_SS_ENABLED" 1 334 "0x0000"
+d G "SPI_SS_DISABLED" 1 335 "0x0080"
+d G "SPI_CLK_DIV_1" 1 338 "0x001F"
+d G "SPI_CLK_DIV_2" 1 339 "0x001B"
+d G "SPI_CLK_DIV_3" 1 340 "0x0017"
+d G "SPI_CLK_DIV_4" 1 341 "0x001E"
+d G "SPI_CLK_DIV_5" 1 342 "0x000F"
+d G "SPI_CLK_DIV_6" 1 343 "0x000B"
+d G "SPI_CLK_DIV_7" 1 344 "0x0007"
+d G "SPI_CLK_DIV_8" 1 345 "0x0003"
+d G "SPI_CLK_DIV_12" 1 346 "0x0016"
+d G "SPI_CLK_DIV_16" 1 347 "0x001D"
+d G "SPI_CLK_DIV_20" 1 348 "0x000E"
+d G "SPI_CLK_DIV_24" 1 349 "0x000A"
+d G "SPI_CLK_DIV_28" 1 350 "0x0006"
+d G "SPI_CLK_DIV_32" 1 351 "0x0002"
+d G "SPI_CLK_DIV_48" 1 352 "0x0015"
+d G "SPI_CLK_DIV_64" 1 353 "0x001C"
+d G "SPI_CLK_DIV_80" 1 354 "0x000D"
+d G "SPI_CLK_DIV_96" 1 355 "0x0009"
+d G "SPI_CLK_DIV_112" 1 356 "0x0005"
+d G "SPI_CLK_DIV_128" 1 357 "0x0001"
+d G "SPI_CLK_DIV_192" 1 358 "0x0014"
+d G "SPI_CLK_DIV_256" 1 359 "0x0010"
+d G "SPI_CLK_DIV_320" 1 360 "0x000C"
+d G "SPI_CLK_DIV_384" 1 361 "0x0008"
+d G "SPI_CLK_DIV_448" 1 362 "0x0004"
+d G "SPI_CLK_DIV_512" 1 363 "0x0000"
+d G "SPI_L_TO_H" 1 366 "SPI_SCK_IDLE_LOW"
+d G "SPI_H_TO_L" 1 367 "SPI_SCK_IDLE_HIGH"
+c L "spi_data_in" 1 1 4 "FUNCTION"
+v L "mode" 1 373 "int32" `209 
+f B "setup_adc" 1 373 "void(int32 mode)" `208 
+v L "pins" 1 374 "int32" `211 
+f B "setup_adc_ports" 1 374 "void(int32 pins)" `210 
+v L "pins" 1 375 "int32" `213 
+v L "reference" 1 375 "int16" `214 
+f G "setup_adc_ports" 1 375 "void(int32 pins,int16 reference)" `212 
+v L "??65535" 1 376 "int8" `216 
+f B "set_adc_channel" 1 376 "void(int8 )" `215 
+f B "read_adc" 1 377 "int16()" `217 
+v L "mode" 1 378 "int8" `219 
+f G "read_adc" 1 378 "int16(int8 mode)" `218 
+f B "adc_done" 1 379 "int8()" `220  "Constants used for SETUP_ADC() are:"
+d G "ADC_OFF" 1 383 "0x10000"
+d G "ADC_CLOCK" 1 384 "0x0000"
+d G "ADC_CLOCK_DIV_2" 1 385 "0x0001"
+d G "ADC_CLOCK_DIV_4" 1 386 "0x0003"
+d G "ADC_CLOCK_DIV_8" 1 387 "0x0007"
+d G "ADC_CLOCK_DIV_16" 1 388 "0x000F"
+d G "ADC_CLOCK_DIV_32" 1 389 "0x001F"
+d G "ADC_CLOCK_DIV_64" 1 390 "0x003F"
+d G "ADC_CLOCK_INTERNAL" 1 391 "0x0080" "Internal"
+d G "ADC_TAD_MUL_0" 1 395 "0x1F00"
+d G "ADC_TAD_MUL_2" 1 396 "0x1D00"
+d G "ADC_TAD_MUL_4" 1 397 "0x1B00"
+d G "ADC_TAD_MUL_8" 1 398 "0x1700"
+d G "ADC_TAD_MUL_16" 1 399 "0x0F00"
+d G "ADC_TAD_MUL_31" 1 400 "0x0000"
+d G "ADC_START_AND_READ" 1 403 "0x07"
+d G "ADC_START_ONLY" 1 404 "0x01"
+d G "ADC_READ_ONLY" 1 405 "0x06"
+d G "NO_ANALOGS" 1 410 "0" "None"
+d G "ALL_ANALOG" 1 411 "0xFFFFFFFF" "All"
+d G "sAN0" 1 412 "0x00000001" "| B0"
+d G "sAN1" 1 413 "0x00000002" "| B1"
+d G "sAN2" 1 414 "0x00000004" "| B2"
+d G "sAN3" 1 415 "0x00000008" "| B3"
+d G "sAN4" 1 416 "0x00000010" "| B4"
+d G "sAN5" 1 417 "0x00000020" "| B5"
+d G "sAN6" 1 418 "0x00000040" "| B6"
+d G "sAN7" 1 419 "0x00000080" "| B7"
+d G "sAN8" 1 420 "0x00000100" "| B8"
+d G "sAN9" 1 421 "0x00000200" "| B9"
+d G "sAN10" 1 422 "0x00000400" "| B10"
+d G "sAN11" 1 423 "0x00000800" "| B11"
+d G "sAN12" 1 424 "0x00001000" "| B12"
+d G "VSS_VDD" 1 427 "0x0000" "Range 0-Vdd"
+d G "VREF_VREF" 1 428 "0x6000" "Range VrefL-VrefH"
+d G "VREF_VDD" 1 429 "0x4000" "Range VrefL-Vdd"
+d G "VSS_VREF" 1 430 "0x2000" "Range 0-VrefH"
+c L "adc_done" 1 1 3 "FUNCTION"
+v L "mode" 1 435 "int16" `222 
+f B "setup_low_volt_detect" 1 435 "void(int16 mode)" `221  "Constants used in SETUP_LOW_VOLT_DETECT() are:"
+d G "LVD_LVDIN" 1 437 "0x1F00"
+d G "LVD_46" 1 438 "0x1E00"
+d G "LVD_43" 1 439 "0x1D00"
+d G "LVD_41" 1 440 "0x1C00"
+d G "LVD_39" 1 441 "0x1B00"
+d G "LVD_37" 1 442 "0x1A00"
+d G "LVD_36" 1 443 "0x1900"
+d G "LVD_34" 1 444 "0x1800"
+d G "LVD_31" 1 445 "0x1700"
+d G "LVD_29" 1 446 "0x1600"
+d G "LVD_28" 1 447 "0x1500"
+d G "LVD_26" 1 448 "0x1400"
+d G "LVD_25" 1 449 "0x1300"
+d G "LVD_23" 1 450 "0x1200"
+d G "LVD_21" 1 451 "0x1100"
+d G "LVD_19" 1 452 "0x1000"
+c L "setup_low_volt_detect" 1 1 4 "FUNCTION"
+v L "mode" 1 458 "int16" `224 
+v L "size" 1 458 "int16" `225 
+v L "receive_slot" 1 458 "int16" `226 
+v L "transmit_slot" 1 458 "int16" `227 
+v L "sample_rate" 1 458 "int16" `228 
+f B "setup_dci" 1 458 "void(int16 mode,int16 size,int16 receive_slot,int16 transmit_slot,int16 sample_rate)" `223 
+f B "dci_start" 1 459 "void()" `229 
+f B "dci_read" 1 460 "sint16()" `230 
+v L "??65535" 1 461 "sint16" `232 
+f B "dci_write" 1 461 "void(sint16 )" `231 
+f B "dci_data_received" 1 462 "int8()" `233 
+f B "dci_transmit_ready" 1 463 "int8()" `234  "Constants used in setup_dci() first param are:"
+d G "MULTICHANNEL_MODE" 1 465 "0x0000"
+d G "I2S_MODE" 1 466 "0x0001"
+d G "AC97_16BIT_MODE" 1 467 "0x0002"
+d G "AC97_20BIT_MODE" 1 468 "0x0003"
+d G "JUSTIFY_DATA" 1 470 "0x0020" "Start data transmission on the same clock cycle as COFS pulses (multichannel)"
+d G "MULTI_DEVICE_BUS" 1 471 "0x0040" "Tri-states the CSDO pin during unused time slots, normally drives '0'"
+d G "UNDERFLOW_LAST" 1 473 "0x0080" "Transmits the last written value to the dci when data underflow occurs. Default is undeflow silence."
+d G "UNDERFLOW_SILENCE" 1 474 "0x0000" "Transmit '0's on data undeflow. This will cause a clicking noise if you are underflowing data while outputing to a codec."
+d G "DCI_SLAVE" 1 476 "0x0100" "Default is master"
+d G "DCI_MASTER" 1 477 "0x0000"
+d G "SAMPLE_FALLING_EDGE" 1 479 "0x0000" "Default is Sample on the rising edge of the clock"
+d G "SAMPLE_RISING_EDGE" 1 480 "0x0200"
+d G "DCI_CLOCK_INPUT" 1 482 "0x0400" "SCLK is an input (supplied by codec or external source)"
+d G "DCI_CLOCK_OUTPUT" 1 483 "0x0000" "Default is clock output"
+d G "ENABLE_LOOPBACK" 1 485 "0x0800" "Connect the CSDI/CSDO internally; loops all of the sound back onto the bus"
+d G "CODEC_MULTICHANNEL" 1 487 "0x0000" "enables multichannel (generic) codec support"
+d G "CODEC_I2S" 1 488 "0x0001" "enables the I2S protocol"
+d G "CODEC_AC16" 1 489 "0x0002" "enables the AC-16 protocol, setupCodecTransmission has no effect"
+d G "CODEC_AC20" 1 490 "0x0003" "enables the AC-20 protocol, setupCodecTransmission has no effect"
+d G "BUS_MASTER" 1 492 "0x0000" "designates this device as the bus master"
+d G "BUS_SLAVE" 1 493 "0x0300" "designates this device as a slave on a bus controlled by another codec"
+d G "TRISTATE_BUS" 1 495 "0x0040" "when in master mode, the module will be in high impedance"
+d G "SYNC_COFS_DATA_PULSE" 1 497 "0x0020" "signifies that data starts transmitting on the same SCK pulse as the edge of the COFS pulse"
+d G "SAMPLE_RISING" 1 500 "0x0200" "sample data on the rising edge of the clock"
+d G "SAMPLE_FALLING" 1 501 "0x0000" "sample data on the falling edge of the clock"
+d G "DCI_4BIT_WORD" 1 504 "0x0003"
+d G "DCI_5BIT_WORD" 1 505 "0x0004"
+d G "DCI_6BIT_WORD" 1 506 "0x0005"
+d G "DCI_7BIT_WORD" 1 507 "0x0006"
+d G "DCI_8BIT_WORD" 1 508 "0x0007"
+d G "DCI_9BIT_WORD" 1 509 "0x0008"
+d G "DCI_10BIT_WORD" 1 510 "0x0009"
+d G "DCI_11BIT_WORD" 1 511 "0x000A"
+d G "DCI_12BIT_WORD" 1 512 "0x000B"
+d G "DCI_13BIT_WORD" 1 513 "0x000C"
+d G "DCI_14BIT_WORD" 1 514 "0x000D"
+d G "DCI_15BIT_WORD" 1 515 "0x000E"
+d G "DCI_16BIT_WORD" 1 516 "0x000F"
+d G "DCI_1WORD_FRAME" 1 518 "0x0000"
+d G "DCI_2WORD_FRAME" 1 519 "0x0010 << 1"
+d G "DCI_3WORD_FRAME" 1 520 "0x0020 << 1"
+d G "DCI_4WORD_FRAME" 1 521 "0x0030 << 1"
+d G "DCI_5WORD_FRAME" 1 522 "0x0040 << 1"
+d G "DCI_6WORD_FRAME" 1 523 "0x0050 << 1"
+d G "DCI_7WORD_FRAME" 1 524 "0x0060 << 1"
+d G "DCI_8WORD_FRAME" 1 525 "0x0070 << 1"
+d G "DCI_9WORD_FRAME" 1 526 "0x0080 << 1"
+d G "DCI_10WORD_FRAME" 1 527 "0x0090 << 1"
+d G "DCI_11WORD_FRAME" 1 528 "0x00A0 << 1"
+d G "DCI_12WORD_FRAME" 1 529 "0x00B0 << 1"
+d G "DCI_13WORD_FRAME" 1 530 "0x00C0 << 1"
+d G "DCI_14WORD_FRAME" 1 531 "0x00D0 << 1"
+d G "DCI_15WORD_FRAME" 1 532 "0x00E0 << 1"
+d G "DCI_16WORD_FRAME" 1 533 "0x00F0 << 1"
+d G "DCI_1WORD_INTERRUPT" 1 535 "0x0000"
+d G "DCI_2WORD_INTERRUPT" 1 536 "0x0400"
+d G "DCI_3WORD_INTERRUPT" 1 537 "0x0800"
+d G "DCI_4WORD_INTERRUPT" 1 538 "0x0C00"
+d G "RECEIVE_NONE" 1 541 "0x0000"
+d G "RECEIVE_ALL" 1 542 "0xFFFF"
+d G "RECEIVE_SLOT0" 1 543 "0x0001"
+d G "RECEIVE_SLOT1" 1 544 "0x0002"
+d G "RECEIVE_SLOT2" 1 545 "0x0004"
+d G "RECEIVE_SLOT3" 1 546 "0x0008"
+d G "RECEIVE_SLOT4" 1 547 "0x0010"
+d G "RECEIVE_SLOT5" 1 548 "0x0020"
+d G "RECEIVE_SLOT6" 1 549 "0x0040"
+d G "RECEIVE_SLOT7" 1 550 "0x0080"
+d G "RECEIVE_SLOT8" 1 551 "0x0100"
+d G "RECEIVE_SLOT9" 1 552 "0x0200"
+d G "RECEIVE_SLOT10" 1 553 "0x0400"
+d G "RECEIVE_SLOT11" 1 554 "0x0800"
+d G "RECEIVE_SLOT12" 1 555 "0x1000"
+d G "RECEIVE_SLOT13" 1 556 "0x2000"
+d G "RECEIVE_SLOT14" 1 557 "0x4000"
+d G "RECEIVE_SLOT15" 1 558 "0x8000"
+d G "TRANSMIT_NONE" 1 561 "0x0000"
+d G "TRANSMIT_ALL" 1 562 "0xFFFF"
+d G "TRANSMIT_SLOT0" 1 563 "0x0001"
+d G "TRANSMIT_SLOT1" 1 564 "0x0002"
+d G "TRANSMIT_SLOT2" 1 565 "0x0004"
+d G "TRANSMIT_SLOT3" 1 566 "0x0008"
+d G "TRANSMIT_SLOT4" 1 567 "0x0010"
+d G "TRANSMIT_SLOT5" 1 568 "0x0020"
+d G "TRANSMIT_SLOT6" 1 569 "0x0040"
+d G "TRANSMIT_SLOT7" 1 570 "0x0080"
+d G "TRANSMIT_SLOT8" 1 571 "0x0100"
+d G "TRANSMIT_SLOT9" 1 572 "0x0200"
+d G "TRANSMIT_SLOT10" 1 573 "0x0400"
+d G "TRANSMIT_SLOT11" 1 574 "0x0800"
+d G "TRANSMIT_SLOT12" 1 575 "0x1000"
+d G "TRANSMIT_SLOT13" 1 576 "0x2000"
+d G "TRANSMIT_SLOT14" 1 577 "0x4000"
+d G "TRANSMIT_SLOT15" 1 578 "0x8000"
+c L "dci_transmit_ready" 1 1 3 "FUNCTION"
+v L "x" 1 585 "sint8" `236 
+f B "abs" 1 585 "sint8(sint8 x)" `235 
+v L "x" 1 586 "sint16" `238 
+f G "abs" 1 586 "sint16(sint16 x)" `237 
+v L "x" 1 587 "sint32" `240 
+f G "abs" 1 587 "sint32(sint32 x)" `239 
+v L "x" 1 588 "float" `242 
+f G "abs" 1 588 "float(float x)" `241 
+v L "??65535" 1 589 "int8" `244 
+v L "??65535" 1 589 "int8" `245 
+f B "_mul" 1 589 "int16(int8 ,int8 )" `243 
+v L "??65535" 1 590 "sint8" `244 
+v L "??65535" 1 590 "sint8" `248 
+f G "_mul" 1 590 "sint16(sint8 ,sint8 )" `246 
+v L "??65535" 1 591 "int16" `244 
+v L "??65535" 1 591 "int16" `251 
+f G "_mul" 1 591 "int32(int16 ,int16 )" `249 
+v L "??65535" 1 592 "sint16" `244 
+v L "??65535" 1 592 "sint16" `254 
+f G "_mul" 1 592 "sint32(sint16 ,sint16 )" `252 
+v L "x" 1 593 "?" `256 
+f G "abs" 1 593 "?(? x)" `255 
+v L "x" 1 594 "?" `258 
+f G "abs" 1 594 "?(? x)" `257 
+v L "x" 1 595 "?" `260 
+f G "abs" 1 595 "?(? x)" `259 
+v L "x" 1 596 "?" `262 
+f G "abs" 1 596 "?(? x)" `261 
+v L "??65535" 1 597 "int32" `244 
+v L "??65535" 1 597 "int32" `265 
+f G "_mul" 1 597 "?(int32 ,int32 )" `263 
+v L "??65535" 1 598 "sint32" `244 
+v L "??65535" 1 598 "sint32" `268 
+f G "_mul" 1 598 "?(sint32 ,sint32 )" `266 
+v L "??65535" 1 599 "?" `244 
+v L "??65535" 1 599 "?" `271 
+f G "_mul" 1 599 "?(? ,? )" `269 
+v L "??65535" 1 600 "?" `244 
+v L "??65535" 1 600 "?" `274 
+f G "_mul" 1 600 "?(? ,? )" `272  "Memory Manipulation Prototypes:"
+v L "dest" 1 603 "*sint8" `276 
+v L "src" 1 603 "*sint8" `277 
+f B "strcpy" 1 603 "void(*sint8 dest,*sint8 src)" `275 
+v L "dest" 1 604 "*sint8" `279 
+v L "src" 1 604 "*sint8" `280 
+f B "strcopy" 1 604 "void(*sint8 dest,*sint8 src)" `278 
+v L "destination" 1 605 "*int8" `282 
+v L "value" 1 605 "int8" `283 
+v L "num" 1 605 "int16" `284 
+f B "memset" 1 605 "void(*int8 destination,int8 value,int16 num)" `281 
+v L "destination" 1 606 "*int8" `286 
+v L "source" 1 606 "*int8" `287 
+v L "num" 1 606 "int16" `288 
+f B "memcpy" 1 606 "void(*int8 destination,*int8 source,int16 num)" `285  "Data Manipulators Prototypes:"
+v L "address" 1 609 "*int8" `290 
+v L "bytes" 1 609 "int8" `291 
+v L "value" 1 609 "int8" `292 
+f B "shift_left" 1 609 "int8(*int8 address,int8 bytes,int8 value)" `289 
+v L "address" 1 610 "*int8" `294 
+v L "bytes" 1 610 "int8" `295 
+v L "value" 1 610 "int8" `296 
+f B "shift_right" 1 610 "int8(*int8 address,int8 bytes,int8 value)" `293 
+v L "address" 1 611 "*int8" `298 
+v L "bytes" 1 611 "int8" `299 
+f B "rotate_left" 1 611 "void(*int8 address,int8 bytes)" `297 
+v L "address" 1 612 "*int8" `301 
+v L "bytes" 1 612 "int8" `302 
+f B "rotate_right" 1 612 "void(*int8 address,int8 bytes)" `300 
+v L "value" 1 613 "int8" `304 
+f B "swap" 1 613 "void(int8 value)" `303 
+v L "var" 1 614 "int16" `306 
+v L "offset" 1 614 "int8" `307 
+f B "make8" 1 614 "int8(int16 var,int8 offset)" `305 
+v L "var" 1 615 "int32" `306 
+v L "offset" 1 615 "int8" `310 
+f G "make8" 1 615 "int8(int32 var,int8 offset)" `308 
+v L "varhigh" 1 616 "int8" `312 
+v L "varlow" 1 616 "int8" `313 
+f B "make16" 1 616 "int16(int8 varhigh,int8 varlow)" `311 
+v L "var1" 1 617 "int16" `315 
+f B "make32" 1 617 "int32(int16 var1)" `314 
+v L "var1" 1 618 "int16" `317 
+v L "var2" 1 618 "int16" `318 
+f G "make32" 1 618 "int32(int16 var1,int16 var2)" `316 
+v L "var1" 1 619 "int16" `317 
+v L "var2" 1 619 "int8" `321 
+f G "make32" 1 619 "int32(int16 var1,int8 var2)" `319 
+v L "var1" 1 620 "int16" `323 
+v L "var2" 1 620 "int8" `324 
+v L "var3" 1 620 "int8" `325 
+f G "make32" 1 620 "int32(int16 var1,int8 var2,int8 var3)" `322 
+v L "var1" 1 621 "int8" `327 
+f G "make32" 1 621 "int32(int8 var1)" `326 
+v L "var1" 1 622 "int8" `317 
+v L "var2" 1 622 "int8" `330 
+f G "make32" 1 622 "int32(int8 var1,int8 var2)" `328 
+v L "var1" 1 623 "int8" `323 
+v L "var2" 1 623 "int8" `324 
+v L "var3" 1 623 "int8" `334 
+f G "make32" 1 623 "int32(int8 var1,int8 var2,int8 var3)" `331 
+v L "var1" 1 624 "int8" `336 
+v L "var2" 1 624 "int8" `337 
+v L "var3" 1 624 "int8" `338 
+v L "var4" 1 624 "int8" `339 
+f G "make32" 1 624 "int32(int8 var1,int8 var2,int8 var3,int8 var4)" `335 
+v L "var1" 1 625 "int8" `317 
+v L "var2" 1 625 "int16" `342 
+f G "make32" 1 625 "int32(int8 var1,int16 var2)" `340 
+v L "var1" 1 626 "int8" `323 
+v L "var2" 1 626 "int16" `324 
+v L "var3" 1 626 "int8" `346 
+f G "make32" 1 626 "int32(int8 var1,int16 var2,int8 var3)" `343 
+v L "var1" 1 627 "int8" `323 
+v L "var2" 1 627 "int8" `324 
+v L "var3" 1 627 "int16" `350 
+f G "make32" 1 627 "int32(int8 var1,int8 var2,int16 var3)" `347 
+v L "var" 1 628 "int8" `352 
+v L "bit" 1 628 "int8" `353 
+f B "bit_set" 1 628 "void(int8 var,int8 bit)" `351 
+v L "var" 1 629 "int16" `352 
+v L "bit" 1 629 "int8" `356 
+f G "bit_set" 1 629 "void(int16 var,int8 bit)" `354 
+v L "var" 1 630 "int32" `352 
+v L "bit" 1 630 "int8" `359 
+f G "bit_set" 1 630 "void(int32 var,int8 bit)" `357 
+v L "var" 1 631 "int8" `361 
+v L "bit" 1 631 "int8" `362 
+f B "bit_clear" 1 631 "void(int8 var,int8 bit)" `360 
+v L "var" 1 632 "int16" `361 
+v L "bit" 1 632 "int8" `365 
+f G "bit_clear" 1 632 "void(int16 var,int8 bit)" `363 
+v L "var" 1 633 "int32" `361 
+v L "bit" 1 633 "int8" `368 
+f G "bit_clear" 1 633 "void(int32 var,int8 bit)" `366 
+v L "var" 1 634 "int8" `370 
+v L "bit" 1 634 "int8" `371 
+f B "bit_test" 1 634 "int8(int8 var,int8 bit)" `369 
+v L "var" 1 635 "int16" `370 
+v L "bit" 1 635 "int8" `374 
+f G "bit_test" 1 635 "int8(int16 var,int8 bit)" `372 
+v L "var" 1 636 "int32" `370 
+v L "bit" 1 636 "int8" `377 
+f G "bit_test" 1 636 "int8(int32 var,int8 bit)" `375 
+v L "var" 1 637 "?" `352 
+v L "bit" 1 637 "int8" `380 
+f G "bit_set" 1 637 "void(? var,int8 bit)" `378 
+v L "var" 1 638 "?" `352 
+v L "bit" 1 638 "int8" `383 
+f G "bit_set" 1 638 "void(? var,int8 bit)" `381 
+v L "var" 1 639 "?" `361 
+v L "bit" 1 639 "int8" `386 
+f G "bit_clear" 1 639 "void(? var,int8 bit)" `384 
+v L "var" 1 640 "?" `361 
+v L "bit" 1 640 "int8" `389 
+f G "bit_clear" 1 640 "void(? var,int8 bit)" `387 
+v L "var" 1 641 "?" `370 
+v L "bit" 1 641 "int8" `392 
+f G "bit_test" 1 641 "int8(? var,int8 bit)" `390 
+v L "var" 1 642 "?" `370 
+v L "bit" 1 642 "int8" `395 
+f G "bit_test" 1 642 "int8(? var,int8 bit)" `393 
+v L "value" 1 643 "int8" `397 
+v L "var" 1 643 "int16" `398 
+f B "bit_first" 1 643 "int8(int8 value,int16 var)" `396 
+v L "var" 1 644 "sint16" `400 
+f B "bit_last" 1 644 "int8(sint16 var)" `399 
+v L "value" 1 645 "int8" `402 
+v L "var" 1 645 "sint16" `403 
+f G "bit_last" 1 645 "int8(int8 value,sint16 var)" `401  "#use delay() Prototypes:"
+v L "count" 1 648 "int16" `405 
+f B "delay_cycles" 1 648 "void(int16 count)" `404 
+v L "time" 1 649 "int16" `407 
+f B "delay_ms" 1 649 "void(int16 time)" `406 
+v L "time" 1 650 "int16" `409 
+f B "delay_us" 1 650 "void(int16 time)" `408  "#use rs232() Prototypes:"
+v L "cdata" 1 653 "sint8" `411 
+f B "putchar" 1 653 "void(sint8 cdata)" `410 
+v L "cdata" 1 654 "sint8" `413 
+v L "stream" 1 654 "int8" `414 
+f G "putchar" 1 654 "void(sint8 cdata,int8 stream)" `412 
+v L "string" 1 655 "*sint8" `416 
+f B "puts" 1 655 "void(*sint8 string)" `415 
+v L "string" 1 656 "*sint8" `418 
+v L "stream" 1 656 "int8" `419 
+f G "puts" 1 656 "void(*sint8 string,int8 stream)" `417 
+f B "getch" 1 657 "sint8()" `420 
+v L "stream" 1 658 "int8" `422 
+f G "getch" 1 658 "sint8(int8 stream)" `421 
+v L "string" 1 659 "*sint8" `424 
+f B "gets" 1 659 "void(*sint8 string)" `423 
+v L "string" 1 660 "*sint8" `426 
+v L "stream" 1 660 "int8" `427 
+f G "gets" 1 660 "void(*sint8 string,int8 stream)" `425 
+f B "kbhit" 1 661 "int8()" `428 
+v L "stream" 1 662 "int8" `430 
+f G "kbhit" 1 662 "int8(int8 stream)" `429 
+v L "string" 1 663 "*sint8" `432 
+f B "printf" 1 663 "void(*sint8 string,*int8 _VA_LIST)" `431 
+v L "stream" 1 664 "int8" `435 
+v L "string" 1 664 "*sint8" `436 
+f B "fprintf" 1 664 "void(int8 stream,*sint8 string,*int8 _VA_LIST)" `434 
+f B "putc_send" 1 665 "void()" `438 
+v L "stream" 1 666 "int8" `440 
+f B "fputc_send" 1 666 "void(int8 stream)" `439 
+f B "rcv_buffer_full" 1 667 "int8()" `441 
+v L "stream" 1 668 "int8" `443 
+f G "rcv_buffer_full" 1 668 "int8(int8 stream)" `442 
+f B "rcv_buffer_bytes" 1 669 "int16()" `444 
+v L "stream" 1 670 "int8" `446 
+f G "rcv_buffer_bytes" 1 670 "int16(int8 stream)" `445 
+f B "tx_buffer_full" 1 671 "int8()" `447 
+v L "stream" 1 672 "int8" `449 
+f G "tx_buffer_full" 1 672 "int8(int8 stream)" `448 
+f B "tx_buffer_bytes" 1 673 "int16()" `450 
+v L "stream" 1 674 "int8" `452 
+f G "tx_buffer_bytes" 1 674 "int16(int8 stream)" `451  "#use i2c() Prototypes:"
+f B "i2c_read" 1 677 "int8()" `453 
+v L "stream" 1 678 "int8" `455 
+f G "i2c_read" 1 678 "int8(int8 stream)" `454 
+v L "stream" 1 679 "int8" `457 
+v L "ack" 1 679 "int8" `458 
+f G "i2c_read" 1 679 "int8(int8 stream,int8 ack)" `456 
+v L "data" 1 680 "int8" `460 
+f B "i2c_write" 1 680 "int8(int8 data)" `459 
+v L "stream" 1 681 "int8" `462 
+v L "data" 1 681 "int8" `463 
+f G "i2c_write" 1 681 "int8(int8 stream,int8 data)" `461 
+f B "i2c_start" 1 682 "void()" `464 
+v L "stream" 1 683 "int8" `466 
+f G "i2c_start" 1 683 "void(int8 stream)" `465 
+v L "stream" 1 684 "int8" `468 
+v L "restart" 1 684 "int8" `469 
+f G "i2c_start" 1 684 "void(int8 stream,int8 restart)" `467 
+f B "i2c_stop" 1 685 "void()" `470 
+v L "stream" 1 686 "int8" `472 
+f G "i2c_stop" 1 686 "void(int8 stream)" `471 
+f B "i2c_isr_state" 1 687 "sint8()" `473 
+v L "addr" 1 688 "int8" `475 
+f B "i2c_slaveaddr" 1 688 "void(int8 addr)" `474 
+v L "stream" 1 689 "int8" `477 
+v L "addr" 1 689 "int8" `478 
+f G "i2c_slaveaddr" 1 689 "void(int8 stream,int8 addr)" `476 
+f B "i2c_poll" 1 690 "int8()" `479 
+v L "stream" 1 691 "int8" `481 
+f G "i2c_poll" 1 691 "int8(int8 stream)" `480 
+v L "baud" 1 692 "int32" `483 
+f B "i2c_init" 1 692 "void(int32 baud)" `482 
+v L "stream" 1 693 "int8" `485 
+v L "baud" 1 693 "int32" `486 
+f G "i2c_init" 1 693 "void(int8 stream,int32 baud)" `484  "#use spi() Prototypes:"
+f B "spi_xfer" 1 696 "int8()" `487 
+f G "spi_xfer" 1 697 "int16()" `488 
+f G "spi_xfer" 1 698 "int32()" `489 
+v L "data" 1 699 "int8" `491 
+f G "spi_xfer" 1 699 "int8(int8 data)" `490 
+v L "data" 1 700 "int16" `493 
+f G "spi_xfer" 1 700 "int16(int16 data)" `492 
+v L "data" 1 701 "int32" `495 
+f G "spi_xfer" 1 701 "int32(int32 data)" `494 
+v L "stream" 1 702 "int8" `497 
+v L "data" 1 702 "int8" `498 
+f G "spi_xfer" 1 702 "int8(int8 stream,int8 data)" `496 
+v L "stream" 1 703 "int8" `497 
+v L "data" 1 703 "int16" `501 
+f G "spi_xfer" 1 703 "int16(int8 stream,int16 data)" `499 
+v L "stream" 1 704 "int8" `497 
+v L "data" 1 704 "int32" `504 
+f G "spi_xfer" 1 704 "int32(int8 stream,int32 data)" `502 
+v L "stream" 1 705 "int8" `506 
+v L "data" 1 705 "int8" `507 
+v L "bits" 1 705 "int8" `508 
+f G "spi_xfer" 1 705 "int8(int8 stream,int8 data,int8 bits)" `505 
+v L "stream" 1 706 "int8" `506 
+v L "data" 1 706 "int16" `507 
+v L "bits" 1 706 "int8" `512 
+f G "spi_xfer" 1 706 "int16(int8 stream,int16 data,int8 bits)" `509 
+v L "stream" 1 707 "int8" `506 
+v L "data" 1 707 "int32" `507 
+v L "bits" 1 707 "int8" `516 
+f G "spi_xfer" 1 707 "int32(int8 stream,int32 data,int8 bits)" `513 
+v L "baud" 1 708 "int32" `518 
+f B "spi_init" 1 708 "void(int32 baud)" `517 
+v L "stream" 1 709 "int8" `520 
+v L "baud" 1 709 "int32" `521 
+f G "spi_init" 1 709 "void(int8 stream,int32 baud)" `519 
+v L "baud" 1 710 "int32" `523 
+f B "spi_speed" 1 710 "void(int32 baud)" `522 
+v L "stream" 1 711 "int8" `525 
+v L "baud" 1 711 "int32" `526 
+f G "spi_speed" 1 711 "void(int8 stream,int32 baud)" `524 
+v L "stream" 1 712 "int8" `528 
+v L "baud" 1 712 "int32" `529 
+v L "clock" 1 712 "int32" `530 
+f G "spi_speed" 1 712 "void(int8 stream,int32 baud,int32 clock)" `527 
+v L "data" 1 713 "int8" `532 
+f B "spi_prewrite" 1 713 "void(int8 data)" `531 
+v L "data" 1 714 "int16" `534 
+f G "spi_prewrite" 1 714 "void(int16 data)" `533 
+v L "data" 1 715 "int32" `536 
+f G "spi_prewrite" 1 715 "void(int32 data)" `535 
+v L "??65535" 1 716 "int8" `538 
+v L "data" 1 716 "int8" `539 
+f G "spi_prewrite" 1 716 "void(int8 ,int8 data)" `537 
+v L "??65535" 1 717 "int8" `538 
+v L "data" 1 717 "int16" `542 
+f G "spi_prewrite" 1 717 "void(int8 ,int16 data)" `540 
+v L "??65535" 1 718 "int8" `538 
+v L "data" 1 718 "int32" `545 
+f G "spi_prewrite" 1 718 "void(int8 ,int32 data)" `543 
+f B "spi_xfer_in" 1 719 "int8()" `546 
+f G "spi_xfer_in" 1 720 "int16()" `547 
+f G "spi_xfer_in" 1 721 "int32()" `548 
+v L "bits" 1 722 "int8" `550 
+f G "spi_xfer_in" 1 722 "int8(int8 bits)" `549 
+v L "bits" 1 723 "int8" `552 
+f G "spi_xfer_in" 1 723 "int16(int8 bits)" `551 
+v L "bits" 1 724 "int8" `554 
+f G "spi_xfer_in" 1 724 "int32(int8 bits)" `553 
+v L "stream" 1 725 "int8" `556 
+v L "bits" 1 725 "int8" `557 
+f G "spi_xfer_in" 1 725 "int8(int8 stream,int8 bits)" `555 
+v L "stream" 1 726 "int8" `556 
+v L "bits" 1 726 "int8" `560 
+f G "spi_xfer_in" 1 726 "int16(int8 stream,int8 bits)" `558 
+v L "stream" 1 727 "int8" `556 
+v L "bits" 1 727 "int8" `563 
+f G "spi_xfer_in" 1 727 "int32(int8 stream,int8 bits)" `561  "#use rtos() Prototypes:"
+f B "rtos_run" 1 730 "void()" `564 
+f B "rtos_yield" 1 731 "void()" `565 
+v L "task" 1 732 "int8" `567 
+f B "rtos_enable" 1 732 "void(int8 task)" `566 
+v L "task" 1 733 "int8" `569 
+f B "rtos_disable" 1 733 "void(int8 task)" `568 
+f B "rtos_terminate" 1 734 "void()" `570 
+v L "flag" 1 735 "int8" `572 
+f B "rtos_await" 1 735 "void(int8 flag)" `571 
+v L "sem" 1 736 "int8" `574 
+f B "rtos_wait" 1 736 "void(int8 sem)" `573 
+v L "sem" 1 737 "int8" `576 
+f B "rtos_signal" 1 737 "void(int8 sem)" `575 
+v L "task" 1 738 "int8" `578 
+v L "msg" 1 738 "int8" `579 
+f B "rtos_msg_send" 1 738 "void(int8 task,int8 msg)" `577 
+f B "rtos_msg_read" 1 739 "int8()" `580 
+f B "rtos_msg_poll" 1 740 "int8()" `581 
+v L "task" 1 741 "int8" `583 
+f B "rtos_overrun" 1 741 "int8(int8 task)" `582 
+v L "task" 1 742 "int8" `585 
+v L "stat" 1 742 "*int8" `586 
+f B "rtos_stats" 1 742 "void(int8 task,*int8 stat)" `584  "#use timer() Prototypes:"
+f B "get_ticks" 1 745 "int8()" `587 
+f G "get_ticks" 1 746 "int16()" `588 
+f G "get_ticks" 1 747 "int32()" `589 
+f G "get_ticks" 1 748 "?()" `590 
+v L "stream" 1 749 "int8" `592 
+f G "get_ticks" 1 749 "int8(int8 stream)" `591 
+v L "stream" 1 750 "int8" `594 
+f G "get_ticks" 1 750 "int16(int8 stream)" `593 
+v L "stream" 1 751 "int8" `596 
+f G "get_ticks" 1 751 "int32(int8 stream)" `595 
+v L "stream" 1 752 "int8" `598 
+f G "get_ticks" 1 752 "?(int8 stream)" `597 
+v L "value" 1 753 "int8" `600 
+f B "set_ticks" 1 753 "void(int8 value)" `599 
+v L "value" 1 754 "int16" `602 
+f G "set_ticks" 1 754 "void(int16 value)" `601 
+v L "value" 1 755 "int32" `604 
+f G "set_ticks" 1 755 "void(int32 value)" `603 
+v L "value" 1 756 "?" `606 
+f G "set_ticks" 1 756 "void(? value)" `605 
+v L "stream" 1 757 "int8" `608 
+v L "value" 1 757 "int8" `609 
+f G "set_ticks" 1 757 "void(int8 stream,int8 value)" `607 
+v L "stream" 1 758 "int8" `608 
+v L "value" 1 758 "int16" `612 
+f G "set_ticks" 1 758 "void(int8 stream,int16 value)" `610 
+v L "stream" 1 759 "int8" `608 
+v L "value" 1 759 "int32" `615 
+f G "set_ticks" 1 759 "void(int8 stream,int32 value)" `613 
+v L "stream" 1 760 "int8" `608 
+v L "value" 1 760 "?" `618 
+f G "set_ticks" 1 760 "void(int8 stream,? value)" `616  "#use pwm() Prototypes:"
+f B "pwm_on" 1 763 "void()" `619 
+v L "stream" 1 764 "int8" `621 
+f G "pwm_on" 1 764 "void(int8 stream)" `620 
+f B "pwm_off" 1 765 "void()" `622 
+v L "stream" 1 766 "int8" `624 
+f G "pwm_off" 1 766 "void(int8 stream)" `623 
+v L "duty" 1 767 "int16" `626 
+f B "pwm_set_duty" 1 767 "void(int16 duty)" `625 
+v L "stream" 1 768 "int8" `628 
+v L "duty" 1 768 "int16" `629 
+f G "pwm_set_duty" 1 768 "void(int8 stream,int16 duty)" `627 
+v L "percent" 1 769 "int16" `631 
+f B "pwm_set_duty_percent" 1 769 "void(int16 percent)" `630 
+v L "stream" 1 770 "int8" `633 
+v L "percent" 1 770 "int16" `634 
+f G "pwm_set_duty_percent" 1 770 "void(int8 stream,int16 percent)" `632 
+v L "frequency" 1 771 "int32" `636 
+f B "pwm_set_frequency" 1 771 "void(int32 frequency)" `635 
+v L "stream" 1 772 "int8" `638 
+v L "frequency" 1 772 "int32" `639 
+f G "pwm_set_frequency" 1 772 "void(int8 stream,int32 frequency)" `637  "#use capture() Prototypes:"
+f B "get_capture_time" 1 775 "int16()" `640 
+v L "stream" 1 776 "int8" `642 
+f G "get_capture_time" 1 776 "int16(int8 stream)" `641 
+f B "get_capture_event" 1 777 "int8()" `643 
+v L "stream" 1 778 "int8" `645 
+f G "get_capture_event" 1 778 "int8(int8 stream)" `644  "Enviroment Prototypes:"
+c L "get_capture_event" 1 1 2 "FUNCTION"
+v L "address" 1 787 "int16" `647 
+f B "goto_address" 1 787 "void(int16 address)" `646 
+v L "label" 1 788 "int16" `649 
+f B "label_address" 1 788 "int16(int16 label)" `648  "Program Memory Prototypes:"
+v L "address" 1 791 "int16" `651 
+v L "dataptr" 1 791 "*int8" `652 
+v L "count" 1 791 "int16" `653 
+f B "read_program_memory" 1 791 "void(int16 address,*int8 dataptr,int16 count)" `650 
+v L "address" 1 792 "int16" `655 
+f B "erase_program_memory" 1 792 "void(int16 address)" `654 
+v L "address" 1 793 "int16" `657 
+v L "dataptr" 1 793 "*int8" `658 
+v L "count" 1 793 "int16" `659 
+f B "write_program_memory" 1 793 "void(int16 address,*int8 dataptr,int16 count)" `656 
+v L "dataptr" 1 794 "*int8" `661 
+v L "count" 1 794 "int8" `662 
+f B "read_configuration_memory" 1 794 "void(*int8 dataptr,int8 count)" `660 
+v L "dataptr" 1 795 "*int8" `664 
+v L "count" 1 795 "int8" `665 
+f B "write_configuration_memory" 1 795 "void(*int8 dataptr,int8 count)" `663  "EEPROM Prototypes:"
+t G "__EEADDRESS__" 1 800 "int16" `666 
+v L "address" 1 805 "__EEADDRESS__" `668 
+f B "read_eeprom" 1 805 "int16(__EEADDRESS__ address)" `667 
+v L "address" 1 806 "__EEADDRESS__" `670 
+v L "bytes" 1 806 "int8" `671 
+f G "read_eeprom" 1 806 "int16(__EEADDRESS__ address,int8 bytes)" `669 
+v L "address" 1 807 "__EEADDRESS__" `673 
+v L "dataptr" 1 807 "*int8" `674 
+v L "bytes" 1 807 "int16" `675 
+f G "read_eeprom" 1 807 "void(__EEADDRESS__ address,*int8 dataptr,int16 bytes)" `672 
+v L "address" 1 808 "__EEADDRESS__" `677 
+v L "value" 1 808 "int16" `678 
+f B "write_eeprom" 1 808 "void(__EEADDRESS__ address,int16 value)" `676 
+v L "address" 1 809 "__EEADDRESS__" `680 
+v L "dataptr" 1 809 "*int8" `681 
+v L "bytes" 1 809 "int16" `682 
+f G "write_eeprom" 1 809 "void(__EEADDRESS__ address,*int8 dataptr,int16 bytes)" `679  "INT"
+c L "write_eeprom" 1 1 4 "FUNCTION"
+v L "interrupt" 1 816 "int16" `684 
+f B "enable_interrupts" 1 816 "void(int16 interrupt)" `683 
+v L "interrupt" 1 817 "int16" `686 
+f B "disable_interrupts" 1 817 "void(int16 interrupt)" `685 
+v L "interrupt" 1 818 "int16" `688 
+f B "clear_interrupt" 1 818 "void(int16 interrupt)" `687 
+v L "interrupt" 1 819 "int16" `690 
+f B "interrupt_active" 1 819 "int8(int16 interrupt)" `689 
+v L "interrupt" 1 820 "int16" `692 
+f B "interrupt_enabled" 1 820 "int8(int16 interrupt)" `691 
+v L "source" 1 821 "int8" `694 
+v L "edge" 1 821 "int8" `695 
+f B "ext_int_edge" 1 821 "void(int8 source,int8 edge)" `693 
+v L "address" 1 822 "int16" `697 
+f B "jump_to_isr" 1 822 "void(int16 address)" `696  "Constants used in EXT_INT_EDGE() are:"
+d G "L_TO_H" 1 824 "0x40"
+d G "H_TO_L" 1 825 "0"
+d G "INTR_GLOBAL" 1 828 "0x400"
+d G "GLOBAL" 1 829 "0x400" "For compatibility with PIC16/18"
+d G "INTR_NORMAL" 1 830 "0x100	"
+d G "INTR_ALTERNATE" 1 831 "0x200"
+d G "INTR_LEVEL0" 1 832 "0x500"
+d G "INTR_LEVEL1" 1 833 "0x501"
+d G "INTR_LEVEL2" 1 834 "0x502"
+d G "INTR_LEVEL3" 1 835 "0x503"
+d G "INTR_LEVEL4" 1 836 "0x504"
+d G "INTR_LEVEL5" 1 837 "0x505"
+d G "INTR_LEVEL6" 1 838 "0x506"
+d G "INTR_LEVEL7" 1 839 "0x507"
+d G "INTR_CN_PIN" 1 841 "0x8000" "or in a PIN_xx constant"
+d G "INT_OSCFAIL" 1 843 "1"
+d G "INT_ADDRERR" 1 844 "2"
+d G "INT_STACKERR" 1 845 "3"
+d G "INT_MATHERR" 1 846 "4"
+d G "INT_DMAERR" 1 847 "5"
+d G "INT_EXT0" 1 848 "6"
+d G "INT_IC1" 1 849 "7"
+d G "INT_OC1" 1 850 "8"
+d G "INT_TIMER1" 1 851 "9"
+d G "INT_IC2" 1 852 "10"
+d G "INT_OC2" 1 853 "11"
+d G "INT_TIMER2" 1 854 "12"
+d G "INT_TIMER3" 1 855 "13"
+d G "INT_SPI1" 1 856 "14"
+d G "INT_RDA" 1 857 "15"
+d G "INT_TBE" 1 858 "16"
+d G "INT_ADC1" 1 859 "17"
+d G "INT_EEPROM" 1 860 "18"
+d G "INT_SI2C" 1 861 "19"
+d G "INT_MI2C" 1 862 "20"
+d G "INT_CNI" 1 863 "21"
+d G "INT_EXT1" 1 864 "22"
+d G "INT_IC7" 1 865 "24"
+d G "INT_IC8" 1 866 "25"
+d G "INT_TIMER4" 1 867 "31"
+d G "INT_TIMER5" 1 868 "33"
+d G "INT_EXT2" 1 869 "35"
+d G "INT_RDA2" 1 870 "36"
+d G "INT_TBE2" 1 871 "37"
+d G "INT_CAN1" 1 872 "39"
+d G "INT_DCI" 1 873 "62"
+d G "INT_LOWVOLT" 1 874 "64"
+D G "MODBUS_TYPE" 0 19 "MODBUS_TYPE_SLAVE"
+D G "MODBUS_SERIAL_RX_BUFFER_SIZE" 0 20 "32"
+D G "MODBUS_SERIAL_BAUD" 0 21 "9600"
+D G "MODBUS_SERIAL_TIMEOUT" 0 23 "10000"
+D G "USE_WITH_PC" 0 25 "1"
+D G "MODBUS_SERIAL_INT_SOURCE" 0 36 "MODBUS_INT_RDA2"
+D G "MODBUS_SERIAL_ENABLE_PIN" 0 37 " (PIN_F2)"
+D G "MODBUS_SERIAL_RX_ENABLE" 0 38 " (PIN_F2)"
+D G "MODBUS_ADDRESS" 0 41 "0x11"
+D G "MODBUS_TYPE_MASTER" 2 170 "99999"
+D G "MODBUS_TYPE_SLAVE" 2 171 "88888"
+D G "MODBUS_INT_RDA" 2 172 "77777"
+D G "MODBUS_INT_RDA2" 2 173 "66666"
+D G "MODBUS_INT_RDA3" 2 174 "44444"
+D G "MODBUS_INT_RDA4" 2 175 "33333"
+D G "MODBUS_INT_EXT" 2 176 "55555"
+D G "MODBUS_RTU" 2 177 "1"
+D G "MODBUS_ASCII" 2 178 "2"
+D G "MODBUS_SERIAL_TYPE" 2 185 "MODBUS_RTU"
+D G "MODBUS_SERIAL_RX_PIN" 2 197 "PIN_F4" "Data receive pin"
+D G "MODBUS_SERIAL_TX_PIN" 2 201 "PIN_F5" "Data transmit pin"
+D G "RCV_OFF" 2 227 "() {disable_interrupts(INT_RDA2);}"
+D G "WAIT_FOR_HW_BUFFER" 2 284 "() {    while(!TRMT); }"
+V G "modbus_serial_new" 2 290 "int1" `708 
+C L "jump_to_isr" 2 2 6 "FUNCTION"
+E G "ILLEGAL_FUNCTION" 2 300 "1" `710 
+E G "ILLEGAL_DATA_ADDRESS" 2 301 "2" `711 
+E G "ILLEGAL_DATA_VALUE" 2 301 "3" `712 
+E G "SLAVE_DEVICE_FAILURE" 2 301 "4" `713 
+E G "ACKNOWLEDGE" 2 301 "5" `714 
+E G "SLAVE_DEVICE_BUSY" 2 302 "6" `715 
+E G "MEMORY_PARITY_ERROR" 2 302 "8" `716 
+E G "GATEWAY_PATH_UNAVAILABLE" 2 302 "10" `717 
+E G "GATEWAY_TARGET_NO_RESPONSE" 2 303 "11" `718 
+E G "TIMEOUT" 2 303 "12" `719 
+T G "exception" 2 303 "_exception" `720  "These functions are defined in the MODBUS protocol.  These can be"
+C L "jump_to_isr" 2 2 2 "FUNCTION"
+E G "FUNC_READ_COILS" 2 310 "1" `722 
+E G "FUNC_READ_DISCRETE_INPUT" 2 311 "2" `723 
+E G "FUNC_READ_HOLDING_REGISTERS" 2 311 "3" `724 
+E G "FUNC_READ_INPUT_REGISTERS" 2 312 "4" `725 
+E G "FUNC_WRITE_SINGLE_COIL" 2 312 "5" `726 
+E G "FUNC_WRITE_SINGLE_REGISTER" 2 313 "6" `727 
+E G "FUNC_READ_EXCEPTION_STATUS" 2 313 "7" `728 
+E G "FUNC_DIAGNOSTICS" 2 314 "8" `729 
+E G "FUNC_GET_COMM_EVENT_COUNTER" 2 314 "11" `730 
+E G "FUNC_GET_COMM_EVENT_LOG" 2 315 "12" `731 
+E G "FUNC_WRITE_MULTIPLE_COILS" 2 315 "15" `732 
+E G "FUNC_WRITE_MULTIPLE_REGISTERS" 2 316 "16" `733 
+E G "FUNC_REPORT_SLAVE_ID" 2 316 "17" `734 
+E G "FUNC_READ_FILE_RECORD" 2 317 "20" `735 
+E G "FUNC_WRITE_FILE_RECORD" 2 317 "21" `736 
+E G "FUNC_MASK_WRITE_REGISTER" 2 318 "22" `737 
+E G "FUNC_READ_WRITE_MULTIPLE_REGISTERS" 2 318 "23" `738 
+E G "FUNC_READ_FIFO_QUEUE" 2 318 "24" `739 
+T G "function" 2 318 "_function" `740  "Stages of MODBUS reception.  Used to keep our ISR fast enough.*"
+E G "MODBUS_GETADDY" 2 324 "0" `742 
+E G "MODBUS_GETFUNC" 2 324 "1" `743 
+E G "MODBUS_GETDATA" 2 324 "2" `744 
+V G "modbus_serial_state" 2 324 "" `745 
+V G "modbus_serial_crc" 2 335 "{sint8[2] b,sint16 d}" `749  "Our receive struct.  This is used when receiving data as a master or"
+C L "jump_to_isr" 2 2 3 "FUNCTION"
+C L "jump_to_isr" 2 2 1 "FUNCTION"
+C L "jump_to_isr" 2 2 1 "FUNCTION"
+C L "jump_to_isr" 2 2 1 "FUNCTION"
+C L "jump_to_isr" 2 2 1 "FUNCTION"
+V G "modbus_rx" 2 352 "{sint8 address,sint8 len,function func,exception error,sint8[32] data}" `756  "Table of CRC values for high–order byte *"
+V G "modbus_auchCRCHi" 2 356 "[1]" `757 
+C L "jump_to_isr" 2 2 1 "FUNCTION"
+V G "modbus_auchCRCLo" 2 378 "[1]" `760 
+C L "jump_to_isr" 2 2 3 "FUNCTION"
+F G "RCV_ON" 2 404 "void()" `763 
+C L "modbus_init" 2 2 4 "FUNCTION"
+F G "modbus_init" 2 456 "void()" `764 
+C L "modbus_init" 2 2 1 "FUNCTION"
+V L "enable" 2 479 "int8" `766 
+F G "modbus_enable_timeout" 2 480 "void(int8 enable)" `765 
+F G "modbus_timeout_now" 2 497 "void()" `767 
+C L "modbus_calc_crc" 2 2 3 "FUNCTION"
+V L "data" 2 516 "sint8" `769 
+F G "modbus_calc_crc" 2 517 "void(sint8 data)" `768 
+V L "uIndex" 2 521 "int8" `770  "will index into CRC lookup table"
+C L "modbus_calc_crc" 2 2 1 "FUNCTION"
+C L "modbus_serial_putc" 2 2 3 "FUNCTION"
+V L "c" 2 532 "sint8" `772 
+F G "modbus_serial_putc" 2 533 "void(sint8 c)" `771 
+C L "modbus_serial_putc" 2 2 1 "FUNCTION"
+F G "incomming_modbus_serial" 2 577 "void()" `773 
+V L "c" 2 578 "sint8" `774 
+C L "modbus_serial_send_start" 2 2 8 "FUNCTION"
+V L "to" 2 723 "sint8" `776 
+V L "func" 2 723 "sint8" `777 
+F G "modbus_serial_send_start" 2 724 "void(sint8 to,sint8 func)" `775 
+C L "modbus_serial_send_start" 2 2 1 "FUNCTION"
+F G "modbus_serial_send_stop" 2 749 "void()" `778 
+V L "crc_low" 2 766 "sint8" `779 
+V L "crc_high" 2 766 "sint8" `780 
+C L "modbus_kbhit" 2 2 5 "FUNCTION"
+F G "modbus_kbhit" 2 802 "int8()" `781 
+C L "modbus_kbhit" 2 2 1 "FUNCTION"
+C L "modbus_kbhit" 2 2 1 "FUNCTION"
+T G "modbus_read_sub_request_rsp" 2 1343 "{sint8 record_length,sint8 reference_type,sint16[13] data}" `786 
+T G "modbus_write_sub_request_rsp" 2 1352 "{sint8 reference_type,sint16 file_number,sint16 record_number,sint16 record_length,sint16[8] data}" `793  "The following slave functions are defined in the MODBUS protocol."
+C L "modbus_read_coils_rsp" 2 2 8 "FUNCTION"
+V L "address" 2 1369 "sint8" `795 
+V L "byte_count" 2 1369 "sint8" `796 
+V L "coil_data" 2 1369 "*sint8" `797 
+F G "modbus_read_coils_rsp" 2 1370 "void(sint8 address,sint8 byte_count,*sint8 coil_data)" `794 
+V L "i" 2 1371 "sint8" `798 
+C L "modbus_read_discrete_input_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1393 "sint8" `800 
+V L "byte_count" 2 1393 "sint8" `801 
+V L "input_data" 2 1394 "*sint8" `802 
+F G "modbus_read_discrete_input_rsp" 2 1395 "void(sint8 address,sint8 byte_count,*sint8 input_data)" `799 
+V L "i" 2 1396 "sint8" `803 
+C L "modbus_read_holding_registers_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1418 "sint8" `805 
+V L "byte_count" 2 1418 "sint8" `806 
+V L "reg_data" 2 1419 "*sint16" `807 
+F G "modbus_read_holding_registers_rsp" 2 1420 "void(sint8 address,sint8 byte_count,*sint16 reg_data)" `804 
+V L "i" 2 1421 "sint8" `808 
+C L "modbus_read_input_registers_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1444 "sint8" `810 
+V L "byte_count" 2 1444 "sint8" `811 
+V L "input_data" 2 1445 "*sint16" `812 
+F G "modbus_read_input_registers_rsp" 2 1446 "void(sint8 address,sint8 byte_count,*sint16 input_data)" `809 
+V L "i" 2 1447 "sint8" `813 
+C L "modbus_write_single_coil_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1470 "sint8" `815 
+V L "output_address" 2 1470 "sint16" `816 
+V L "output_value" 2 1471 "sint16" `817 
+F G "modbus_write_single_coil_rsp" 2 1472 "void(sint8 address,sint16 output_address,sint16 output_value)" `814 
+C L "modbus_write_single_register_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1491 "sint8" `819 
+V L "reg_address" 2 1491 "sint16" `820 
+V L "reg_value" 2 1492 "sint16" `821 
+F G "modbus_write_single_register_rsp" 2 1493 "void(sint8 address,sint16 reg_address,sint16 reg_value)" `818 
+C L "modbus_read_exception_status_rsp" 2 2 3 "FUNCTION"
+V L "address" 2 1510 "sint8" `823 
+V L "data" 2 1510 "sint8" `824 
+F G "modbus_read_exception_status_rsp" 2 1511 "void(sint8 address,sint8 data)" `822 
+C L "modbus_diagnostics_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1523 "sint8" `826 
+V L "sub_func" 2 1523 "sint16" `827 
+V L "data" 2 1523 "sint16" `828 
+F G "modbus_diagnostics_rsp" 2 1524 "void(sint8 address,sint16 sub_func,sint16 data)" `825 
+C L "modbus_get_comm_event_counter_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1543 "sint8" `830 
+V L "status" 2 1543 "sint16" `831 
+V L "event_count" 2 1544 "sint16" `832 
+F G "modbus_get_comm_event_counter_rsp" 2 1545 "void(sint8 address,sint16 status,sint16 event_count)" `829 
+C L "modbus_get_comm_event_log_rsp" 2 2 8 "FUNCTION"
+V L "address" 2 1567 "sint8" `834 
+V L "status" 2 1567 "sint16" `835 
+V L "event_count" 2 1568 "sint16" `836 
+V L "message_count" 2 1568 "sint16" `837 
+V L "events" 2 1569 "*sint8" `838 
+V L "events_len" 2 1569 "sint8" `839 
+F G "modbus_get_comm_event_log_rsp" 2 1570 "void(sint8 address,sint16 status,sint16 event_count,sint16 message_count,*sint8 events,sint8 events_len)" `833 
+V L "i" 2 1571 "sint8" `840 
+C L "modbus_write_multiple_coils_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1602 "sint8" `842 
+V L "start_address" 2 1602 "sint16" `843 
+V L "quantity" 2 1603 "sint16" `844 
+F G "modbus_write_multiple_coils_rsp" 2 1604 "void(sint8 address,sint16 start_address,sint16 quantity)" `841 
+C L "modbus_write_multiple_registers_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1623 "sint8" `846 
+V L "start_address" 2 1623 "sint16" `847 
+V L "quantity" 2 1624 "sint16" `848 
+F G "modbus_write_multiple_registers_rsp" 2 1625 "void(sint8 address,sint16 start_address,sint16 quantity)" `845 
+C L "modbus_report_slave_id_rsp" 2 2 7 "FUNCTION"
+V L "address" 2 1646 "sint8" `850 
+V L "slave_id" 2 1646 "sint8" `851 
+V L "run_status" 2 1646 "int8" `852 
+V L "data" 2 1647 "*sint8" `853 
+V L "data_len" 2 1647 "sint8" `854 
+F G "modbus_report_slave_id_rsp" 2 1648 "void(sint8 address,sint8 slave_id,int8 run_status,*sint8 data,sint8 data_len)" `849 
+V L "i" 2 1649 "sint8" `855 
+C L "modbus_read_file_record_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1677 "sint8" `857 
+V L "byte_count" 2 1677 "sint8" `858 
+V L "request" 2 1678 "*modbus_read_sub_request_rsp" `859 
+F G "modbus_read_file_record_rsp" 2 1679 "void(sint8 address,sint8 byte_count,*modbus_read_sub_request_rsp request)" `856 
+V L "i" 2 1680 "sint8" `860 
+V L "j" 2 1680 "sint8" `861 
+C L "modbus_write_file_record_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1711 "sint8" `863 
+V L "byte_count" 2 1711 "sint8" `864 
+V L "request" 2 1712 "*modbus_write_sub_request_rsp" `865 
+F G "modbus_write_file_record_rsp" 2 1713 "void(sint8 address,sint8 byte_count,*modbus_write_sub_request_rsp request)" `862 
+V L "i" 2 1714 "sint8" `866 
+V L "j" 2 1714 "sint8" `867 
+C L "modbus_mask_write_register_rsp" 2 2 6 "FUNCTION"
+V L "address" 2 1748 "sint8" `869 
+V L "reference_address" 2 1748 "sint16" `870 
+V L "AND_mask" 2 1749 "sint16" `871 
+V L "OR_mask" 2 1749 "sint16" `872 
+F G "modbus_mask_write_register_rsp" 2 1750 "void(sint8 address,sint16 reference_address,sint16 AND_mask,sint16 OR_mask)" `868 
+C L "modbus_read_write_multiple_registers_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1772 "sint8" `874 
+V L "data_len" 2 1772 "sint8" `875 
+V L "data" 2 1773 "*sint16" `876 
+F G "modbus_read_write_multiple_registers_rsp" 2 1774 "void(sint8 address,sint8 data_len,*sint16 data)" `873 
+V L "i" 2 1775 "sint8" `877 
+C L "modbus_read_FIFO_queue_rsp" 2 2 5 "FUNCTION"
+V L "address" 2 1797 "sint8" `879 
+V L "FIFO_len" 2 1797 "sint16" `880 
+V L "data" 2 1797 "*sint16" `881 
+F G "modbus_read_FIFO_queue_rsp" 2 1798 "void(sint8 address,sint16 FIFO_len,*sint16 data)" `878 
+V L "i" 2 1799 "sint8" `882 
+V L "byte_count" 2 1800 "sint16" `883 
+V L "address" 2 1821 "sint8" `885 
+V L "func" 2 1821 "sint16" `886 
+V L "error" 2 1821 "exception" `887 
+F G "modbus_exception_rsp" 2 1822 "void(sint8 address,sint16 func,exception error)" `884 
+D G "INPUT0" 0 45 " (pin_D2)"
+D G "INPUT1" 0 46 " (pin_D8)"
+D G "INPUT2" 0 47 " (pin_F6)"
+D G "INPUT3" 0 48 " (pin_F3)"
+D G "OUTPUT0" 0 51 " (pin_B9)"
+D G "OUTPUT1" 0 52 " (pin_B10)"
+D G "OUTPUT2" 0 53 " (pin_B11)"
+D G "OUTPUT3" 0 54 " (pin_B12)"
+D G "OUTPUT4" 0 55 " (pin_D0)"
+D G "OUTPUT5" 0 56 " (pin_D1)"
+D G "OUTPUT6" 0 57 " (pin_F0)"
+D G "OUTPUT7" 0 58 " (pin_F1)"
+D G "STB" 0 67 "pin_C13"
+D G "CLK" 0 68 "pin_C14"
+D G "OE" 0 69 "pin_D9"
+D G "DAT" 0 70 "pin_A11"
+D G "TIMER1_VALUE" 0 72 " (65536-359)"
+V G "analog1" 0 74 "sint16" `888 
+V G "analog_out" 0 75 "sint16" `889 
+V G "data_out_old" 0 75 "sint16" `890 
+V G "digi_out" 0 76 "sint8" `891 
+V G "modbus_addr" 0 77 "int8" `892 
+V G "t_bit" 0 78 "int1" `893 
+V L "val" 0 80 "int8" `895 
+F G "convert" 0 81 "int8(int8 val)" `894 
+V L "buffer" 0 82 "int8" `896 
+V L "val" 0 100 "int16" `898 
+F G "ledWrNum" 0 101 "void(int16 val)" `897 
+V L "i" 0 102 "int8" `899 
+V L "j" 0 102 "int8" `900 
+V L "buffer" 0 102 "int8" `901 
+V L "st" 0 102 "int8[3]" `902 
+V L "t" 0 102 "int8[3]" `903 
+C L "ledWrNum" 0 50 1 "FUNCTION"
+C L "adc_read" 0 152 14 "*"
+V L "port" 0 174 "int8" `905 
+F G "adc_read" 0 175 "sint16(int8 port)" `904 
+V L "value" 0 176 "sint16" `906 
+C L "swap_bits" 0 152 1 "FUNCTION"
+V L "c" 0 193 "sint8" `908 
+F G "swap_bits" 0 194 "sint8(sint8 c)" `907 
+C L "set_output" 0 152 1 "FUNCTION"
+V L "port" 0 200 "sint8" `910 
+V L "b" 0 200 "int8" `911 
+F G "set_output" 0 201 "void(sint8 port,int8 b)" `909 
+C L "set_output" 0 152 1 "FUNCTION"
+C L "MAIN" 0 271 1 "*"
+C L "MAIN" 0 271 6 "*"
+F G "MAIN" 0 286 "void()" `912 
+V L "i" 0 287 "sint16" `913 
+V L "coils" 0 288 "sint8" `914 
+V L "b0" 0 289 "int1" `915 
+V L "b1" 0 289 "int1" `916 
+V L "b2" 0 289 "int1" `917 
+V L "b3" 0 289 "int1" `918 
+V L "b4" 0 289 "int1" `919 
+V L "b5" 0 289 "int1" `920 
+V L "b6" 0 289 "int1" `921 
+V L "b7" 0 289 "int1" `922 
+V L "event_count" 0 290 "sint16" `923 
+V L "reg_addr" 0 291 "sint16" `924 
+C L "MAIN" 0 271 2 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+V L "data" 0 344 "sint8" `937 
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+V L "data" 0 360 "sint8" `938  "output_low(OUTPUT7);"
+C L "MAIN" 0 271 20 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+V L "data" 0 426 "sint8" `939 
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 2 "FUNCTION"
+C L "MAIN" 0 271 2 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+C L "MAIN" 0 271 1 "FUNCTION"
+F B "reset_cpu" 0 0
+F B "abs" 1 0
+F B "sleep" 0 1
+F B "delay_cycles" 1 0
+F B "shift_left" 2 2
+F B "shift_right" 2 2
+F B "rotate_left" 2 0
+F B "rotate_right" 2 0
+F B "_mul" 2 0
+F B "memset" 3 0
+F B "isamoung" 2 0
+F B "isamong" 2 0
+F B "bit_set" 2 0
+F B "bit_clear" 2 0
+F B "bit_test" 2 0
+F B "bit_first" 2 0
+F B "bit_last" 1 2
+F B "toupper" 1 0
+F B "tolower" 1 0
+F B "swap" 1 0
+F B "printf" 1 255
+F B "fprintf" 1 255
+F B "sprintf" 1 255
+F B "scanf" 1 255
+F B "fscanf" 1 255
+F B "make8" 2 0
+F B "make16" 2 0
+F B "make32" 1 255
+F B "label_address" 1 1
+F B "goto_address" 1 0
+F B "_va_arg" 1 0
+F B "profileout" 1 2
+F B "offsetofbit" 2 2
+F B "_iosctrl" 1 2
+F B "enable_interrupts" 1 0
+F B "disable_interrupts" 1 0
+F B "interrupt_active" 1 0
+F B "clear_interrupt" 1 0
+F B "interrupt_enabled" 1 0
+F B "jump_to_isr" 1 0
+F B "ext_int_edge" 1 2
+F B "dsp_a" 1 2
+F B "dsp_b" 1 2
+F B "read_eeprom" 1 3
+F B "write_eeprom" 2 3
+F B "read_program_memory" 3 0
+F B "read_rom_memory" 3 0
+F B "erase_program_memory" 1 0
+F B "write_program_memory" 3 0
+F B "write_configuration_memory" 2 3
+F B "read_configuration_memory" 2 3
+F B "strcpy" 2 0
+F B "memcpy" 3 0
+F B "output_high" 1 0
+F B "output_low" 1 0
+F B "input" 1 0
+F B "input_state" 1 0
+F B "output_float" 1 0
+F B "output_drive" 1 0
+F B "output_bit" 1 1
+F B "output_toggle" 1 0
+F B "output_a" 1 0
+F B "output_b" 1 0
+F B "output_c" 1 0
+F B "output_d" 1 0
+F B "output_f" 1 0
+F B "input_a" 0 0
+F B "input_b" 0 0
+F B "input_c" 0 0
+F B "input_d" 0 0
+F B "input_f" 0 0
+F B "set_tris_a" 1 0
+F B "set_tris_b" 1 0
+F B "set_tris_c" 1 0
+F B "set_tris_d" 1 0
+F B "set_tris_f" 1 0
+F B "get_tris_a" 0 0
+F B "get_tris_b" 0 0
+F B "get_tris_c" 0 0
+F B "get_tris_d" 0 0
+F B "get_tris_f" 0 0
+F B "input_change_a" 0 0
+F B "input_change_b" 0 0
+F B "input_change_c" 0 0
+F B "input_change_d" 0 0
+F B "input_change_f" 0 0
+F B "set_pullup" 1 2
+F B "setup_wdt" 1 0
+F B "restart_cause" 0 1
+F B "restart_wdt" 0 0
+F B "setup_oscillator" 1 3
+F B "setup_port_a" 1 2
+F B "setup_adc_ports" 1 2
+F B "get_adc_ports" 0 0
+F B "setup_adc" 1 0
+F B "set_adc_channel" 1 0
+F B "read_adc" 0 1
+F B "adc_done" 0 0
+F B "setup_timer1" 1 2
+F B "get_timer1" 0 0
+F B "set_timer1" 1 0
+F B "setup_timer2" 1 2
+F B "get_timer2" 0 0
+F B "set_timer2" 1 0
+F B "setup_timer3" 1 2
+F B "get_timer3" 0 0
+F B "set_timer3" 1 0
+F B "get_timer23" 0 0
+F B "set_timer23" 1 0
+F B "setup_timer4" 1 2
+F B "get_timer4" 0 0
+F B "set_timer4" 1 0
+F B "setup_timer5" 1 2
+F B "get_timer5" 0 0
+F B "set_timer5" 1 0
+F B "get_timer45" 0 0
+F B "set_timer45" 1 0
+F B "setup_capture" 2 0
+F B "get_capture" 1 2
+F B "setup_compare" 2 0
+F B "set_compare_time" 2 3
+F B "set_pwm_duty" 2 0
+F B "setup_low_volt_detect" 1 0
+F B "setup_spi" 1 0
+F B "spi_read" 0 1
+F B "spi_write" 1 2
+F B "spi_data_is_in" 0 0
+F B "spi_read_16" 0 1
+F B "spi_write_16" 1 2
+F B "setup_spi2" 1 0
+F B "spi_read2" 0 1
+F B "spi_write2" 1 2
+F B "spi_data_is_in2" 0 0
+F B "spi_read2_16" 0 1
+F B "spi_write2_16" 1 2
+F B "setup_spi3" 1 0
+F B "spi_read3" 0 1
+F B "spi_write3" 1 2
+F B "spi_data_is_in3" 0 0
+F B "spi_read3_16" 0 1
+F B "spi_write3_16" 1 2
+F B "setup_spi4" 1 0
+F B "spi_read4" 0 1
+F B "spi_write4" 1 2
+F B "spi_data_is_in4" 0 0
+F B "spi_read4_16" 0 1
+F B "spi_write4_16" 1 2
+F B "setup_dci" 5 0
+F B "dci_start" 0 0
+F B "dci_write" 1 0
+F B "dci_read" 0 0
+F B "dci_transmit_ready" 0 0
+F B "dci_data_received" 0 0
+F B "delay_ms" 1 0
+F B "delay_us" 1 0
+F B "putchar" 1 2
+F B "puts" 1 2
+F B "getch" 0 1
+F B "gets" 1 3
+F B "kbhit" 0 1
+F B "set_uart_speed" 1 3
+F B "setup_uart" 1 3
